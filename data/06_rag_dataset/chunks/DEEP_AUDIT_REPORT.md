@@ -1,5 +1,5 @@
-# 🔬 BÁO CÁO AUDIT CHUYÊN SÂU KHO DỮ LIỆU RAG (7,630 CHUNKS)
-*Thời gian thực hiện: 2026-11-12 | Phạm vi kiểm tra: Toàn bộ 7,630 chunks tại `data/06_rag_dataset/chunks/all_chunks.json`*
+# 🔬 BÁO CÁO AUDIT CHUYÊN SÂU KHO DỮ LIỆU RAG (68,945 CHUNKS)
+*Phạm vi kiểm tra: Toàn bộ 68,945 chunks tại `data/06_rag_dataset/chunks/all_chunks.json`*
 
 ---
 
