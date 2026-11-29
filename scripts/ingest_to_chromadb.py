@@ -81,6 +81,12 @@ def main():
     coll_qwen_name = "qwen3_text"
     coll_qwen_dim = 1024
 
+    try:
+        client.delete_collection(name=coll_qwen_name)
+        print(f"  • Đã dọn dẹp collection '{coll_qwen_name}' cũ để nạp mới hoàn toàn.")
+    except Exception:
+        pass
+
     coll_qwen = client.get_or_create_collection(
         name=coll_qwen_name,
         metadata={"hnsw:space": "cosine", "description": "Qwen3-Embedding-0.6B 1024-dim text collection"}
@@ -145,6 +151,12 @@ def main():
     print("-" * 70)
     coll_jina_name = "jina_code"
     coll_jina_dim = 768
+
+    try:
+        client.delete_collection(name=coll_jina_name)
+        print(f"  • Đã dọn dẹp collection '{coll_jina_name}' cũ để nạp mới hoàn toàn.")
+    except Exception:
+        pass
 
     coll_jina = client.get_or_create_collection(
         name=coll_jina_name,

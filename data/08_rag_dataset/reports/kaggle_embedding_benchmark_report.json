@@ -1,33 +1,33 @@
 {
-  "timestamp": "2026-11-20T16:08:20.608014+00:00",
+  "timestamp": "2026-11-29T04:14:57.730085+00:00",
   "input_file": "all_chunks.json",
-  "total_chunks_input": 5230,
+  "total_chunks_input": 65653,
   "qwen3_text": {
     "model_id": "Qwen/Qwen3-Embedding-0.6B",
-    "target_chunks": 4293,
-    "completed_vectors": 4293,
+    "target_chunks": 46032,
+    "completed_vectors": 46032,
     "dimension": 1024,
     "pooling_mode": "last_token_pooling",
     "padding_side": "left",
     "status": "inferred_in_current_session",
     "failures_count": 0,
-    "inference_time_sec": 231.07,
+    "inference_time_sec": 2588.11,
     "peak_vram_gb": 9.32
   },
   "jina_code": {
     "model_id": "jinaai/jina-embeddings-v2-base-code",
-    "target_chunks": 937,
-    "completed_vectors": 937,
+    "target_chunks": 19621,
+    "completed_vectors": 19621,
     "dimension": 768,
     "pooling_mode": "attention_masked_mean_tokens",
     "pooling_description": "Attention-Masked Mean Pooling (không sử dụng token weighting riêng)",
     "status": "completed",
     "failures_count": 0,
-    "inference_time_sec": 15.4,
-    "peak_vram_gb": 1.55
+    "inference_time_sec": 383.07,
+    "peak_vram_gb": 2.38
   },
   "overall": {
-    "total_embedded": 5230,
+    "total_embedded": 65653,
     "success_rate": 100.0,
     "id_collision_count": 0,
     "status": "SUCCESS"
