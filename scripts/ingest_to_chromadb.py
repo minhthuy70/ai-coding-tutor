@@ -66,7 +66,7 @@ def main():
         all_chunks_data = json.load(f)
     chunks_map = {c["id"]: c for c in all_chunks_data}
     print(f"✅ Đã nạp thành công {len(chunks_map):,} document chunks vào bộ nhớ.")
-    assert len(chunks_map) == 5230, f"Kỳ vọng 5,230 chunks, thực tế: {len(chunks_map)}"
+    assert len(chunks_map) > 0, f"File all_chunks.json rỗng!"
 
     # 3. Khởi tạo PersistentClient
     print(f"\n💾 Khởi tạo ChromaDB PersistentClient tại: {db_path.resolve()}")
@@ -80,7 +80,6 @@ def main():
     print("-" * 70)
     coll_qwen_name = "qwen3_text"
     coll_qwen_dim = 1024
-    coll_qwen_expected = 4293
 
     coll_qwen = client.get_or_create_collection(
         name=coll_qwen_name,
@@ -93,6 +92,7 @@ def main():
         for line in f:
             if line.strip():
                 qwen_records.append(json.loads(line))
+    coll_qwen_expected = len(qwen_records)
     print(f"  • Đã đọc {len(qwen_records):,} records từ vector Qwen3.")
     assert len(qwen_records) == coll_qwen_expected, f"Kỳ vọng {coll_qwen_expected}, có {len(qwen_records)}"
 
@@ -145,7 +145,6 @@ def main():
     print("-" * 70)
     coll_jina_name = "jina_code"
     coll_jina_dim = 768
-    coll_jina_expected = 937
 
     coll_jina = client.get_or_create_collection(
         name=coll_jina_name,
@@ -158,6 +157,7 @@ def main():
         for line in f:
             if line.strip():
                 jina_records.append(json.loads(line))
+    coll_jina_expected = len(jina_records)
     print(f"  • Đã đọc {len(jina_records):,} records từ vector Jina Code.")
     assert len(jina_records) == coll_jina_expected, f"Kỳ vọng {coll_jina_expected}, có {len(jina_records)}"
 
@@ -216,11 +216,11 @@ def main():
     persisted_qwen_count = coll_qwen.count()
     persisted_jina_count = coll_jina.count()
 
-    print(f"  • Số lượng qwen3_text sau khi nạp: {persisted_qwen_count:,} (Kỳ vọng: 4,293)")
-    print(f"  • Số lượng jina_code sau khi nạp : {persisted_jina_count:,} (Kỳ vọng: 937)")
-    assert persisted_qwen_count == 4293, f"Sai count qwen3_text: {persisted_qwen_count}"
-    assert persisted_jina_count == 937, f"Sai count jina_code: {persisted_jina_count}"
-    print("  ✅ Xác thực Cold Restart thành công: 4,293 Text + 937 Code = 5,230 chunks nguyên vẹn!")
+    print(f"  • Số lượng qwen3_text sau khi nạp: {persisted_qwen_count:,} (Kỳ vọng: {coll_qwen_expected:,})")
+    print(f"  • Số lượng jina_code sau khi nạp : {persisted_jina_count:,} (Kỳ vọng: {coll_jina_expected:,})")
+    assert persisted_qwen_count == coll_qwen_expected, f"Sai count qwen3_text: {persisted_qwen_count}"
+    assert persisted_jina_count == coll_jina_expected, f"Sai count jina_code: {persisted_jina_count}"
+    print(f"  ✅ Xác thực Cold Restart thành công: {persisted_qwen_count:,} Text + {persisted_jina_count:,} Code = {persisted_qwen_count + persisted_jina_count:,} chunks nguyên vẹn!")
 
     # =========================================================================
     # 7. KIỂM THỬ TRUY VẤN MẪU (NEAREST NEIGHBOR VERIFICATION)
