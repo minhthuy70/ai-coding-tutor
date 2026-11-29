@@ -46,7 +46,7 @@ export const InstructorKnowledgeModal: React.FC<InstructorKnowledgeModalProps> =
     total: number;
     textCount: number;
     codeCount: number;
-  }>({ total: 5230, textCount: 4293, codeCount: 937 });
+  }>({ total: 68945, textCount: 47291, codeCount: 21654 });
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -66,9 +66,9 @@ export const InstructorKnowledgeModal: React.FC<InstructorKnowledgeModalProps> =
       if (res.ok) {
         const data = await res.json();
         setDbStats({
-          total: data.total_records || 5230,
-          textCount: data.collections?.qwen3_text || 4293,
-          codeCount: data.collections?.jina_code || 937,
+          total: data.total_records || 68945,
+          textCount: data.collections?.qwen3_text || 47291,
+          codeCount: data.collections?.jina_code || 21654,
         });
       }
     } catch {

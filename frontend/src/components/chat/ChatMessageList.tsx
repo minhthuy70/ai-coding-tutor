@@ -55,7 +55,7 @@ const suggestions = [
   {
     icon: BookOpen,
     title: 'Tra cứu kiến thức chuẩn (RAG)',
-    desc: 'Hỏi đáp các khái niệm CTDL & Giải thuật, tham chiếu từ 11,700+ chunks giáo trình Python',
+    desc: 'Hỏi đáp các khái niệm CTDL & Giải thuật, tham chiếu từ 68,945 chunks giáo trình Python',
     query: 'So sánh độ phức tạp thời gian và không gian giữa QuickSort và MergeSort trong trường hợp xấu nhất.',
     gradient: 'from-purple-500 to-violet-600',
     badge: 'RAG Knowledge',
@@ -146,7 +146,7 @@ function WelcomeScreen({ onSelectSuggestion }: WelcomeScreenProps) {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/40 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
             <BookOpen className="h-3 w-3" />
-            ChromaDB RAG (5,230 chunks)
+            ChromaDB RAG (68,945 chunks)
           </span>
         </div>
       </div>

@@ -394,7 +394,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
               {!isUser && message.sources && message.sources.length > 0 && (
                 <span
                   className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shadow-2xs"
-                  title="Câu trả lời được đối chiếu và trích xuất từ kho tri thức RAG ChromaDB (5,231 chunks giáo trình chuẩn)"
+                  title="Câu trả lời được đối chiếu và trích xuất từ kho tri thức RAG ChromaDB (68,945 chunks giáo trình chuẩn)"
                 >
                   <CheckCircle2 className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400" />
                   RAG Grounded
@@ -499,7 +499,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                       </span>
                     </h4>
                     <p className="text-[11px] text-emerald-800/80 dark:text-emerald-400">
-                      Trích xuất từ {message.sources.length} đoạn tri thức trong kho 11,731 chunks giáo trình chuẩn
+                      Trích xuất từ {message.sources.length} đoạn tri thức trong kho 68,945 chunks giáo trình chuẩn
                     </p>
                   </div>
                 </div>
