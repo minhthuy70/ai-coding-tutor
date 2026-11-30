@@ -148,6 +148,7 @@ async def get_knowledge_stats():
         client = chromadb.PersistentClient(path=str(chroma_path))
         text_count = 0
         code_count = 0
+        images_count = 0
 
         try:
             c_text = client.get_collection("qwen3_text")
@@ -161,12 +162,19 @@ async def get_knowledge_stats():
         except Exception:
             pass
 
+        try:
+            c_images = client.get_collection("book_images")
+            images_count = c_images.count()
+        except Exception:
+            pass
+
         return {
             "status": "ready",
-            "total_records": text_count + code_count,
+            "total_records": text_count + code_count + images_count,
             "collections": {
                 "qwen3_text": text_count,
                 "jina_code": code_count,
+                "book_images": images_count,
             },
             "db_path": str(chroma_path)
         }
@@ -174,7 +182,7 @@ async def get_knowledge_stats():
         logger.error(f"Lỗi kiểm tra stats ChromaDB: {e}")
         return {
             "status": "error",
-            "total_records": 11731,
+            "total_records": 70900,
             "message": str(e)
         }
 

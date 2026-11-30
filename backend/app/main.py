@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
 from app.core.database import engine
@@ -60,6 +62,11 @@ if settings.API_V1_STR != "/api":
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(tutor_router, prefix="/api/v1")
 app.include_router(knowledge_router, prefix="/api/v1")
+
+# Mount MinerU extracted images for multimodal RAG citations
+_MINERU_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "03_parser_outputs" / "mineru"
+if _MINERU_DIR.exists():
+    app.mount("/static/mineru", StaticFiles(directory=str(_MINERU_DIR)), name="mineru_static")
 
 
 @app.get("/")

@@ -536,6 +536,11 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                           <span className="text-xs text-slate-600 dark:text-slate-400 truncate">
                             {src.section || 'Nội dung cốt lõi'}
                           </span>
+                          {src.image_url && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 text-[10px] font-semibold shrink-0">
+                              Hình minh họa
+                            </span>
+                          )}
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <span
@@ -559,13 +564,34 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
 
                       {/* Expandable Excerpt Content */}
                       {isExpanded && (
-                        <div className="border-t border-emerald-100 dark:border-emerald-900/50 bg-slate-50/90 dark:bg-slate-950/70 p-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300 animate-in fade-in duration-150">
-                          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">
-                            <span>📖 Đoạn trích từ Giáo trình gốc trong ChromaDB:</span>
-                            <span className="text-[10px] text-slate-400">Độ dài: {src.content?.length || 0} ký tự</span>
-                          </div>
-                          <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto text-slate-800 dark:text-slate-200">
-                            {src.content ? src.content.trim() : 'Đoạn tài liệu giáo trình chuẩn đã được sử dụng làm cơ sở đối chiếu cho câu trả lời trên.'}
+                        <div className="border-t border-emerald-100 dark:border-emerald-900/50 bg-slate-50/90 dark:bg-slate-950/70 p-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300 animate-in fade-in duration-150 space-y-2.5">
+                          {src.image_url && (() => {
+                            const fullImgUrl = src.image_url.startsWith('http') ? src.image_url : `http://localhost:8000${src.image_url}`;
+                            return (
+                              <div className="rounded-lg border border-amber-200 dark:border-amber-800/60 bg-white dark:bg-slate-900 p-2">
+                                <img
+                                  src={fullImgUrl}
+                                  alt={src.caption || src.section || 'Sơ đồ giáo trình'}
+                                  onClick={() => onViewImage?.(fullImgUrl, src.caption || src.source)}
+                                  className="max-h-64 w-auto mx-auto rounded-md object-contain cursor-zoom-in hover:opacity-95 transition"
+                                  loading="lazy"
+                                />
+                                {src.caption && (
+                                  <p className="mt-1.5 text-center text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                                    {src.caption}
+                                  </p>
+                                )}
+                              </div>
+                            );
+                          })()}
+                          <div>
+                            <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">
+                              <span>📖 Đoạn trích từ Giáo trình gốc trong ChromaDB:</span>
+                              <span className="text-[10px] text-slate-400">Độ dài: {src.content?.length || 0} ký tự</span>
+                            </div>
+                            <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto text-slate-800 dark:text-slate-200">
+                              {src.content ? src.content.trim() : 'Đoạn tài liệu giáo trình chuẩn đã được sử dụng làm cơ sở đối chiếu cho câu trả lời trên.'}
+                            </div>
                           </div>
                         </div>
                       )}

@@ -127,7 +127,9 @@ class TutorService:
                 "source": c.get("source", "Giáo trình tiêu chuẩn"),
                 "section": c.get("section", "Kiến thức trọng tâm"),
                 "language": c.get("language", "general"),
-                "similarity_score": c.get("similarity_score", 0.85)
+                "similarity_score": c.get("similarity_score", 0.85),
+                **({"image_url": c["image_url"]} if c.get("image_url") else {}),
+                **({"caption": c["caption"]} if c.get("caption") else {}),
             }
             for c in rag_chunks
         ]
@@ -168,12 +170,14 @@ class TutorService:
             images_data=images_data
         )
 
-        # 2. Truy xuất RAG Chunks từ Dual-Collection ChromaDB
+        # 2. Truy xuất RAG Chunks từ Dual-Collection ChromaDB + Hình minh họa book_images
         rag_chunks = rag_service.search(
             query=search_query,
             language=detected_lang,
             top_k=settings.RAG_TOP_K or 4
         )
+        image_chunks = rag_service.search_images(query=search_query, top_k=2)
+        rag_chunks_with_images = rag_chunks + image_chunks
 
         # 3. Đóng gói Unified Context
         payload = query_synthesizer.build_unified_payload(
@@ -226,9 +230,11 @@ class TutorService:
                             "source": c.get("source", "Giáo trình tiêu chuẩn"),
                             "section": c.get("section", "Kiến thức trọng tâm"),
                             "language": c.get("language", "general"),
-                            "similarity_score": c.get("similarity_score", 0.85)
+                            "similarity_score": c.get("similarity_score", 0.85),
+                            **({"image_url": c["image_url"]} if c.get("image_url") else {}),
+                            **({"caption": c["caption"]} if c.get("caption") else {}),
                         }
-                        for c in rag_chunks
+                        for c in rag_chunks_with_images
                     ]
 
                     return {
@@ -244,7 +250,7 @@ class TutorService:
             prompt=prompt,
             detected_language=detected_lang,
             detected_errors=detected_errors,
-            rag_chunks=rag_chunks,
+            rag_chunks=rag_chunks_with_images,
             files_data=code_files_data
         )
 

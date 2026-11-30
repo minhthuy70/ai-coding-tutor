@@ -75,9 +75,11 @@ class RAGService:
 
         self.text_collection_name = "qwen3_text"
         self.code_collection_name = "jina_code"
+        self.image_collection_name = "book_images"
         self._client = None
         self._coll_text = None
         self._coll_code = None
+        self._coll_images = None
 
         # Nạp cache query embeddings nếu có
         self._benchmark_embeddings: Dict[str, Any] = {}
@@ -134,12 +136,28 @@ class RAGService:
 
         return self._coll_text, self._coll_code
 
+    def _get_image_collection(self):
+        """Kết nối tới collection book_images (nếu đã nạp)."""
+        if self._coll_images is not None:
+            return self._coll_images
+        client = self._get_client()
+        if not client:
+            return None
+        try:
+            self._coll_images = client.get_collection(self.image_collection_name)
+        except Exception as e:
+            logger.debug(f"Collection '{self.image_collection_name}' chưa sẵn sàng: {e}")
+            self._coll_images = None
+        return self._coll_images
+
     def get_stats(self) -> Dict[str, Any]:
         """Trả về thống kê số lượng records trong kho tri thức phục vụ Health Check & Monitoring."""
         coll_text, coll_code = self._get_collections()
+        coll_images = self._get_image_collection()
         text_count = coll_text.count() if coll_text else 0
         code_count = coll_code.count() if coll_code else 0
-        total = text_count + code_count
+        images_count = coll_images.count() if coll_images else 0
+        total = text_count + code_count + images_count
         return {
             "status": "ready" if total > 0 else "empty",
             "db_path": str(self.chroma_dir),
@@ -147,6 +165,7 @@ class RAGService:
             "collections": {
                 self.text_collection_name: text_count,
                 self.code_collection_name: code_count,
+                self.image_collection_name: images_count,
             },
             "benchmark_cached_queries": len(self._benchmark_embeddings)
         }
@@ -509,6 +528,68 @@ class RAGService:
             })
 
         return output
+
+    def search_images(self, query: str, top_k: int = 2) -> List[Dict[str, Any]]:
+        """Tìm kiếm hình ảnh sơ đồ/minh họa liên quan trong collection book_images."""
+        if not query or not query.strip():
+            return []
+        coll_images = self._get_image_collection()
+        if not coll_images:
+            return []
+
+        expanded_q = self.expand_query(query)
+        all_kw = extract_keywords(f"{query} {expanded_q}")
+        primary_keywords = [kw for kw in all_kw if len(kw) >= 3][:6]
+        if not primary_keywords:
+            return []
+
+        contains_op = chr(36) + "contains"
+        matched: Dict[str, Dict[str, Any]] = {}
+
+        for kw in primary_keywords:
+            try:
+                r = coll_images.get(
+                    where_document={contains_op: kw},
+                    limit=6,
+                    include=["documents", "metadatas"],
+                )
+                for cid, cdoc, cm in zip(r.get("ids", []), r.get("documents", []), r.get("metadatas", [])):
+                    if cid not in matched:
+                        doc_lower = (cdoc or "").lower()
+                        hits = sum(1 for k in primary_keywords if k.lower() in doc_lower)
+                        # Bonus if explicit Figure/Hình caption matches keyword
+                        caption = (cm or {}).get("caption", "")
+                        cap_hits = sum(1 for k in primary_keywords if k.lower() in caption.lower())
+                        score = min(0.95, 0.55 + 0.08 * hits + 0.10 * cap_hits)
+                        matched[cid] = {
+                            "chunk_id": cid,
+                            "content": cdoc or "",
+                            "metadata": cm or {},
+                            "similarity_score": round(score, 4),
+                            "hits": hits + cap_hits,
+                        }
+            except Exception as e:
+                logger.debug(f"Image search error for {kw}: {e}")
+
+        ranked = sorted(matched.values(), key=lambda x: (-x["hits"], -x["similarity_score"]))[:top_k]
+        results: List[Dict[str, Any]] = []
+        for rank, item in enumerate(ranked, start=1):
+            meta = item["metadata"]
+            results.append({
+                "rank": rank,
+                "chunk_id": item["chunk_id"],
+                "content": item["content"],
+                "source": meta.get("source_doc") or "Giáo trình minh họa",
+                "section": meta.get("heading") or meta.get("caption") or "Hình minh họa",
+                "language": meta.get("language", "en"),
+                "content_type": "image",
+                "has_code": False,
+                "similarity_score": item["similarity_score"],
+                "collection": self.image_collection_name,
+                "image_url": meta.get("relative_url", ""),
+                "caption": meta.get("caption", ""),
+            })
+        return results
 
     def format_rag_context_for_prompt(self, retrieved_chunks: List[Dict[str, Any]]) -> str:
         """Định dạng các trích đoạn tìm thấy thành khối trích dẫn học thuật cho Socratic Prompt."""

@@ -16,6 +16,8 @@ export interface RAGSource {
   section: string;
   language?: string;
   similarity_score: number;
+  image_url?: string;
+  caption?: string;
 }
 
 export interface ChatMessage {
