@@ -15,7 +15,8 @@ import {
   Search, 
   Sliders,
   Database,
-  BookOpen
+  BookOpen,
+  FileUp
 } from 'lucide-react';
 import { ChatConversation, ChatMessage, ChatAttachment, ModelSettings } from '@/types/chat';
 import { ChatSidebar } from '@/components/chat/ChatSidebar';
@@ -88,6 +89,11 @@ function HomePageInner() {
   const [searchQuery, setSearchQuery] = useState('');
   const [injectedText, setInjectedText] = useState<string>('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Full chat-area drag & drop state (excludes sidebar & header)
+  const [isChatDragging, setIsChatDragging] = useState(false);
+  const [droppedFilesBatch, setDroppedFilesBatch] = useState<{ id: number; files: File[] } | null>(null);
+  const chatDragCounterRef = useRef<number>(0);
 
   const generationTimerRef = useRef<NodeJS.Timeout | null>(null);
   const streamIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -576,6 +582,63 @@ function HomePageInner() {
     return () => window.removeEventListener('keydown', onKey);
   }, [isSearchOpen]);
 
+  // Reset drag state cleanly if drag ends outside drop zone
+  useEffect(() => {
+    const resetDrag = () => {
+      chatDragCounterRef.current = 0;
+      setIsChatDragging(false);
+    };
+    window.addEventListener('dragend', resetDrag);
+    window.addEventListener('drop', resetDrag);
+    return () => {
+      window.removeEventListener('dragend', resetDrag);
+      window.removeEventListener('drop', resetDrag);
+    };
+  }, []);
+
+  const hasDraggedFiles = (dt: DataTransfer | null) =>
+    Boolean(dt && Array.from(dt.types || []).includes('Files'));
+
+  const handleChatDragEnter = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+    if (!hasDraggedFiles(e.dataTransfer)) return;
+    e.preventDefault();
+    chatDragCounterRef.current += 1;
+    setIsChatDragging(true);
+  }, []);
+
+  const handleChatDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+    if (!hasDraggedFiles(e.dataTransfer)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    if (chatDragCounterRef.current === 0) {
+      chatDragCounterRef.current = 1;
+      setIsChatDragging(true);
+    }
+  }, []);
+
+  const handleChatDragLeave = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+    if (!hasDraggedFiles(e.dataTransfer)) return;
+    e.preventDefault();
+    chatDragCounterRef.current = Math.max(0, chatDragCounterRef.current - 1);
+    if (chatDragCounterRef.current === 0) {
+      setIsChatDragging(false);
+    }
+  }, []);
+
+  const handleChatDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+    if (!hasDraggedFiles(e.dataTransfer)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    chatDragCounterRef.current = 0;
+    setIsChatDragging(false);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      setDroppedFilesBatch({
+        id: Date.now() + Math.random(),
+        files: Array.from(e.dataTransfer.files),
+      });
+    }
+  }, []);
+
   return (
     <div className={`flex h-screen w-full overflow-hidden transition-colors duration-200 ${isDarkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       {/* Lightbox Modal for Images */}
@@ -801,55 +864,77 @@ function HomePageInner() {
           </div>
         </header>
 
-        {/* In-chat search bar */}
-        {isSearchOpen && (
-          <div className="flex items-center gap-2 px-4 py-2 border-b border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/90 backdrop-blur-sm animate-in slide-in-from-top-2 duration-200">
-            <Search className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm kiếm tin nhắn trong cuộc hội thoại..."
-              className="flex-1 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
-            />
-            {searchQuery && (
-              <span className="text-[11px] text-slate-400 font-medium">
-                {filteredMessages.length} kết quả
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}
-              className="rounded-md p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        )}
+        {/* Chat Workspace Area (Full drop zone excluding sidebar & header) */}
+        <div
+          onDragEnter={handleChatDragEnter}
+          onDragOver={handleChatDragOver}
+          onDragLeave={handleChatDragLeave}
+          onDrop={handleChatDrop}
+          className="relative flex-1 flex flex-col min-h-0"
+        >
+          {isChatDragging && (
+            <div className="pointer-events-none absolute inset-3 z-30 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-blue-500 bg-blue-50/90 dark:bg-slate-900/90 text-blue-700 dark:text-blue-300 backdrop-blur-sm shadow-xl">
+              <div className="pointer-events-none flex flex-col items-center rounded-2xl bg-white/80 dark:bg-slate-950/80 px-8 py-6 shadow-md border border-blue-200 dark:border-blue-800/70">
+                <FileUp className="h-12 w-12 mb-3 animate-bounce text-blue-500" />
+                <p className="text-base font-bold">Thả tệp vào đoạn chat để đính kèm</p>
+                <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                  Hỗ trợ hình ảnh, PDF, Word và tệp mã nguồn (.py, .txt, .md, .json...)
+                </p>
+              </div>
+            </div>
+          )}
 
-        {/* Message Thread Area */}
-        <ChatMessageList
-          messages={searchQuery.trim() ? filteredMessages : (activeConversation?.messages || [])}
-          isGenerating={isGenerating && !searchQuery}
-          onSelectSuggestion={(q) => handleSendMessage(q, [])}
-          onViewImage={(url, name) => setLightboxData({ url, name })}
-          onViewDocument={(att) => setViewingDocAttachment(att)}
-          onRegenerate={handleRegenerateResponse}
-          onDeleteMessage={handleDeleteMessage}
-          onEditUserMessage={handleEditUserMessage}
-        />
+          {/* In-chat search bar */}
+          {isSearchOpen && (
+            <div className="flex items-center gap-2 px-4 py-2 border-b border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/90 backdrop-blur-sm animate-in slide-in-from-top-2 duration-200">
+              <Search className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm kiếm tin nhắn trong cuộc hội thoại..."
+                className="flex-1 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
+              />
+              {searchQuery && (
+                <span className="text-[11px] text-slate-400 font-medium">
+                  {filteredMessages.length} kết quả
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}
+                className="rounded-md p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
 
-        {/* Bottom Composer Box */}
-        <ChatInput
-          onSendMessage={handleSendMessage}
-          onViewImage={(url, name) => setLightboxData({ url, name })}
-          onViewDocument={(att) => setViewingDocAttachment(att)}
-          isGenerating={isGenerating}
-          onStopGenerating={handleStopGenerating}
-          disabled={isSearchOpen && !!searchQuery}
-          externalInputText={injectedText}
-        />
+          {/* Message Thread Area */}
+          <ChatMessageList
+            messages={searchQuery.trim() ? filteredMessages : (activeConversation?.messages || [])}
+            isGenerating={isGenerating && !searchQuery}
+            onSelectSuggestion={(q) => handleSendMessage(q, [])}
+            onViewImage={(url, name) => setLightboxData({ url, name })}
+            onViewDocument={(att) => setViewingDocAttachment(att)}
+            onRegenerate={handleRegenerateResponse}
+            onDeleteMessage={handleDeleteMessage}
+            onEditUserMessage={handleEditUserMessage}
+          />
+
+          {/* Bottom Composer Box */}
+          <ChatInput
+            onSendMessage={handleSendMessage}
+            onViewImage={(url, name) => setLightboxData({ url, name })}
+            onViewDocument={(att) => setViewingDocAttachment(att)}
+            isGenerating={isGenerating}
+            onStopGenerating={handleStopGenerating}
+            disabled={isSearchOpen && !!searchQuery}
+            externalInputText={injectedText}
+            droppedFilesBatch={droppedFilesBatch}
+          />
+        </div>
       </div>
     </div>
   );

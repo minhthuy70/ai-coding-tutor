@@ -7,7 +7,6 @@ import {
   Loader2, 
   AlertCircle, 
   X, 
-  FileUp, 
   Sparkles,
   ClipboardCheck,
   CheckCircle2,
@@ -28,6 +27,7 @@ interface ChatInputProps {
   disabled?: boolean;
   onOpenPromptTemplates?: () => void;
   externalInputText?: string;
+  droppedFilesBatch?: { id: number; files: File[] } | null;
 }
 
 const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
@@ -57,18 +57,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   disabled = false,
   onOpenPromptTemplates,
   externalInputText,
+  droppedFilesBatch,
 }) => {
   const [inputText, setInputText] = useState('');
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<any>(null);
   const [stagedAttachments, setStagedAttachments] = useState<ChatAttachment[]>([]);
   const [validationErrors, setValidationErrors] = useState<FileValidationError[]>([]);
-  const [isDragging, setIsDragging] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [pasteNotification, setPasteNotification] = useState<string | null>(null);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const lastProcessedDropIdRef = useRef<number | null>(null);
 
   // Auto-resize textarea
   const adjustTextareaHeight = useCallback(() => {
@@ -365,26 +366,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      processFiles(e.dataTransfer.files);
+  useEffect(() => {
+    if (
+      droppedFilesBatch &&
+      droppedFilesBatch.files.length > 0 &&
+      droppedFilesBatch.id !== lastProcessedDropIdRef.current
+    ) {
+      lastProcessedDropIdRef.current = droppedFilesBatch.id;
+      processFiles(droppedFilesBatch.files);
+      textareaRef.current?.focus();
     }
-  };
+  }, [droppedFilesBatch, processFiles]);
 
   const hasContent = inputText.trim().length > 0 || stagedAttachments.length > 0;
   const wordCount = inputText.trim() ? inputText.trim().split(/\s+/).length : 0;
@@ -461,22 +453,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
       {/* Main Composer Box */}
       <div
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        className={`relative flex flex-col rounded-2xl border bg-white dark:bg-slate-900 transition-all duration-200 ${
-          isDragging 
-            ? 'border-blue-500 bg-blue-50/30 dark:bg-blue-950/30 ring-4 ring-blue-500/20 scale-[1.005] shadow-lg shadow-blue-500/10' 
-            : 'border-slate-200 dark:border-slate-700 shadow-sm focus-within:border-blue-500 focus-within:ring-3 focus-within:ring-blue-500/15 focus-within:shadow-md dark:focus-within:border-blue-600 dark:focus-within:ring-blue-600/15'
-        }`}
+        className="relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm transition-all duration-200 focus-within:border-blue-500 focus-within:ring-3 focus-within:ring-blue-500/15 focus-within:shadow-md dark:focus-within:border-blue-600 dark:focus-within:ring-blue-600/15"
       >
-        {isDragging && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-2xl bg-blue-50/95 dark:bg-slate-900/95 text-blue-700 dark:text-blue-400 backdrop-blur-sm">
-            <FileUp className="h-10 w-10 mb-3 animate-bounce text-blue-500" />
-            <p className="text-sm font-bold">Thả tệp để đính kèm</p>
-            <p className="text-xs text-blue-500 dark:text-blue-400 mt-1">Hình ảnh, PDF, code...</p>
-          </div>
-        )}
 
         {/* Staged Attachments Preview Strip */}
         {stagedAttachments.length > 0 && (
