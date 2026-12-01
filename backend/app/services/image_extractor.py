@@ -12,6 +12,7 @@ Description:
 import os
 import re
 import io
+import asyncio
 import hashlib
 import logging
 import warnings
@@ -282,10 +283,14 @@ class ImageExtractor:
                     "Trả về kết quả bằng định dạng Markdown ngắn gọn, rõ ràng, không tự ý viết giải thuật thay thế."
                 )
 
-                response = model.generate_content([
-                    vision_prompt,
-                    {"mime_type": effective_mime, "data": processed_bytes}
-                ])
+                response = await asyncio.to_thread(
+                    model.generate_content,
+                    [
+                        vision_prompt,
+                        {"mime_type": effective_mime, "data": processed_bytes},
+                    ],
+                    request_options={"timeout": 18, "retry": None},
+                )
                 extracted_text = response.text or "[Không phát hiện văn bản hoặc mã nguồn trong ảnh]"
             except Exception as e:
                 logger.error(f"Lỗi khi gọi Gemini Vision API cho {sanitized_name}: {e}")

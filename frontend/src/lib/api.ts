@@ -77,7 +77,7 @@ export const sendMultimodalChat = async (
       headers: {
         'Content-Type': 'multipart/form-data',
       },
-      timeout: 30000, // 30s timeout for vision & LLM
+      timeout: 45000, // 45s timeout for RAG + vision & LLM
     }
   );
   return response.data;

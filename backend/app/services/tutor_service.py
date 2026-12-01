@@ -10,6 +10,7 @@ Description:
 
 import os
 import re
+import time
 import asyncio
 import logging
 from typing import List, Dict, Any, Optional
@@ -190,7 +191,7 @@ class TutorService:
                 import google.generativeai as genai
                 genai.configure(api_key=self.api_key, transport="rest")
                 candidate_models = [self.model_name]
-                for alt in ["gemini-3-flash-preview", "gemini-3.5-flash"]:
+                for alt in ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"]:
                     if alt not in candidate_models:
                         candidate_models.append(alt)
 
@@ -205,7 +206,11 @@ class TutorService:
                                 "max_output_tokens": 512,
                             },
                         )
-                        response = await asyncio.to_thread(client.generate_content, prompt.strip() or "Xin chào")
+                        response = await asyncio.to_thread(
+                            client.generate_content,
+                            prompt.strip() or "Xin chào",
+                            request_options={"timeout": 12, "retry": None},
+                        )
                         return {
                             "reply": response.text,
                             "sources": [],
@@ -237,13 +242,20 @@ class TutorService:
             images_data=images_data
         )
 
-        # 2. Truy xuất RAG Chunks từ Dual-Collection ChromaDB + Hình minh họa book_images
-        rag_chunks = rag_service.search(
-            query=search_query,
-            language=detected_lang,
-            top_k=settings.RAG_TOP_K or 4
+        # 2. Truy xuất song song RAG Chunks từ Dual-Collection ChromaDB + Hình minh họa book_images (không chặn event loop)
+        rag_chunks, image_chunks = await asyncio.gather(
+            asyncio.to_thread(
+                rag_service.search,
+                query=search_query,
+                language=detected_lang,
+                top_k=settings.RAG_TOP_K or 4,
+            ),
+            asyncio.to_thread(
+                rag_service.search_images,
+                query=search_query,
+                top_k=2,
+            ),
         )
-        image_chunks = rag_service.search_images(query=search_query, top_k=2)
         rag_chunks_with_images = rag_chunks + image_chunks
 
         # 3. Đóng gói Unified Context
@@ -265,11 +277,18 @@ class TutorService:
             
             # Danh sách mô hình tối ưu theo thứ tự ưu tiên
             candidate_models = [self.model_name]
-            for alt in ["gemini-3-flash-preview", "gemini-3.5-flash"]:
+            for alt in ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"]:
                 if alt not in candidate_models:
                     candidate_models.append(alt)
 
-            for m_name in candidate_models:
+            llm_start = time.monotonic()
+            for idx, m_name in enumerate(candidate_models):
+                elapsed = time.monotonic() - llm_start
+                # Đảm bảo toàn bộ lượt gọi LLM không vượt quá timeout của Frontend
+                if elapsed > 26:
+                    logger.warning("Đã hết ngân sách thời gian LLM (26s), chuyển sang chế độ Socratic Fallback.")
+                    break
+                per_call_timeout = 24 if idx == 0 else max(8, int(28 - elapsed))
                 try:
                     client = genai.GenerativeModel(
                         model_name=m_name,
@@ -281,7 +300,11 @@ class TutorService:
                         }
                     )
                     user_content = payload["unified_context"]
-                    response = await asyncio.to_thread(client.generate_content, user_content)
+                    response = await asyncio.to_thread(
+                        client.generate_content,
+                        user_content,
+                        request_options={"timeout": per_call_timeout, "retry": None},
+                    )
                     reply_text = response.text
 
                     # Tạo danh sách câu hỏi gợi ý
