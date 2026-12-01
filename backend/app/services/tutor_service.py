@@ -43,6 +43,13 @@ NGUYÊN TẮC HOẠT ĐỘNG BẮT BUỘC:
    - Chỉ đưa ra gợi ý logic hoặc snippet 1-2 dòng tối giản minh họa cho khái niệm trừu tượng.
 """
 
+CHITCHAT_SYSTEM_PROMPT = """Bạn là "Socratic Python Tutor" - Trợ giảng lập trình thân thiện của trường Đại học.
+Sinh viên vừa gửi một lời chào hỏi hoặc câu xã giao ngắn (chưa có bài tập, mã nguồn hay câu hỏi kỹ thuật cụ thể).
+YÊU CẦU:
+- Đáp lại thân thiện, ngắn gọn (2-4 câu) bằng tiếng Việt.
+- Mời sinh viên gửi câu hỏi lập trình, dán đoạn mã nguồn hoặc tải ảnh chụp màn hình lỗi để được hướng dẫn theo phương pháp gợi mở Socratic.
+- Tuyệt đối KHÔNG tự bịa hay viện dẫn bất kỳ tên giáo trình, mục sách, hàm hay thuật toán cụ thể nào khi sinh viên chưa hỏi."""
+
 
 class TutorService:
     def __init__(self):
@@ -69,6 +76,22 @@ class TutorService:
             except Exception as e:
                 logger.warning(f"Không thể khởi tạo Gemini API: {e}. Kích hoạt chế độ Socratic Fallback.")
                 self._genai_client = None
+
+    def _build_chitchat_fallback(self) -> Dict[str, Any]:
+        """Phản hồi chào hỏi gọn gàng khi người dùng chưa gửi câu hỏi kỹ thuật và chưa dùng LLM."""
+        return {
+            "reply": (
+                "Chào bạn! Rất vui được đồng hành cùng bạn trong phiên học hôm nay.\n\n"
+                "Mình là **Socratic Coding Tutor** — trợ giảng hỗ trợ bạn tự gỡ lỗi và hiểu sâu bản chất thuật toán. "
+                "Bạn hãy gửi **câu hỏi lập trình**, **đính kèm file code** (`.py`, `.cpp`, `.java`...) hoặc **ảnh chụp màn hình lỗi** để tụi mình bắt đầu nhé!"
+            ),
+            "sources": [],
+            "follow_ups": [
+                "List khác gì Tuple vậy thầy?",
+                "Giúp em phân tích độ phức tạp Big-O của QuickSort",
+                "Cách kiểm tra và sửa lỗi IndexError trong Python",
+            ],
+        }
 
     def _build_socratic_fallback(
         self,
@@ -152,6 +175,50 @@ class TutorService:
         """
         code_files_data = code_files_data or []
         images_data = images_data or []
+
+        # 0. Adaptive RAG Gate: bỏ qua truy vấn RAG nếu chỉ là lời chào / xã giao thuần túy
+        if query_synthesizer.is_chitchat_or_non_technical(
+            prompt=prompt,
+            files_data=code_files_data,
+            images_data=images_data,
+        ):
+            logger.info("Adaptive RAG Gate: Bỏ qua ChromaDB RAG cho tin nhắn xã giao.")
+            if not self.api_key and (settings.GEMINI_API_KEY or os.getenv("GEMINI_API_KEY")):
+                self.api_key = settings.GEMINI_API_KEY or os.getenv("GEMINI_API_KEY", "")
+
+            if self.api_key:
+                import google.generativeai as genai
+                genai.configure(api_key=self.api_key, transport="rest")
+                candidate_models = [self.model_name]
+                for alt in ["gemini-3-flash-preview", "gemini-3.5-flash"]:
+                    if alt not in candidate_models:
+                        candidate_models.append(alt)
+
+                for m_name in candidate_models:
+                    try:
+                        client = genai.GenerativeModel(
+                            model_name=m_name,
+                            system_instruction=CHITCHAT_SYSTEM_PROMPT,
+                            generation_config={
+                                "temperature": 0.4,
+                                "top_p": 0.95,
+                                "max_output_tokens": 512,
+                            },
+                        )
+                        response = await asyncio.to_thread(client.generate_content, prompt.strip() or "Xin chào")
+                        return {
+                            "reply": response.text,
+                            "sources": [],
+                            "follow_ups": [
+                                "List khác gì Tuple vậy thầy?",
+                                "Binary search hoạt động thế nào?",
+                                "Giúp em sửa lỗi code Python bị IndexError",
+                            ],
+                        }
+                    except Exception as e:
+                        logger.warning(f"Chitchat Gemini {m_name} gặp sự cố ({e}), thử mô hình kế tiếp...")
+
+            return self._build_chitchat_fallback()
 
         # 1. Rút trích Search Query & Nhận diện ngôn ngữ
         search_query = query_synthesizer.extract_core_search_query(

@@ -539,7 +539,8 @@ class RAGService:
 
         expanded_q = self.expand_query(query)
         all_kw = extract_keywords(f"{query} {expanded_q}")
-        primary_keywords = [kw for kw in all_kw if len(kw) >= 3][:6]
+        non_tech_greetings = {"alo", "alô", "hi", "hello", "hey", "chào", "thầy", "bạn", "bot", "ad", "ok", "oke", "thanks", "thank", "bye"}
+        primary_keywords = [kw for kw in all_kw if len(kw) >= 3 and kw.lower() not in non_tech_greetings][:6]
         if not primary_keywords:
             return []
 
@@ -556,10 +557,19 @@ class RAGService:
                 for cid, cdoc, cm in zip(r.get("ids", []), r.get("documents", []), r.get("metadatas", [])):
                     if cid not in matched:
                         doc_lower = (cdoc or "").lower()
-                        hits = sum(1 for k in primary_keywords if k.lower() in doc_lower)
-                        # Bonus if explicit Figure/Hình caption matches keyword
                         caption = (cm or {}).get("caption", "")
-                        cap_hits = sum(1 for k in primary_keywords if k.lower() in caption.lower())
+                        cap_lower = caption.lower()
+                        # Yêu cầu khớp nguyên từ (word boundary) để tránh khớp chuỗi con nhiễu
+                        hits = sum(
+                            1 for k in primary_keywords
+                            if re.search(rf"(?<!\w){re.escape(k.lower())}(?!\w)", doc_lower)
+                        )
+                        cap_hits = sum(
+                            1 for k in primary_keywords
+                            if re.search(rf"(?<!\w){re.escape(k.lower())}(?!\w)", cap_lower)
+                        )
+                        if hits + cap_hits == 0:
+                            continue
                         score = min(0.95, 0.55 + 0.08 * hits + 0.10 * cap_hits)
                         matched[cid] = {
                             "chunk_id": cid,

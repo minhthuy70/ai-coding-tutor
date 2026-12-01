@@ -54,6 +54,36 @@ LANGUAGE_KEYWORDS = {
 }
 
 
+# Các mẫu tin nhắn xã giao / chào hỏi thuần túy không cần tra cứu giáo trình RAG
+CHITCHAT_EXACT_REGEX = re.compile(
+    r"^(?:"
+    r"(?:alo|alô|hi|hello|hey|yo|hế lô|helo)(?:\s+(?:alo|alô|thầy|cô|bạn|ad|admin|bot|trợ giảng|ơi|ạ|nhé|nha))*|"
+    r"(?:xin\s+)?chào(?:\s+(?:thầy|cô|bạn|ad|admin|bot|trợ giảng|buổi sáng|buổi chiều|buổi tối|ạ|nhé|nha))*|"
+    r"(?:dạ\s+|vâng\s+)?(?:thầy|cô|bạn|ad|admin|bot)\s+ơi(?:\s+ạ)?|"
+    r"(?:dạ|vâng|ok|oke|okie|okay|ừ|uh|ừm|ờ|được rồi|rõ rồi|hiểu rồi|biết rồi)(?:\s+(?:thầy|cô|bạn|ad|bot|ạ|nhé|nha))*|"
+    r"(?:(?:dạ|vâng|ok|oke|okie|okay|ừ|uh|ừm|ờ)\s+)*(?:em\s+|mình\s+)?(?:cảm ơn|cám ơn|thank|thanks|thank you|tks|ty)(?:\s+(?:thầy|cô|bạn|ad|admin|bot|nhiều|rất nhiều|ạ|nhé|nha))*|"
+    r"(?:tạm biệt|bye|goodbye|bye bye|hẹn gặp lại)(?:\s+(?:thầy|cô|bạn|nhé|nha|ạ))*|"
+    r"(?:bạn|thầy|bot|hệ thống)\s+(?:là ai|tên gì|tên là gì|làm được gì|có khỏe không)|"
+    r"(?:có ai ở đó không|có ở đây không|alooo+|hihi+|haha+|hehe+|kkk+|test|testing|test thử)"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Từ khóa tín hiệu kỹ thuật: nếu xuất hiện thì LUÔN bật RAG
+TECHNICAL_SIGNAL_REGEX = re.compile(
+    r"(```|\.[a-z0-9]{1,5}\b|==|!=|<=|>=|->|=>|\(\)|"
+    r"\b(?:python|py|cpp|c\+\+|java|javascript|js|typescript|ts|sql|html|css|oop|pep\s*8|pep8|"
+    r"big[-\s]*o|list|tuple|dict|set|array|mảng|stack|queue|deque|tree|cây|bst|avl|graph|đồ thị|"
+    r"sort|quicksort|mergesort|search|binary|hash|linked|node|pointer|con trỏ|recursion|đệ quy|"
+    r"loop|vòng lặp|for|while|if|elif|else|def|class|object|struct|import|return|yield|lambda|"
+    r"async|await|thread|process|api|http|json|xml|yaml|csv|database|db|chromadb|rag|git|docker|"
+    r"error|exception|traceback|bug|debug|syntax|logic|runtime|compile|biên dịch|memory|bộ nhớ|"
+    r"hàm|biến|kiểu dữ liệu|thuật toán|algorithm|code|mã nguồn|lỗi|sai|tối ưu|độ phức tạp|"
+    r"kế thừa|đa hình|đóng gói|trừu tượng|test\s*case|fibonacci|decorator|generator|chương trình)\b)",
+    re.IGNORECASE,
+)
+
+
 class QuerySynthesizer:
     """
     Bộ tổng hợp ngữ cảnh đa phương thức và sinh truy vấn RAG tối ưu.
@@ -61,6 +91,45 @@ class QuerySynthesizer:
 
     def __init__(self):
         self.max_search_query_chars = 250
+
+    def is_chitchat_or_non_technical(
+        self,
+        prompt: str = "",
+        files_data: Optional[List[Dict[str, Any]]] = None,
+        images_data: Optional[List[Dict[str, Any]]] = None
+    ) -> bool:
+        """
+        Adaptive RAG Gate: xác định tin nhắn có phải chào hỏi / xã giao thuần túy không.
+        - Nếu có file code hoặc ảnh đính kèm: luôn trả về False (luôn bật RAG).
+        - Nếu có lỗi hoặc từ khóa kỹ thuật: luôn trả về False (luôn bật RAG).
+        - Chỉ trả về True cho tin nhắn rỗng hoặc chào hỏi/cảm ơn/xã giao thuần túy.
+        """
+        if files_data or images_data:
+            return False
+
+        clean = (prompt or "").strip()
+        if not clean:
+            return True
+
+        if self.extract_consolidated_errors(clean) or self.detect_programming_language(clean):
+            return False
+
+        if TECHNICAL_SIGNAL_REGEX.search(clean):
+            return False
+
+        normalized = re.sub(r"[^\w\sàáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]", " ", clean.lower())
+        normalized = re.sub(r"\s+", " ", normalized).strip()
+        if not normalized:
+            return True
+
+        if CHITCHAT_EXACT_REGEX.match(normalized):
+            return True
+
+        # Tin nhắn chỉ gồm 1 token quá ngắn (< 3 ký tự) và không phải thuật ngữ lập trình
+        if " " not in normalized and len(normalized) <= 2 and normalized not in {"c", "go", "io", "ai", "dp", "ui", "os", "db"}:
+            return True
+
+        return False
 
     def extract_consolidated_errors(
         self,
@@ -353,16 +422,21 @@ class QuerySynthesizer:
                     processed_images.append(ocr_res)
 
         # 3. Tạo search query và nhận diện ngôn ngữ
-        search_query = self.extract_core_search_query(prompt, processed_files, processed_images)
+        is_chitchat = self.is_chitchat_or_non_technical(prompt, processed_files, processed_images)
+        search_query = "" if is_chitchat else self.extract_core_search_query(prompt, processed_files, processed_images)
         detected_lang = language_filter or self.detect_programming_language(prompt, processed_files, processed_images)
 
-        # 4. Tìm kiếm tri thức từ RAGService
-        logger.info(f"RAG Search Query: '{search_query}' (Language: {detected_lang}, Top-K: {rag_top_k})")
-        rag_chunks = rag_service.search(
-            query=search_query,
-            language=detected_lang,
-            top_k=rag_top_k
-        )
+        # 4. Tìm kiếm tri thức từ RAGService (Adaptive RAG: bỏ qua khi là xã giao thuần túy)
+        if is_chitchat:
+            logger.info("Adaptive RAG Gate: Tin nhắn xã giao/chào hỏi -> Bỏ qua truy vấn RAG.")
+            rag_chunks = []
+        else:
+            logger.info(f"RAG Search Query: '{search_query}' (Language: {detected_lang}, Top-K: {rag_top_k})")
+            rag_chunks = rag_service.search(
+                query=search_query,
+                language=detected_lang,
+                top_k=rag_top_k
+            )
 
         # 5. Đóng gói Unified Context Payload
         payload = self.build_unified_payload(
