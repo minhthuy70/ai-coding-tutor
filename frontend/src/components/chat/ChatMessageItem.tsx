@@ -623,6 +623,29 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             </div>
           )}
 
+          {/* Follow-up Suggestion Chips */}
+          {!isUser && message.suggestedFollowUps && message.suggestedFollowUps.length > 0 && onSelectFollowUp && (
+            <div className="pt-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-2">
+                <CornerDownRight className="h-3 w-3 text-blue-500" />
+                <span>Gợi ý câu hỏi tiếp theo:</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {message.suggestedFollowUps.map((chip, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => onSelectFollowUp(chip)}
+                    className="flex items-center gap-1.5 rounded-2xl border border-blue-200 dark:border-blue-800/60 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:border-blue-400 dark:hover:border-blue-500 px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 shadow-sm transition-all active:scale-95 hover:-translate-y-0.5 text-left"
+                  >
+                    <Sparkles className="h-3 w-3 text-blue-500 shrink-0" />
+                    <span>{chip}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Assistant Action Bar */}
           {!isUser && !message.isStreaming && (
             <div className="mt-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 bg-gradient-to-br from-slate-50 to-white dark:from-slate-800/60 dark:to-slate-800/40 p-3 shadow-xs">
@@ -715,29 +738,6 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                     <ThumbsDown className="h-3.5 w-3.5" />
                   </button>
                 </div>
-              </div>
-            </div>
-          )}
-
-          {/* Follow-up Suggestion Chips */}
-          {!isUser && message.suggestedFollowUps && message.suggestedFollowUps.length > 0 && onSelectFollowUp && (
-            <div className="pt-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-2">
-                <CornerDownRight className="h-3 w-3 text-blue-500" />
-                <span>Gợi ý câu hỏi tiếp theo:</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {message.suggestedFollowUps.map((chip, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => onSelectFollowUp(chip)}
-                    className="flex items-center gap-1.5 rounded-2xl border border-blue-200 dark:border-blue-800/60 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:border-blue-400 dark:hover:border-blue-500 px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 shadow-sm transition-all active:scale-95 hover:-translate-y-0.5 text-left"
-                  >
-                    <Sparkles className="h-3 w-3 text-blue-500 shrink-0" />
-                    <span>{chip}</span>
-                  </button>
-                ))}
               </div>
             </div>
           )}
