@@ -350,19 +350,13 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
   };
 
   return (
-    <div
-      className={`group w-full py-5 px-4 md:px-8 transition-all duration-150 ${
-        isUser 
-          ? 'bg-white dark:bg-slate-950 hover:bg-slate-50/50 dark:hover:bg-slate-950/80' 
-          : 'bg-slate-50/80 dark:bg-slate-900/50 border-y border-slate-100 dark:border-slate-800/60'
-      }`}
-    >
-      <div className="max-w-4xl mx-auto flex gap-4 items-start">
+    <div className="group w-full py-4 px-4 md:px-8 bg-transparent transition-all duration-150">
+      <div className={`max-w-4xl mx-auto flex gap-3.5 items-start ${isUser ? 'flex-row-reverse' : ''}`}>
         {/* Avatar */}
         <div
           className={`relative h-9 w-9 rounded-full flex items-center justify-center shrink-0 text-white font-medium shadow-md transition-transform duration-150 group-hover:scale-105 ${
             isUser 
-              ? 'bg-gradient-to-br from-slate-600 to-slate-800 dark:from-slate-500 dark:to-slate-700 ring-2 ring-slate-200 dark:ring-slate-700' 
+              ? 'bg-gradient-to-br from-blue-600 to-indigo-600 ring-2 ring-blue-200 dark:ring-blue-900/60' 
               : 'bg-gradient-to-br from-blue-500 to-indigo-600 ring-2 ring-blue-100 dark:ring-blue-900/50'
           }`}
           aria-hidden="true"
@@ -378,10 +372,10 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 min-w-0 space-y-2.5">
+        <div className={`flex-1 min-w-0 space-y-2.5 ${isUser ? 'flex flex-col items-end' : ''}`}>
           {/* Header Row */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          <div className={`flex items-center justify-between gap-3 ${isUser ? 'w-full flex-row-reverse' : ''}`}>
+            <div className={`flex items-center gap-2 ${isUser ? 'flex-row-reverse' : ''}`}>
               <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
                 {isUser ? 'Bạn' : 'Trợ lý AI'}
               </span>
@@ -444,7 +438,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
 
           {/* User Message Editing Mode */}
           {isUser && isEditingUser ? (
-            <div className="space-y-2.5 pt-1">
+            <div className="w-full max-w-2xl space-y-2.5 pt-1">
               <textarea
                 value={editUserText}
                 onChange={(e) => setEditUserText(e.target.value)}
@@ -452,7 +446,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                 className="w-full rounded-xl border border-blue-400 bg-white dark:bg-slate-800 p-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 resize-none transition-all"
                 autoFocus
               />
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={handleSaveUserEdit}
@@ -472,7 +466,13 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
           ) : (
             /* Regular Message Text */
             message.content && (
-              <div className="text-sm text-slate-800 dark:text-slate-200 break-words leading-relaxed">
+              <div
+                className={
+                  isUser
+                    ? 'max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm border border-blue-200/80 dark:border-blue-500/30 bg-blue-50/90 dark:bg-blue-600/20 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 shadow-xs break-words leading-relaxed text-left'
+                    : 'text-sm text-slate-800 dark:text-slate-200 break-words leading-relaxed'
+                }
+              >
                 {renderFormattedContent(message.content)}
                 {message.isStreaming && (
                   <span className="inline-block w-[3px] h-4 ml-1 bg-blue-500 animate-pulse rounded-sm align-middle" />
@@ -604,12 +604,12 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
 
           {/* Attachments Section */}
           {message.attachments && message.attachments.length > 0 && (
-            <div className="space-y-1.5 pt-1">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <div className={`space-y-1.5 pt-1 ${isUser ? 'flex flex-col items-end max-w-[85%] sm:max-w-[75%]' : ''}`}>
+              <div className={`flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 ${isUser ? 'justify-end' : ''}`}>
                 <FileCheck className="h-3.5 w-3.5 text-blue-500" />
                 <span>Tệp đính kèm ({message.attachments.length}):</span>
               </div>
-              <div className="flex flex-wrap gap-2 pt-0.5">
+              <div className={`flex flex-wrap gap-2 pt-0.5 ${isUser ? 'justify-end' : ''}`}>
                 {message.attachments.map((att) => (
                   <AttachmentBadge
                     key={att.id}
