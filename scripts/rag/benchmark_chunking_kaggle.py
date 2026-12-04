@@ -185,13 +185,14 @@ def evaluate_retrieval(chunks: list[dict], queries: list[dict], tokenizer, model
     query_vecs = encode_texts([q["query"] for q in queries], tokenizer, model, device)
 
     sims = query_vecs @ chunk_vecs.T  # Cosine similarity (L2-normalized)
-    hit3, hit5, mrr5, recall5 = [], [], [], []
+    hit1, hit3, hit5, mrr5, recall5 = [], [], [], [], []
 
     for qi, q in enumerate(queries):
         expected_docs = set(q.get("expected_doc_ids", []))
         top_idx = np.argsort(-sims[qi])[:TOP_K]
         retrieved_docs = [chunks[idx]["doc_id"] for idx in top_idx]
 
+        hit1.append(1.0 if retrieved_docs[:1] and retrieved_docs[0] in expected_docs else 0.0)
         hit3.append(1.0 if any(d in expected_docs for d in retrieved_docs[:3]) else 0.0)
         hit5.append(1.0 if any(d in expected_docs for d in retrieved_docs[:5]) else 0.0)
 
@@ -207,6 +208,7 @@ def evaluate_retrieval(chunks: list[dict], queries: list[dict], tokenizer, model
 
     return {
         "num_queries": len(queries),
+        "hit_rate@1": round(100.0 * float(np.mean(hit1)), 2),
         "hit_rate@3": round(100.0 * float(np.mean(hit3)), 2),
         "hit_rate@5": round(100.0 * float(np.mean(hit5)), 2),
         "mrr@5": round(float(np.mean(mrr5)), 4),
@@ -216,9 +218,9 @@ def evaluate_retrieval(chunks: list[dict], queries: list[dict], tokenizer, model
 
 def resolve_inputs():
     input_root = Path("/kaggle/input")
-    q_matches = list(input_root.rglob("eval_queries_100.json"))
+    q_matches = list(input_root.rglob("eval_queries_100_hard.json"))
     if not q_matches:
-        raise FileNotFoundError(f"Cannot find eval_queries_100.json under {input_root}")
+        raise FileNotFoundError(f"Cannot find eval_queries_100_hard.json under {input_root}")
     md_files = sorted(input_root.rglob("*.md"))
     return md_files, q_matches[0]
 
