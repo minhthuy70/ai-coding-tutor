@@ -1,14 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Self-contained Chunking Strategy Benchmark for Kaggle (GPU T4 / P100).
-Compares 3 chunking strategies:
-  1. Fixed-Size Token Chunking (500 tokens, overlap 50)
-  2. Recursive Markdown Header Chunking
-  3. AST-Aware & Contextual Chunking (Proposed)
-
-Outputs:
-  - Stage 1: Structural Quality Audit (total chunks, mean/max tokens, unclosed code blocks %)
-  - Stage 2: Retrieval Performance (Hit@3, Hit@5, MRR@5, Recall@5) using Qwen/Qwen3-Embedding-0.6B
+Dual-Encoder + RRF Chunking Benchmark for Kaggle (GPU T4 / P100).
+Mirrors the production RAG pipeline:
+  - Text chunks (code_ratio < 0.5) -> Qwen/Qwen3-Embedding-0.6B (1024-d)
+  - Code chunks (code_ratio >= 0.5) -> jinaai/jina-embeddings-v2-base-code (768-d)
+  - Query -> Dual-Encoder Top-20 each -> RRF (k0 = 60) -> Top-5 metrics
 """
 
 import json
@@ -17,17 +13,14 @@ from pathlib import Path
 import numpy as np
 import tiktoken
 import torch
-from transformers import AutoModel, AutoTokenizer
+from transformers import AutoConfig, AutoModel, AutoTokenizer
 
-# ==============================================================================
-# CONFIGURATION (Adjust paths on Kaggle)
-# ==============================================================================
-CLEANED_MD_DIR = Path("/kaggle/input/ai-coding-tutor-cleaned-md")
-EVAL_QUERIES_PATH = Path("/kaggle/input/ai-coding-tutor-eval/eval_queries_100.json")
 OUTPUT_DIR = Path("/kaggle/working/chunking_eval_results")
-EMBED_MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
+QWEN_MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
+JINA_MODEL_NAME = "jinaai/jina-embeddings-v2-base-code"
 BATCH_SIZE = 8
 TOP_K = 5
+RRF_K0 = 60
 
 ENC = tiktoken.get_encoding("cl100k_base")
 
@@ -37,13 +30,24 @@ def count_tokens(text: str) -> int:
 
 
 def has_unclosed_code_block(text: str) -> bool:
-    fences = re.findall(r"(?m)^```", text)
-    return len(fences) % 2 != 0
+    return len(re.findall(r"(?m)^```", text)) % 2 != 0
 
 
-# ==============================================================================
-# 1. THREE CHUNKING STRATEGIES
-# ==============================================================================
+def compute_code_ratio(text: str) -> float:
+    lines = text.splitlines()
+    if not lines:
+        return 0.0
+    in_code = False
+    code_lines = 0
+    for ln in lines:
+        if ln.strip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            code_lines += 1
+    return code_lines / len(lines)
+
+
 def chunk_fixed_tokens(text: str, doc_id: str, max_tokens: int = 500, overlap: int = 50) -> list[dict]:
     tokens = ENC.encode(text, disallowed_special=())
     chunks = []
@@ -51,7 +55,7 @@ def chunk_fixed_tokens(text: str, doc_id: str, max_tokens: int = 500, overlap: i
     for i, start in enumerate(range(0, len(tokens), step)):
         piece = ENC.decode(tokens[start : start + max_tokens]).strip()
         if piece:
-            chunks.append({"id": f"{doc_id}__fixed_{i}", "doc_id": doc_id, "text": piece})
+            chunks.append({"id": f"{doc_id}__fixed_{i}", "doc_id": doc_id, "text": piece, "code_ratio": compute_code_ratio(piece)})
         if start + max_tokens >= len(tokens):
             break
     return chunks
@@ -59,39 +63,34 @@ def chunk_fixed_tokens(text: str, doc_id: str, max_tokens: int = 500, overlap: i
 
 def chunk_recursive_markdown(text: str, doc_id: str, max_tokens: int = 640) -> list[dict]:
     sections = re.split(r"(?m)(?=^#{1,4}\s+)", text)
-    chunks = []
-    idx = 0
+    chunks, idx = [], 0
     for sec in sections:
         sec = sec.strip()
         if not sec:
             continue
         if count_tokens(sec) <= max_tokens:
-            chunks.append({"id": f"{doc_id}__rec_{idx}", "doc_id": doc_id, "text": sec})
+            chunks.append({"id": f"{doc_id}__rec_{idx}", "doc_id": doc_id, "text": sec, "code_ratio": compute_code_ratio(sec)})
             idx += 1
         else:
-            paras = sec.split("\n\n")
             buf = ""
-            for p in paras:
+            for p in sec.split("\n\n"):
                 cand = f"{buf}\n\n{p}".strip() if buf else p
                 if count_tokens(cand) <= max_tokens:
                     buf = cand
                 else:
                     if buf:
-                        chunks.append({"id": f"{doc_id}__rec_{idx}", "doc_id": doc_id, "text": buf})
+                        chunks.append({"id": f"{doc_id}__rec_{idx}", "doc_id": doc_id, "text": buf, "code_ratio": compute_code_ratio(buf)})
                         idx += 1
                     buf = p if count_tokens(p) <= max_tokens else ENC.decode(ENC.encode(p, disallowed_special=())[:max_tokens])
             if buf:
-                chunks.append({"id": f"{doc_id}__rec_{idx}", "doc_id": doc_id, "text": buf})
+                chunks.append({"id": f"{doc_id}__rec_{idx}", "doc_id": doc_id, "text": buf, "code_ratio": compute_code_ratio(buf)})
                 idx += 1
     return chunks
 
 
 def chunk_ast_aware_contextual(text: str, doc_id: str, max_tokens: int = 640) -> list[dict]:
     lines = text.splitlines()
-    heading_stack = []
-    blocks = []
-    buf = []
-    in_code = False
+    heading_stack, blocks, buf, in_code = [], [], [], False
 
     def flush_buf():
         nonlocal buf
@@ -122,12 +121,10 @@ def chunk_ast_aware_contextual(text: str, doc_id: str, max_tokens: int = 640) ->
         header = f"> [Ngữ cảnh: {ctx}]\n\n"
         full = header + content
         if count_tokens(full) <= max_tokens:
-            chunks.append({"id": f"{doc_id}__ast_{idx}", "doc_id": doc_id, "text": full})
+            chunks.append({"id": f"{doc_id}__ast_{idx}", "doc_id": doc_id, "text": full, "code_ratio": compute_code_ratio(content)})
         else:
-            # Split only outside code blocks
             parts = re.split(r"(?ms)(```.*?```)", content)
-            cur = ""
-            sub_idx = 0
+            cur, sub_idx = "", 0
             for part in parts:
                 if not part.strip():
                     continue
@@ -136,17 +133,14 @@ def chunk_ast_aware_contextual(text: str, doc_id: str, max_tokens: int = 640) ->
                     cur = cand
                 else:
                     if cur:
-                        chunks.append({"id": f"{doc_id}__ast_{idx}_{sub_idx}", "doc_id": doc_id, "text": header + cur})
+                        chunks.append({"id": f"{doc_id}__ast_{idx}_{sub_idx}", "doc_id": doc_id, "text": header + cur, "code_ratio": compute_code_ratio(cur)})
                         sub_idx += 1
                     cur = part
             if cur:
-                chunks.append({"id": f"{doc_id}__ast_{idx}_{sub_idx}", "doc_id": doc_id, "text": header + cur})
+                chunks.append({"id": f"{doc_id}__ast_{idx}_{sub_idx}", "doc_id": doc_id, "text": header + cur, "code_ratio": compute_code_ratio(cur)})
     return chunks
 
 
-# ==============================================================================
-# 2. STAGE 1: STRUCTURAL QUALITY AUDIT
-# ==============================================================================
 def audit_chunks(chunks: list[dict]) -> dict:
     toks = [count_tokens(c["text"]) for c in chunks]
     unclosed = sum(1 for c in chunks if has_unclosed_code_block(c["text"]))
@@ -162,35 +156,73 @@ def audit_chunks(chunks: list[dict]) -> dict:
     }
 
 
-# ==============================================================================
-# 3. STAGE 2: GPU EMBEDDING & RETRIEVAL EVALUATION
-# ==============================================================================
 @torch.no_grad()
-def encode_texts(texts: list[str], tokenizer, model, device: str) -> np.ndarray:
+def encode_qwen(texts: list[str], tokenizer, model, device: str) -> np.ndarray:
+    if not texts:
+        return np.zeros((0, 1024), dtype=np.float32)
     all_vecs = []
     for i in range(0, len(texts), BATCH_SIZE):
-        batch = texts[i : i + BATCH_SIZE]
-        inputs = tokenizer(batch, padding=True, truncation=True, max_length=1024, return_tensors="pt").to(device)
+        inputs = tokenizer(texts[i : i + BATCH_SIZE], padding=True, truncation=True, max_length=1024, return_tensors="pt").to(device)
         outputs = model(**inputs)
-        # Last-token pooling (left-padding)
         vecs = outputs.last_hidden_state[:, -1, :]
         vecs = torch.nn.functional.normalize(vecs, p=2, dim=1)
         all_vecs.append(vecs.float().cpu().numpy())
-    return np.vstack(all_vecs) if all_vecs else np.zeros((0, 1024), dtype=np.float32)
+    return np.vstack(all_vecs)
 
 
-def evaluate_retrieval(chunks: list[dict], queries: list[dict], tokenizer, model, device: str) -> dict:
-    chunk_texts = [c["text"] for c in chunks]
-    chunk_vecs = encode_texts(chunk_texts, tokenizer, model, device)
-    query_vecs = encode_texts([q["query"] for q in queries], tokenizer, model, device)
+@torch.no_grad()
+def encode_jina(texts: list[str], tokenizer, model, device: str) -> np.ndarray:
+    if not texts:
+        return np.zeros((0, 768), dtype=np.float32)
+    all_vecs = []
+    for i in range(0, len(texts), BATCH_SIZE):
+        inputs = tokenizer(texts[i : i + BATCH_SIZE], padding=True, truncation=True, max_length=1024, return_token_type_ids=False, return_tensors="pt").to(device)
+        inputs["token_type_ids"] = torch.zeros_like(inputs["input_ids"])
+        inputs["position_ids"] = torch.arange(inputs["input_ids"].shape[1], device=device).unsqueeze(0).expand_as(inputs["input_ids"])
+        outputs = model(**inputs)
+        mask = inputs["attention_mask"].unsqueeze(-1).expand(outputs.last_hidden_state.size()).float()
+        vecs = torch.sum(outputs.last_hidden_state * mask, 1) / torch.clamp(mask.sum(1), min=1e-9)
+        vecs = torch.nn.functional.normalize(vecs, p=2, dim=1)
+        all_vecs.append(vecs.float().cpu().numpy())
+    return np.vstack(all_vecs)
 
-    sims = query_vecs @ chunk_vecs.T  # Cosine similarity (L2-normalized)
+
+def evaluate_dual_encoder_rrf(chunks: list[dict], queries: list[dict], q_tok, q_mod, j_tok, j_mod, device: str) -> dict:
+    text_chunks = [c for c in chunks if c["code_ratio"] < 0.5]
+    code_chunks = [c for c in chunks if c["code_ratio"] >= 0.5]
+
+    t_vecs = encode_qwen([c["text"] for c in text_chunks], q_tok, q_mod, device)
+    c_vecs = encode_jina([c["text"] for c in code_chunks], j_tok, j_mod, device)
+
+    q_texts = [q["query"] for q in queries]
+    qt_vecs = encode_qwen(q_texts, q_tok, q_mod, device)
+    qc_vecs = encode_jina(q_texts, j_tok, j_mod, device)
+
+    t_sims = qt_vecs @ t_vecs.T if len(text_chunks) else np.zeros((len(queries), 0))
+    c_sims = qc_vecs @ c_vecs.T if len(code_chunks) else np.zeros((len(queries), 0))
+
     hit1, hit3, hit5, mrr5, recall5 = [], [], [], [], []
-
     for qi, q in enumerate(queries):
         expected_docs = set(q.get("expected_doc_ids", []))
-        top_idx = np.argsort(-sims[qi])[:TOP_K]
-        retrieved_docs = [chunks[idx]["doc_id"] for idx in top_idx]
+        rrf_scores: dict[str, float] = {}
+        chunk_doc_map: dict[str, str] = {}
+
+        if len(text_chunks):
+            top_t = np.argsort(-t_sims[qi])[:20]
+            for rank, idx in enumerate(top_t, start=1):
+                cid = text_chunks[idx]["id"]
+                chunk_doc_map[cid] = text_chunks[idx]["doc_id"]
+                rrf_scores[cid] = rrf_scores.get(cid, 0.0) + 1.0 / (RRF_K0 + rank)
+
+        if len(code_chunks):
+            top_c = np.argsort(-c_sims[qi])[:20]
+            for rank, idx in enumerate(top_c, start=1):
+                cid = code_chunks[idx]["id"]
+                chunk_doc_map[cid] = code_chunks[idx]["doc_id"]
+                rrf_scores[cid] = rrf_scores.get(cid, 0.0) + 1.0 / (RRF_K0 + rank)
+
+        ranked_cids = sorted(rrf_scores.keys(), key=lambda x: -rrf_scores[x])[:TOP_K]
+        retrieved_docs = [chunk_doc_map[cid] for cid in ranked_cids]
 
         hit1.append(1.0 if retrieved_docs[:1] and retrieved_docs[0] in expected_docs else 0.0)
         hit3.append(1.0 if any(d in expected_docs for d in retrieved_docs[:3]) else 0.0)
@@ -202,12 +234,12 @@ def evaluate_retrieval(chunks: list[dict], queries: list[dict], tokenizer, model
                 rr = 1.0 / rank
                 break
         mrr5.append(rr)
-
-        matched = len(set(retrieved_docs[:5]) & expected_docs)
-        recall5.append(matched / max(1, len(expected_docs)))
+        recall5.append(len(set(retrieved_docs[:5]) & expected_docs) / max(1, len(expected_docs)))
 
     return {
         "num_queries": len(queries),
+        "text_chunks": len(text_chunks),
+        "code_chunks": len(code_chunks),
         "hit_rate@1": round(100.0 * float(np.mean(hit1)), 2),
         "hit_rate@3": round(100.0 * float(np.mean(hit3)), 2),
         "hit_rate@5": round(100.0 * float(np.mean(hit5)), 2),
@@ -221,14 +253,43 @@ def resolve_inputs():
     q_matches = list(input_root.rglob("eval_queries_100_hard.json"))
     if not q_matches:
         raise FileNotFoundError(f"Cannot find eval_queries_100_hard.json under {input_root}")
-    md_files = sorted(input_root.rglob("*.md"))
-    return md_files, q_matches[0]
+    return sorted(input_root.rglob("*.md")), q_matches[0]
 
 
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     md_files, queries_path = resolve_inputs()
-    print(f"Found {len(md_files)} cleaned Markdown files. Queries: {queries_path}")
+    print(f"Found {len(md_files)} MD files. Queries: {queries_path}")
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"Loading Dual-Encoder ({QWEN_MODEL_NAME} + {JINA_MODEL_NAME}) on {device}...")
+    q_tok = AutoTokenizer.from_pretrained(QWEN_MODEL_NAME, padding_side="left")
+    q_mod = AutoModel.from_pretrained(QWEN_MODEL_NAME).to(device).eval()
+
+    import transformers.pytorch_utils as _pu
+    if not hasattr(_pu, "find_pruneable_heads_and_indices"):
+        _pu.find_pruneable_heads_and_indices = lambda heads, n_heads, head_size, already_pruned: (set(), torch.arange(n_heads * head_size))
+
+    j_tok = AutoTokenizer.from_pretrained(JINA_MODEL_NAME, trust_remote_code=True)
+    j_cfg = AutoConfig.from_pretrained(JINA_MODEL_NAME, trust_remote_code=True)
+    for _attr, _default in [("is_decoder", False), ("add_cross_attention", False), ("chunk_size_feed_forward", 0), ("pruned_heads", set()), ("use_return_dict", True)]:
+        if not hasattr(j_cfg, _attr):
+            setattr(j_cfg, _attr, _default)
+    j_mod = AutoModel.from_pretrained(JINA_MODEL_NAME, config=j_cfg, trust_remote_code=True, low_cpu_mem_usage=False).to(device).eval()
+    j_mod.embeddings.position_ids = torch.arange(j_cfg.max_position_embeddings, dtype=torch.long, device=device).expand((1, -1))
+    j_mod.embeddings.token_type_ids = torch.zeros((1, j_cfg.max_position_embeddings), dtype=torch.long, device=device)
+    if not hasattr(j_mod, "get_extended_attention_mask"):
+        def _ext_mask(attn_mask, input_shape, device=None):
+            ext = attn_mask[:, None, None, :].float()
+            return (1.0 - ext) * torch.finfo(torch.float32).min
+        j_mod.get_extended_attention_mask = _ext_mask
+    if not hasattr(j_mod, "get_head_mask"):
+        j_mod.get_head_mask = lambda head_mask, num_hidden_layers: [None] * num_hidden_layers
+
+    # Immediate smoke test before starting loops
+    _sq = encode_qwen(["smoke test"], q_tok, q_mod, device)
+    _sj = encode_jina(["def add(a, b):\n    return a + b"], j_tok, j_mod, device)
+    print(f"Smoke test OK: Qwen={_sq.shape}, Jina={_sj.shape}")
 
     strategies = {
         "1_Fixed_500": chunk_fixed_tokens,
@@ -236,21 +297,15 @@ def main():
         "3_AST_Contextual": chunk_ast_aware_contextual,
     }
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Loading {EMBED_MODEL_NAME} on {device}...")
-    tokenizer = AutoTokenizer.from_pretrained(EMBED_MODEL_NAME, padding_side="left")
-    model = AutoModel.from_pretrained(EMBED_MODEL_NAME).to(device).eval()
-
     queries = json.loads(queries_path.read_text(encoding="utf-8"))
     results = {}
-
     for name, fn in strategies.items():
-        print(f"\n=== Running {name} ===")
+        print(f"\n=== Running {name} (Dual-Encoder + RRF) ===")
         all_chunks = []
         for f in md_files:
             all_chunks.extend(fn(f.read_text(encoding="utf-8", errors="ignore"), f.stem))
         struct_metrics = audit_chunks(all_chunks)
-        ret_metrics = evaluate_retrieval(all_chunks, queries, tokenizer, model, device)
+        ret_metrics = evaluate_dual_encoder_rrf(all_chunks, queries, q_tok, q_mod, j_tok, j_mod, device)
         if device == "cuda":
             torch.cuda.empty_cache()
         results[name] = {"structure": struct_metrics, "retrieval": ret_metrics}
@@ -258,7 +313,7 @@ def main():
 
     out_path = OUTPUT_DIR / "chunking_benchmark_results.json"
     out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nSaved results to {out_path}")
+    print(f"\nSaved Dual-Encoder results to {out_path}")
 
 
 if __name__ == "__main__":
