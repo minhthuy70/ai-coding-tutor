@@ -1,6 +1,6 @@
 # BÁO CÁO KIỂM ĐỊNH GIAI ĐOẠN 1 (STAGE 1 SOTA DEEP AUDIT REPORT)
 
-> **Thời điểm chạy:** 2026-12-04T15:50:27
+> **Thời điểm chạy:** 2026-12-04T16:18:55
 > **Phạm vi:** `531` tài liệu Markdown sạch, `323` PDF gốc đối chiếu & `1955` mục ảnh đa phương thức
 > **Chỉ số chất lượng tổng hợp (`DQI-S1`):** **`91.62 / 100`** (Kỳ vọng sau khắc phục: **`99.86 / 100`**, `+8.24` điểm)
 
@@ -28,35 +28,36 @@
 | **Cảnh báo văn xuôi bị bọc trong code block (`prose_wrapped_as_code`)** | `85` tệp (`3396` khối) | LỖI CẤU TRÚC |
 | **Cảnh báo bảng Markdown lệch số cột** | `37` tệp (`115` bảng) | CẢNH BÁO |
 | **Cảnh báo từ dính khoảng trắng OCR (>=24 ký tự thường liền nhau)** | `30` tệp | RÀ SOÁT OCR |
+| **Cảnh báo tiêu đề đầu/chân trang lặp lại >= 15 lần (`running_headers`)** | `61` tệp | RÀ SOÁT BOILERPLATE |
 
 ### Chi tiết các tài liệu bị gắn cờ (tối đa 25 mục đầu)
 | Tệp | Hard Pass | Lỗi LaTeX / Encoding chi tiết | Cảnh báo cấu trúc |
 | :--- | :---: | :--- | :--- |
-| `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | FAIL | U+FFFD=4 | malformed_tables=1 |
-| `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | FAIL | empty_math=2, env_mismatch=2, brace_err=1 | huge_code_blocks=1, prose_wrapped_as_code=124 |
+| `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | FAIL | U+FFFD=4 | malformed_tables=1, running_headers=9 |
+| `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | FAIL | empty_math=2, env_mismatch=2, brace_err=1 | huge_code_blocks=1, prose_wrapped_as_code=124, running_headers=2 |
 | `EN_PDF_006_Programming_Computer_Vision_with_Python_Jan_Erik_Solem.md` | PASS | - | malformed_tables=3 |
-| `EN_PDF_068_Python_3.11_c-api.md` | PASS | - | malformed_tables=1, prose_wrapped_as_code=6, glued_ocr=3 |
-| `EN_PDF_069_Python_3.11_extending.md` | PASS | - | prose_wrapped_as_code=3, glued_ocr=1 |
+| `EN_PDF_068_Python_3.11_c-api.md` | PASS | - | malformed_tables=1, prose_wrapped_as_code=6, glued_ocr=3, running_headers=8 |
+| `EN_PDF_069_Python_3.11_extending.md` | PASS | - | prose_wrapped_as_code=3, glued_ocr=1, running_headers=2 |
 | `EN_PDF_070_Python_3.11_faq.md` | PASS | - | malformed_tables=1, prose_wrapped_as_code=2, glued_ocr=1 |
+| `EN_PDF_081_Python_3.11_howto-logging-cookbook.md` | PASS | - | running_headers=2 |
 | `EN_PDF_088_Python_3.11_installing.md` | PASS | - | malformed_tables=2, prose_wrapped_as_code=2, glued_ocr=1 |
-| `EN_PDF_089_Python_3.11_library.md` | FAIL | U+FFFD=2 | malformed_tables=8, prose_wrapped_as_code=27, glued_ocr=16 |
-| `EN_PDF_090_Python_3.11_reference.md` | PASS | - | malformed_tables=4, prose_wrapped_as_code=2, glued_ocr=1 |
-| `EN_PDF_091_Python_3.11_tutorial.md` | PASS | - | malformed_tables=1, prose_wrapped_as_code=3, glued_ocr=1 |
+| `EN_PDF_089_Python_3.11_library.md` | FAIL | U+FFFD=2 | malformed_tables=8, prose_wrapped_as_code=27, glued_ocr=10, running_headers=23 |
+| `EN_PDF_090_Python_3.11_reference.md` | PASS | - | malformed_tables=4, prose_wrapped_as_code=2, glued_ocr=1, running_headers=2 |
+| `EN_PDF_091_Python_3.11_tutorial.md` | PASS | - | malformed_tables=1, prose_wrapped_as_code=3, glued_ocr=1, running_headers=2 |
 | `EN_PDF_092_Python_3.11_using.md` | PASS | - | prose_wrapped_as_code=3, glued_ocr=1 |
-| `EN_PDF_094_Python_3.10_c-api.md` | PASS | - | prose_wrapped_as_code=3, glued_ocr=3 |
+| `EN_PDF_094_Python_3.10_c-api.md` | PASS | - | prose_wrapped_as_code=3, glued_ocr=3, running_headers=8 |
 | `EN_PDF_095_Python_3.10_distributing.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1 |
-| `EN_PDF_096_Python_3.10_extending.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1 |
+| `EN_PDF_096_Python_3.10_extending.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1, running_headers=2 |
 | `EN_PDF_097_Python_3.10_faq.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1 |
+| `EN_PDF_106_Python_3.10_howto-logging-cookbook.md` | PASS | - | running_headers=2 |
 | `EN_PDF_114_Python_3.10_installing.md` | PASS | - | malformed_tables=1, prose_wrapped_as_code=1, glued_ocr=1 |
-| `EN_PDF_115_Python_3.10_library.md` | FAIL | odd_$$, U+FFFD=2 | malformed_tables=6, huge_code_blocks=23, prose_wrapped_as_code=634, glued_ocr=12 |
-| `EN_PDF_116_Python_3.10_reference.md` | PASS | - | malformed_tables=2, prose_wrapped_as_code=1, glued_ocr=1 |
-| `EN_PDF_117_Python_3.10_tutorial.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1 |
+| `EN_PDF_115_Python_3.10_library.md` | FAIL | odd_$$, U+FFFD=2 | malformed_tables=6, huge_code_blocks=23, prose_wrapped_as_code=634, glued_ocr=6, running_headers=19 |
+| `EN_PDF_116_Python_3.10_reference.md` | PASS | - | malformed_tables=2, prose_wrapped_as_code=1, glued_ocr=1, running_headers=2 |
+| `EN_PDF_117_Python_3.10_tutorial.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1, running_headers=2 |
 | `EN_PDF_118_Python_3.10_using.md` | PASS | - | prose_wrapped_as_code=1, glued_ocr=1 |
-| `EN_PDF_120_Python_3.9_c-api.md` | PASS | - | prose_wrapped_as_code=2, glued_ocr=2 |
+| `EN_PDF_120_Python_3.9_c-api.md` | PASS | - | prose_wrapped_as_code=2, glued_ocr=2, running_headers=5 |
 | `EN_PDF_121_Python_3.9_distributing.md` | PASS | - | prose_wrapped_as_code=1 |
-| `EN_PDF_122_Python_3.9_extending.md` | PASS | - | prose_wrapped_as_code=1 |
-| `EN_PDF_123_Python_3.9_faq.md` | PASS | - | prose_wrapped_as_code=1 |
-| `EN_PDF_139_Python_3.9_installing.md` | PASS | - | prose_wrapped_as_code=1 |
+| `EN_PDF_122_Python_3.9_extending.md` | PASS | - | prose_wrapped_as_code=1, running_headers=2 |
 
 ---
 
@@ -64,7 +65,8 @@
 
 * **Nhóm trùng tuyệt đối (SHA-256):** `0` nhóm
 * **Cặp trùng gần nội dung (Jaccard >= 0.85):** `233` cặp — gom thành **`28` cụm phiên bản trùng lặp** (có thể lọc bỏ `102` bản dư thừa)
-* **Cặp bao hàm cao (Containment >= 0.90, Jaccard < 0.85 — ví dụ chương lẻ vs sách gộp):** `85` cặp
+* **Cặp bao hàm cao (Containment >= 0.90, Jaccard < 0.85 — ví dụ chương lẻ vs sách gộp):** `107` cặp
+* **Cặp giao thoa trung bình / khác định dạng (Jaccard 0.60–0.85 hoặc Containment 0.75–0.90):** `297` cặp
 
 ### Cụm phiên bản trùng lặp và đề xuất giữ/lọc (top 15 cụm)
 | Cụm | Số bản | Đề xuất GIỮ lại | Các bản trùng đề xuất LỌC BỎ |
@@ -113,10 +115,25 @@
 | Subset Containment | `EN_PDF_072_Python_3.11_howto-argparse.md` | `EN_PDF_200_Python_3.6_howto-argparse.md` | 0.7976 | 0.9128 |
 | Subset Containment | `EN_PDF_074_Python_3.11_howto-descriptor.md` | `EN_PDF_127_Python_3.9_howto-descriptor.md` | 0.8495 | 0.9319 |
 | Subset Containment | `EN_PDF_075_Python_3.11_howto-enum.md` | `EN_PDF_246_Python_3.12.8_howto-enum.md` | 0.8175 | 0.9141 |
+| Subset Containment | `EN_PDF_076_Python_3.11_howto-functional.md` | `EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md` | 0.274 | 0.9354 |
 | Subset Containment | `EN_PDF_081_Python_3.11_howto-logging-cookbook.md` | `EN_PDF_131_Python_3.9_howto-logging-cookbook.md` | 0.6794 | 0.9221 |
 | Subset Containment | `EN_PDF_081_Python_3.11_howto-logging-cookbook.md` | `EN_PDF_156_Python_3.8_howto-logging-cookbook.md` | 0.6446 | 0.9189 |
 | Subset Containment | `EN_PDF_081_Python_3.11_howto-logging-cookbook.md` | `EN_PDF_182_Python_3.7_howto-logging-cookbook.md` | 0.6359 | 0.9112 |
-| Subset Containment | `EN_PDF_082_Python_3.11_howto-logging.md` | `EN_PDF_107_Python_3.10_howto-logging.md` | 0.8319 | 0.9106 |
+| Cross-Format / Moderate Overlap | `EN_PDF_068_Python_3.11_c-api.md` | `EN_PDF_094_Python_3.10_c-api.md` | 0.7188 | 0.8519 |
+| Cross-Format / Moderate Overlap | `EN_PDF_068_Python_3.11_c-api.md` | `EN_PDF_120_Python_3.9_c-api.md` | 0.5977 | 0.7932 |
+| Cross-Format / Moderate Overlap | `EN_PDF_068_Python_3.11_c-api.md` | `EN_PDF_145_Python_3.8_c-api.md` | 0.5631 | 0.7755 |
+| Cross-Format / Moderate Overlap | `EN_PDF_068_Python_3.11_c-api.md` | `EN_PDF_170_Python_3.7_c-api.md` | 0.5201 | 0.7857 |
+| Cross-Format / Moderate Overlap | `EN_PDF_068_Python_3.11_c-api.md` | `EN_PDF_196_Python_3.6_c-api.md` | 0.4742 | 0.7584 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_088_Python_3.11_installing.md` | 0.3527 | 0.8722 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_114_Python_3.10_installing.md` | 0.2913 | 0.7886 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_121_Python_3.9_distributing.md` | 0.2737 | 0.7925 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_139_Python_3.9_installing.md` | 0.2717 | 0.7754 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_146_Python_3.8_distributing.md` | 0.2682 | 0.7909 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_164_Python_3.8_installing.md` | 0.2662 | 0.7731 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_171_Python_3.7_distributing.md` | 0.2584 | 0.7816 |
+| Cross-Format / Moderate Overlap | `EN_PDF_069_Python_3.11_extending.md` | `EN_PDF_190_Python_3.7_installing.md` | 0.2562 | 0.7607 |
+| Cross-Format / Moderate Overlap | `EN_PDF_070_Python_3.11_faq.md` | `EN_PDF_148_Python_3.8_faq.md` | 0.7596 | 0.8992 |
+| Cross-Format / Moderate Overlap | `EN_PDF_070_Python_3.11_faq.md` | `EN_PDF_173_Python_3.7_faq.md` | 0.7263 | 0.8746 |
 
 ---
 
@@ -133,6 +150,7 @@
 | **Ảnh trùng thị giác (dHash cụm >= 3 — logo/banner lặp lại)** | `200` | Nên loại khỏi kho RAG |
 | **Ảnh ít thông tin / nền trống (Entropy < 1.5 bits)** | `413` | Ảnh trang trí / hộp trống |
 | **Mục rỗng `caption`** | `433` (`22.15%`) | Trong đó **`228` sơ đồ lớn giàu thông tin** nên ưu tiên sinh VLM caption, còn lại `205` ảnh nhỏ/logo lặp/entropy thấp |
+| **Caption nhiễu dù không rỗng (`## Heading` / `<15` ký tự rác)** | `407` heading + `42` chuỗi ngắn | Tổng **`272` sơ đồ lớn** bị gắn caption nhiễu (chỉ `661` mục có tiền tố `Figure/Hình/Table...` chuẩn) |
 | **Mục có tổng `text < 100` ký tự** | `25` | Cần làm giàu ngữ cảnh |
 
 ---

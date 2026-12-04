@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:50:27",
+  "generated_at": "2026-12-04T16:18:55",
   "dqi_s1": {
     "overall_dqi_s1": 91.62,
     "pillars": {
@@ -34,6 +34,7 @@
     "latex_deep_failures_count": 9,
     "total_formulas_checked": 14987,
     "latex_brace_error_docs": 4,
+    "latex_per_formula_lr_docs": 1,
     "latex_dangling_script_docs": 1,
     "latex_arity_error_docs": 0,
     "unclosed_fence_docs_count": 11,
@@ -44,6 +45,7 @@
     "total_prose_wrapped_blocks": 3396,
     "mislabeled_vi_prefix_count": 10,
     "glued_ocr_docs_count": 30,
+    "repeated_boilerplate_docs_count": 61,
     "flagged_docs_sample": [
       {
         "file_name": "COMMON_01_MIT_Mathematics_for_CS_and_DSA.md",
@@ -59,6 +61,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 9,
         "latex": {
           "passed": true,
           "formulas_checked": 11228,
@@ -68,6 +71,7 @@
           "left_count": 414,
           "right_count": 414,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -91,7 +95,8 @@
         },
         "hard_pass": false,
         "warnings": [
-          "malformed_tables=1"
+          "malformed_tables=1",
+          "running_headers=9"
         ]
       },
       {
@@ -108,6 +113,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 1,
         "prose_wrapped_as_code_count": 124,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": false,
           "formulas_checked": 132,
@@ -117,6 +123,7 @@
           "left_count": 28,
           "right_count": 28,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 2,
           "brace_error_formulas": 1,
           "dangling_script_formulas": 0,
@@ -141,7 +148,8 @@
         "hard_pass": false,
         "warnings": [
           "huge_code_blocks=1",
-          "prose_wrapped_as_code=124"
+          "prose_wrapped_as_code=124",
+          "running_headers=2"
         ]
       },
       {
@@ -158,6 +166,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 281,
@@ -167,6 +176,7 @@
           "left_count": 38,
           "right_count": 38,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -207,6 +217,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 6,
+        "repeated_boilerplate_count": 8,
         "latex": {
           "passed": true,
           "formulas_checked": 3,
@@ -216,6 +227,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -245,7 +257,8 @@
         "warnings": [
           "malformed_tables=1",
           "prose_wrapped_as_code=6",
-          "glued_ocr=3"
+          "glued_ocr=3",
+          "running_headers=8"
         ]
       },
       {
@@ -262,6 +275,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 3,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -271,6 +285,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -297,7 +312,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=3",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=2"
         ]
       },
       {
@@ -314,6 +330,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 2,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -323,6 +340,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -354,6 +372,57 @@
         ]
       },
       {
+        "file_name": "EN_PDF_081_Python_3.11_howto-logging-cookbook.md",
+        "char_count": 148887,
+        "is_nfc": true,
+        "ctrl_chars": 0,
+        "zw_chars": 0,
+        "page_artifacts": 0,
+        "toc_artifacts": 0,
+        "html_artifacts": 0,
+        "local_dead_images": 0,
+        "code_blocks_count": 138,
+        "unclosed_fences": 0,
+        "huge_code_blocks_count": 0,
+        "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 2,
+        "latex": {
+          "passed": true,
+          "formulas_checked": 0,
+          "odd_double_dollar": false,
+          "odd_single_dollar": false,
+          "empty_display_count": 0,
+          "left_count": 0,
+          "right_count": 0,
+          "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
+          "env_mismatch_count": 0,
+          "brace_error_formulas": 0,
+          "dangling_script_formulas": 0,
+          "arity_error_formulas": 0
+        },
+        "tables": {
+          "table_count": 1,
+          "malformed_tables": 0
+        },
+        "vietnamese_encoding": {
+          "passed": true,
+          "is_vi_file": false,
+          "replacement_chars": 0,
+          "mojibake_hits": 0,
+          "tcvn3_hits": 0,
+          "diacritic_ratio": 0.0,
+          "mislabeled_vi_prefix": false,
+          "low_diacritic_flag": false,
+          "glued_ocr_words_count": 0,
+          "glued_ocr_sample": []
+        },
+        "hard_pass": true,
+        "warnings": [
+          "running_headers=2"
+        ]
+      },
+      {
         "file_name": "EN_PDF_088_Python_3.11_installing.md",
         "char_count": 115147,
         "is_nfc": true,
@@ -367,6 +436,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 2,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -376,6 +446,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -420,6 +491,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 27,
+        "repeated_boilerplate_count": 23,
         "latex": {
           "passed": true,
           "formulas_checked": 57,
@@ -429,6 +501,7 @@
           "left_count": 4,
           "right_count": 4,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -447,20 +520,21 @@
           "diacritic_ratio": 0.0,
           "mislabeled_vi_prefix": false,
           "low_diacritic_flag": false,
-          "glued_ocr_words_count": 16,
+          "glued_ocr_words_count": 10,
           "glued_ocr_sample": [
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz"
+            "indicatesthataleadingspaceshouldbeusedonpositivenumbers",
+            "andaminussignonnegativenumbers",
+            "specifyingdifferentimagestousewhenthewidget",
+            "datacolumnsaredisplayedandtheorderinwhichtheyappear",
+            "getfilesystemencodeerrors"
           ]
         },
         "hard_pass": false,
         "warnings": [
           "malformed_tables=8",
           "prose_wrapped_as_code=27",
-          "glued_ocr=16"
+          "glued_ocr=10",
+          "running_headers=23"
         ]
       },
       {
@@ -477,6 +551,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 2,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 10,
@@ -486,6 +561,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -513,7 +589,8 @@
         "warnings": [
           "malformed_tables=4",
           "prose_wrapped_as_code=2",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=2"
         ]
       },
       {
@@ -530,6 +607,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 3,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 3,
@@ -539,6 +617,7 @@
           "left_count": 1,
           "right_count": 1,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -566,7 +645,8 @@
         "warnings": [
           "malformed_tables=1",
           "prose_wrapped_as_code=3",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=2"
         ]
       },
       {
@@ -583,6 +663,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 3,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 2,
@@ -592,6 +673,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -635,6 +717,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 3,
+        "repeated_boilerplate_count": 8,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -644,6 +727,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -672,7 +756,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=3",
-          "glued_ocr=3"
+          "glued_ocr=3",
+          "running_headers=8"
         ]
       },
       {
@@ -689,6 +774,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -698,6 +784,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -741,6 +828,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -750,6 +838,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -776,7 +865,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=1",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=2"
         ]
       },
       {
@@ -793,6 +883,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -802,6 +893,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -832,6 +924,57 @@
         ]
       },
       {
+        "file_name": "EN_PDF_106_Python_3.10_howto-logging-cookbook.md",
+        "char_count": 144703,
+        "is_nfc": true,
+        "ctrl_chars": 0,
+        "zw_chars": 0,
+        "page_artifacts": 0,
+        "toc_artifacts": 0,
+        "html_artifacts": 0,
+        "local_dead_images": 0,
+        "code_blocks_count": 136,
+        "unclosed_fences": 0,
+        "huge_code_blocks_count": 0,
+        "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 2,
+        "latex": {
+          "passed": true,
+          "formulas_checked": 0,
+          "odd_double_dollar": false,
+          "odd_single_dollar": false,
+          "empty_display_count": 0,
+          "left_count": 0,
+          "right_count": 0,
+          "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
+          "env_mismatch_count": 0,
+          "brace_error_formulas": 0,
+          "dangling_script_formulas": 0,
+          "arity_error_formulas": 0
+        },
+        "tables": {
+          "table_count": 1,
+          "malformed_tables": 0
+        },
+        "vietnamese_encoding": {
+          "passed": true,
+          "is_vi_file": false,
+          "replacement_chars": 0,
+          "mojibake_hits": 0,
+          "tcvn3_hits": 0,
+          "diacritic_ratio": 0.0,
+          "mislabeled_vi_prefix": false,
+          "low_diacritic_flag": false,
+          "glued_ocr_words_count": 0,
+          "glued_ocr_sample": []
+        },
+        "hard_pass": true,
+        "warnings": [
+          "running_headers=2"
+        ]
+      },
+      {
         "file_name": "EN_PDF_114_Python_3.10_installing.md",
         "char_count": 111011,
         "is_nfc": true,
@@ -845,6 +988,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -854,6 +998,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -898,6 +1043,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 23,
         "prose_wrapped_as_code_count": 634,
+        "repeated_boilerplate_count": 19,
         "latex": {
           "passed": false,
           "formulas_checked": 33,
@@ -907,6 +1053,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -925,13 +1072,13 @@
           "diacritic_ratio": 0.0,
           "mislabeled_vi_prefix": false,
           "low_diacritic_flag": false,
-          "glued_ocr_words_count": 12,
+          "glued_ocr_words_count": 6,
           "glued_ocr_sample": [
             "indexofthefirstoccurrenceofxins",
             "atorafterindexiandbeforeindex",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz"
+            "thecoefficientoftheresultisformedfromthecoefficientdigitsofthevalue",
+            "whentheindicatednumberofcharactershavebeenreceived",
+            "getfilesystemencodeerrors"
           ]
         },
         "hard_pass": false,
@@ -939,7 +1086,8 @@
           "malformed_tables=6",
           "huge_code_blocks=23",
           "prose_wrapped_as_code=634",
-          "glued_ocr=12"
+          "glued_ocr=6",
+          "running_headers=19"
         ]
       },
       {
@@ -956,6 +1104,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 13,
@@ -965,6 +1114,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -992,7 +1142,8 @@
         "warnings": [
           "malformed_tables=2",
           "prose_wrapped_as_code=1",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1009,6 +1160,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 1,
@@ -1018,6 +1170,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1044,7 +1197,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=1",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1061,6 +1215,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1070,6 +1225,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1113,6 +1269,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 2,
+        "repeated_boilerplate_count": 5,
         "latex": {
           "passed": true,
           "formulas_checked": 2,
@@ -1122,6 +1279,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1149,7 +1307,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=2",
-          "glued_ocr=2"
+          "glued_ocr=2",
+          "running_headers=5"
         ]
       },
       {
@@ -1166,6 +1325,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1175,6 +1335,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1215,6 +1376,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1224,6 +1386,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1247,7 +1410,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1264,6 +1428,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1273,6 +1438,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1300,6 +1466,57 @@
         ]
       },
       {
+        "file_name": "EN_PDF_131_Python_3.9_howto-logging-cookbook.md",
+        "char_count": 114750,
+        "is_nfc": true,
+        "ctrl_chars": 0,
+        "zw_chars": 0,
+        "page_artifacts": 0,
+        "toc_artifacts": 0,
+        "html_artifacts": 0,
+        "local_dead_images": 0,
+        "code_blocks_count": 103,
+        "unclosed_fences": 0,
+        "huge_code_blocks_count": 0,
+        "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 2,
+        "latex": {
+          "passed": true,
+          "formulas_checked": 0,
+          "odd_double_dollar": false,
+          "odd_single_dollar": false,
+          "empty_display_count": 0,
+          "left_count": 0,
+          "right_count": 0,
+          "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
+          "env_mismatch_count": 0,
+          "brace_error_formulas": 0,
+          "dangling_script_formulas": 0,
+          "arity_error_formulas": 0
+        },
+        "tables": {
+          "table_count": 0,
+          "malformed_tables": 0
+        },
+        "vietnamese_encoding": {
+          "passed": true,
+          "is_vi_file": false,
+          "replacement_chars": 0,
+          "mojibake_hits": 0,
+          "tcvn3_hits": 0,
+          "diacritic_ratio": 0.0,
+          "mislabeled_vi_prefix": false,
+          "low_diacritic_flag": false,
+          "glued_ocr_words_count": 0,
+          "glued_ocr_sample": []
+        },
+        "hard_pass": true,
+        "warnings": [
+          "running_headers=2"
+        ]
+      },
+      {
         "file_name": "EN_PDF_139_Python_3.9_installing.md",
         "char_count": 106180,
         "is_nfc": true,
@@ -1313,6 +1530,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1322,6 +1540,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1362,6 +1581,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 31,
         "prose_wrapped_as_code_count": 667,
+        "repeated_boilerplate_count": 21,
         "latex": {
           "passed": false,
           "formulas_checked": 23,
@@ -1371,6 +1591,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1389,13 +1610,11 @@
           "diacritic_ratio": 0.0,
           "mislabeled_vi_prefix": false,
           "low_diacritic_flag": false,
-          "glued_ocr_words_count": 9,
+          "glued_ocr_words_count": 3,
           "glued_ocr_sample": [
             "indexofthefirstoccurrenceofxins",
             "atorafterindexiandbeforeindex",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz"
+            "thecoefficientoftheresultisformedfromthecoefficientdigitsofthevalue"
           ]
         },
         "hard_pass": false,
@@ -1403,7 +1622,8 @@
           "malformed_tables=5",
           "huge_code_blocks=31",
           "prose_wrapped_as_code=667",
-          "glued_ocr=9"
+          "glued_ocr=3",
+          "running_headers=21"
         ]
       },
       {
@@ -1420,6 +1640,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 16,
@@ -1429,6 +1650,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1453,7 +1675,8 @@
         "hard_pass": true,
         "warnings": [
           "malformed_tables=2",
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1470,6 +1693,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 1,
@@ -1479,6 +1703,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1502,7 +1727,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1519,6 +1745,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1528,6 +1755,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1568,6 +1796,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 4,
         "latex": {
           "passed": true,
           "formulas_checked": 2,
@@ -1577,6 +1806,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1604,7 +1834,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=1",
-          "glued_ocr=2"
+          "glued_ocr=2",
+          "running_headers=4"
         ]
       },
       {
@@ -1621,6 +1852,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1630,6 +1862,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1670,6 +1903,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1679,6 +1913,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1702,7 +1937,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1719,6 +1955,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 1,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1728,6 +1965,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1751,7 +1989,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=1"
         ]
       },
       {
@@ -1768,6 +2007,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1777,6 +2017,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1800,7 +2041,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "malformed_tables=1"
+          "malformed_tables=1",
+          "running_headers=2"
         ]
       },
       {
@@ -1817,6 +2059,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -1826,6 +2069,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1866,6 +2110,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 31,
         "prose_wrapped_as_code_count": 643,
+        "repeated_boilerplate_count": 18,
         "latex": {
           "passed": false,
           "formulas_checked": 26,
@@ -1875,6 +2120,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 1,
           "dangling_script_formulas": 0,
@@ -1893,13 +2139,11 @@
           "diacritic_ratio": 0.0,
           "mislabeled_vi_prefix": false,
           "low_diacritic_flag": false,
-          "glued_ocr_words_count": 9,
+          "glued_ocr_words_count": 3,
           "glued_ocr_sample": [
             "indexofthefirstoccurrenceofxins",
             "atorafterindexiandbeforeindex",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz"
+            "thecoefficientoftheresultisformedfromthecoefficientdigitsofthevalue"
           ]
         },
         "hard_pass": false,
@@ -1907,7 +2151,8 @@
           "malformed_tables=5",
           "huge_code_blocks=31",
           "prose_wrapped_as_code=643",
-          "glued_ocr=9"
+          "glued_ocr=3",
+          "running_headers=18"
         ]
       },
       {
@@ -1924,6 +2169,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 12,
@@ -1933,6 +2179,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -1974,6 +2221,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 1,
@@ -1983,6 +2231,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2006,7 +2255,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -2023,6 +2273,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -2032,6 +2283,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2072,6 +2324,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 3,
         "latex": {
           "passed": true,
           "formulas_checked": 18,
@@ -2081,6 +2334,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2107,7 +2361,8 @@
         "hard_pass": true,
         "warnings": [
           "prose_wrapped_as_code=1",
-          "glued_ocr=1"
+          "glued_ocr=1",
+          "running_headers=3"
         ]
       },
       {
@@ -2124,6 +2379,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -2133,6 +2389,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2173,6 +2430,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -2182,6 +2440,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2205,7 +2464,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -2222,6 +2482,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -2231,6 +2492,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2254,7 +2516,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "prose_wrapped_as_code=1"
+          "prose_wrapped_as_code=1",
+          "running_headers=2"
         ]
       },
       {
@@ -2271,6 +2534,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 0,
+        "repeated_boilerplate_count": 2,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -2280,6 +2544,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2303,7 +2568,8 @@
         },
         "hard_pass": true,
         "warnings": [
-          "malformed_tables=1"
+          "malformed_tables=1",
+          "running_headers=2"
         ]
       },
       {
@@ -2320,6 +2586,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 0,
         "latex": {
           "passed": true,
           "formulas_checked": 0,
@@ -2329,6 +2596,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2370,6 +2638,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 28,
         "prose_wrapped_as_code_count": 623,
+        "repeated_boilerplate_count": 18,
         "latex": {
           "passed": false,
           "formulas_checked": 27,
@@ -2379,6 +2648,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2397,13 +2667,11 @@
           "diacritic_ratio": 0.0,
           "mislabeled_vi_prefix": false,
           "low_diacritic_flag": false,
-          "glued_ocr_words_count": 9,
+          "glued_ocr_words_count": 3,
           "glued_ocr_sample": [
             "indexofthefirstoccurrence",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz",
-            "abcdefghijklmnopqrstuvwxyz"
+            "alignedwithintheavailablespace",
+            "thisisthedefaultformostobjects"
           ]
         },
         "hard_pass": false,
@@ -2411,7 +2679,8 @@
           "malformed_tables=6",
           "huge_code_blocks=28",
           "prose_wrapped_as_code=623",
-          "glued_ocr=9"
+          "glued_ocr=3",
+          "running_headers=18"
         ]
       },
       {
@@ -2428,6 +2697,7 @@
         "unclosed_fences": 0,
         "huge_code_blocks_count": 0,
         "prose_wrapped_as_code_count": 1,
+        "repeated_boilerplate_count": 1,
         "latex": {
           "passed": true,
           "formulas_checked": 10,
@@ -2437,6 +2707,7 @@
           "left_count": 0,
           "right_count": 0,
           "unbalanced_left_right": false,
+          "per_formula_lr_errors": 0,
           "env_mismatch_count": 0,
           "brace_error_formulas": 0,
           "dangling_script_formulas": 0,
@@ -2461,158 +2732,8 @@
         "hard_pass": true,
         "warnings": [
           "malformed_tables=3",
-          "prose_wrapped_as_code=1"
-        ]
-      },
-      {
-        "file_name": "EN_PDF_193_Python_3.7_tutorial.md",
-        "char_count": 312733,
-        "is_nfc": true,
-        "ctrl_chars": 0,
-        "zw_chars": 0,
-        "page_artifacts": 0,
-        "toc_artifacts": 0,
-        "html_artifacts": 0,
-        "local_dead_images": 0,
-        "code_blocks_count": 352,
-        "unclosed_fences": 0,
-        "huge_code_blocks_count": 0,
-        "prose_wrapped_as_code_count": 1,
-        "latex": {
-          "passed": true,
-          "formulas_checked": 1,
-          "odd_double_dollar": false,
-          "odd_single_dollar": false,
-          "empty_display_count": 0,
-          "left_count": 0,
-          "right_count": 0,
-          "unbalanced_left_right": false,
-          "env_mismatch_count": 0,
-          "brace_error_formulas": 0,
-          "dangling_script_formulas": 0,
-          "arity_error_formulas": 0
-        },
-        "tables": {
-          "table_count": 1,
-          "malformed_tables": 0
-        },
-        "vietnamese_encoding": {
-          "passed": true,
-          "is_vi_file": false,
-          "replacement_chars": 0,
-          "mojibake_hits": 0,
-          "tcvn3_hits": 0,
-          "diacritic_ratio": 0.0,
-          "mislabeled_vi_prefix": false,
-          "low_diacritic_flag": false,
-          "glued_ocr_words_count": 0,
-          "glued_ocr_sample": []
-        },
-        "hard_pass": true,
-        "warnings": [
-          "prose_wrapped_as_code=1"
-        ]
-      },
-      {
-        "file_name": "EN_PDF_194_Python_3.7_using.md",
-        "char_count": 182175,
-        "is_nfc": true,
-        "ctrl_chars": 0,
-        "zw_chars": 0,
-        "page_artifacts": 0,
-        "toc_artifacts": 0,
-        "html_artifacts": 0,
-        "local_dead_images": 0,
-        "code_blocks_count": 83,
-        "unclosed_fences": 0,
-        "huge_code_blocks_count": 0,
-        "prose_wrapped_as_code_count": 1,
-        "latex": {
-          "passed": true,
-          "formulas_checked": 0,
-          "odd_double_dollar": false,
-          "odd_single_dollar": false,
-          "empty_display_count": 0,
-          "left_count": 0,
-          "right_count": 0,
-          "unbalanced_left_right": false,
-          "env_mismatch_count": 0,
-          "brace_error_formulas": 0,
-          "dangling_script_formulas": 0,
-          "arity_error_formulas": 0
-        },
-        "tables": {
-          "table_count": 3,
-          "malformed_tables": 0
-        },
-        "vietnamese_encoding": {
-          "passed": true,
-          "is_vi_file": false,
-          "replacement_chars": 0,
-          "mojibake_hits": 0,
-          "tcvn3_hits": 0,
-          "diacritic_ratio": 0.0,
-          "mislabeled_vi_prefix": false,
-          "low_diacritic_flag": false,
-          "glued_ocr_words_count": 0,
-          "glued_ocr_sample": []
-        },
-        "hard_pass": true,
-        "warnings": [
-          "prose_wrapped_as_code=1"
-        ]
-      },
-      {
-        "file_name": "EN_PDF_196_Python_3.6_c-api.md",
-        "char_count": 623092,
-        "is_nfc": true,
-        "ctrl_chars": 0,
-        "zw_chars": 0,
-        "page_artifacts": 0,
-        "toc_artifacts": 0,
-        "html_artifacts": 0,
-        "local_dead_images": 0,
-        "code_blocks_count": 138,
-        "unclosed_fences": 0,
-        "huge_code_blocks_count": 0,
-        "prose_wrapped_as_code_count": 1,
-        "latex": {
-          "passed": true,
-          "formulas_checked": 0,
-          "odd_double_dollar": false,
-          "odd_single_dollar": false,
-          "empty_display_count": 0,
-          "left_count": 0,
-          "right_count": 0,
-          "unbalanced_left_right": false,
-          "env_mismatch_count": 0,
-          "brace_error_formulas": 0,
-          "dangling_script_formulas": 0,
-          "arity_error_formulas": 0
-        },
-        "tables": {
-          "table_count": 22,
-          "malformed_tables": 0
-        },
-        "vietnamese_encoding": {
-          "passed": true,
-          "is_vi_file": false,
-          "replacement_chars": 0,
-          "mojibake_hits": 0,
-          "tcvn3_hits": 0,
-          "diacritic_ratio": 0.0,
-          "mislabeled_vi_prefix": false,
-          "low_diacritic_flag": false,
-          "glued_ocr_words_count": 2,
-          "glued_ocr_sample": [
-            "terminatedarraywithfieldnamesofthe",
-            "allocateamemoryblockinitializedwith"
-          ]
-        },
-        "hard_pass": true,
-        "warnings": [
           "prose_wrapped_as_code=1",
-          "glued_ocr=2"
+          "running_headers=1"
         ]
       }
     ]
@@ -4547,6 +4668,12 @@
         "containment": 0.9141
       },
       {
+        "doc_a": "EN_PDF_076_Python_3.11_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.274,
+        "containment": 0.9354
+      },
+      {
         "doc_a": "EN_PDF_081_Python_3.11_howto-logging-cookbook.md",
         "doc_b": "EN_PDF_131_Python_3.9_howto-logging-cookbook.md",
         "jaccard": 0.6794,
@@ -4563,6 +4690,18 @@
         "doc_b": "EN_PDF_182_Python_3.7_howto-logging-cookbook.md",
         "jaccard": 0.6359,
         "containment": 0.9112
+      },
+      {
+        "doc_a": "EN_PDF_081_Python_3.11_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_208_Python_3.6_howto-logging-cookbook.md",
+        "jaccard": 0.5506,
+        "containment": 0.9093
+      },
+      {
+        "doc_a": "EN_PDF_081_Python_3.11_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_233_Python_2.7.18_howto-logging-cookbook.md",
+        "jaccard": 0.3407,
+        "containment": 0.9035
       },
       {
         "doc_a": "EN_PDF_082_Python_3.11_howto-logging.md",
@@ -4593,6 +4732,12 @@
         "doc_b": "EN_PDF_209_Python_3.6_howto-logging.md",
         "jaccard": 0.8136,
         "containment": 0.9044
+      },
+      {
+        "doc_a": "EN_PDF_083_Python_3.11_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.267,
+        "containment": 0.9476
       },
       {
         "doc_a": "EN_PDF_084_Python_3.11_howto-sockets.md",
@@ -4661,6 +4806,12 @@
         "containment": 0.9258
       },
       {
+        "doc_a": "EN_PDF_103_Python_3.10_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.2739,
+        "containment": 0.9354
+      },
+      {
         "doc_a": "EN_PDF_104_Python_3.10_howto-instrumentation.md",
         "doc_b": "EN_PDF_247_Python_3.12.8_howto-instrumentation.md",
         "jaccard": 0.8212,
@@ -4683,6 +4834,24 @@
         "doc_b": "EN_PDF_182_Python_3.7_howto-logging-cookbook.md",
         "jaccard": 0.6631,
         "containment": 0.9228
+      },
+      {
+        "doc_a": "EN_PDF_106_Python_3.10_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_208_Python_3.6_howto-logging-cookbook.md",
+        "jaccard": 0.5686,
+        "containment": 0.9157
+      },
+      {
+        "doc_a": "EN_PDF_106_Python_3.10_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_233_Python_2.7.18_howto-logging-cookbook.md",
+        "jaccard": 0.3514,
+        "containment": 0.9097
+      },
+      {
+        "doc_a": "EN_PDF_109_Python_3.10_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.2616,
+        "containment": 0.9291
       },
       {
         "doc_a": "EN_PDF_110_Python_3.10_howto-sockets.md",
@@ -4763,6 +4932,12 @@
         "containment": 0.9013
       },
       {
+        "doc_a": "EN_PDF_128_Python_3.9_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.2731,
+        "containment": 0.9336
+      },
+      {
         "doc_a": "EN_PDF_129_Python_3.9_howto-instrumentation.md",
         "doc_b": "EN_PDF_247_Python_3.12.8_howto-instrumentation.md",
         "jaccard": 0.8064,
@@ -4773,6 +4948,18 @@
         "doc_b": "EN_PDF_208_Python_3.6_howto-logging-cookbook.md",
         "jaccard": 0.7434,
         "containment": 0.9467
+      },
+      {
+        "doc_a": "EN_PDF_131_Python_3.9_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_233_Python_2.7.18_howto-logging-cookbook.md",
+        "jaccard": 0.4429,
+        "containment": 0.9201
+      },
+      {
+        "doc_a": "EN_PDF_134_Python_3.9_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.2616,
+        "containment": 0.9291
       },
       {
         "doc_a": "EN_PDF_139_Python_3.9_installing.md",
@@ -4835,6 +5022,12 @@
         "containment": 0.9013
       },
       {
+        "doc_a": "EN_PDF_153_Python_3.8_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.2681,
+        "containment": 0.9208
+      },
+      {
         "doc_a": "EN_PDF_154_Python_3.8_howto-instrumentation.md",
         "doc_b": "EN_PDF_247_Python_3.12.8_howto-instrumentation.md",
         "jaccard": 0.8064,
@@ -4845,6 +5038,18 @@
         "doc_b": "EN_PDF_208_Python_3.6_howto-logging-cookbook.md",
         "jaccard": 0.7721,
         "containment": 0.9416
+      },
+      {
+        "doc_a": "EN_PDF_156_Python_3.8_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_233_Python_2.7.18_howto-logging-cookbook.md",
+        "jaccard": 0.4628,
+        "containment": 0.9178
+      },
+      {
+        "doc_a": "EN_PDF_159_Python_3.8_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.2609,
+        "containment": 0.9271
       },
       {
         "doc_a": "EN_PDF_164_Python_3.8_installing.md",
@@ -4889,10 +5094,28 @@
         "containment": 0.9013
       },
       {
+        "doc_a": "EN_PDF_179_Python_3.7_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.2681,
+        "containment": 0.9208
+      },
+      {
         "doc_a": "EN_PDF_182_Python_3.7_howto-logging-cookbook.md",
         "doc_b": "EN_PDF_208_Python_3.6_howto-logging-cookbook.md",
         "jaccard": 0.7863,
         "containment": 0.9513
+      },
+      {
+        "doc_a": "EN_PDF_182_Python_3.7_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_233_Python_2.7.18_howto-logging-cookbook.md",
+        "jaccard": 0.4707,
+        "containment": 0.9284
+      },
+      {
+        "doc_a": "EN_PDF_185_Python_3.7_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.2617,
+        "containment": 0.9271
       },
       {
         "doc_a": "EN_PDF_197_Python_3.6_distributing.md",
@@ -4905,6 +5128,24 @@
         "doc_b": "EN_PDF_227_Python_2.7.18_howto-argparse.md",
         "jaccard": 0.8494,
         "containment": 0.9216
+      },
+      {
+        "doc_a": "EN_PDF_205_Python_3.6_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.2594,
+        "containment": 0.9006
+      },
+      {
+        "doc_a": "EN_PDF_208_Python_3.6_howto-logging-cookbook.md",
+        "doc_b": "EN_PDF_233_Python_2.7.18_howto-logging-cookbook.md",
+        "jaccard": 0.5499,
+        "containment": 0.9356
+      },
+      {
+        "doc_a": "EN_PDF_211_Python_3.6_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.2573,
+        "containment": 0.9121
       },
       {
         "doc_a": "EN_PDF_224_Python_2.7.18_distributing.md",
@@ -4923,6 +5164,12 @@
         "doc_b": "EN_PY_040_Class_Variables_vs_Instance_Variables_Traps.md",
         "jaccard": 0.4514,
         "containment": 0.9532
+      },
+      {
+        "doc_a": "VI_PY_004_Cau_Truc_Dieu_Kien_If_Elif_Else.md",
+        "doc_b": "VI_PY_015_Kiem_Thu_Thuat_Toan_Va_Bai_Tap_On_Tap.md",
+        "jaccard": 0.5126,
+        "containment": 0.9641
       },
       {
         "doc_a": "VI_PY_008_Danh_Sach_List_Va_Bo_Gia_Tri_Tuple.md",
@@ -4985,10 +5232,1800 @@
         "containment": 0.9923
       },
       {
+        "doc_a": "VI_PY_080_Tien_Xu_Ly_Du_Lieu_Hoc_May_Can_Ban.md",
+        "doc_b": "VI_PY_085_Truc_Quan_Hoa_Ma_Tran_Nham_Lan_Confusion_Matrix.md",
+        "jaccard": 0.3775,
+        "containment": 0.9846
+      },
+      {
         "doc_a": "VI_PY_084_Danh_Gia_Do_Chinh_Xac_Mo_Hinh_Phan_Loai.md",
         "doc_b": "VI_PY_085_Truc_Quan_Hoa_Ma_Tran_Nham_Lan_Confusion_Matrix.md",
         "jaccard": 0.619,
         "containment": 0.9846
+      }
+    ],
+    "moderate_overlap_pairs": [
+      {
+        "doc_a": "EN_PDF_068_Python_3.11_c-api.md",
+        "doc_b": "EN_PDF_094_Python_3.10_c-api.md",
+        "jaccard": 0.7188,
+        "containment": 0.8519
+      },
+      {
+        "doc_a": "EN_PDF_068_Python_3.11_c-api.md",
+        "doc_b": "EN_PDF_120_Python_3.9_c-api.md",
+        "jaccard": 0.5977,
+        "containment": 0.7932
+      },
+      {
+        "doc_a": "EN_PDF_068_Python_3.11_c-api.md",
+        "doc_b": "EN_PDF_145_Python_3.8_c-api.md",
+        "jaccard": 0.5631,
+        "containment": 0.7755
+      },
+      {
+        "doc_a": "EN_PDF_068_Python_3.11_c-api.md",
+        "doc_b": "EN_PDF_170_Python_3.7_c-api.md",
+        "jaccard": 0.5201,
+        "containment": 0.7857
+      },
+      {
+        "doc_a": "EN_PDF_068_Python_3.11_c-api.md",
+        "doc_b": "EN_PDF_196_Python_3.6_c-api.md",
+        "jaccard": 0.4742,
+        "containment": 0.7584
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_088_Python_3.11_installing.md",
+        "jaccard": 0.3527,
+        "containment": 0.8722
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_114_Python_3.10_installing.md",
+        "jaccard": 0.2913,
+        "containment": 0.7886
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_121_Python_3.9_distributing.md",
+        "jaccard": 0.2737,
+        "containment": 0.7925
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.2717,
+        "containment": 0.7754
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.2682,
+        "containment": 0.7909
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.2662,
+        "containment": 0.7731
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.2584,
+        "containment": 0.7816
+      },
+      {
+        "doc_a": "EN_PDF_069_Python_3.11_extending.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.2562,
+        "containment": 0.7607
+      },
+      {
+        "doc_a": "EN_PDF_070_Python_3.11_faq.md",
+        "doc_b": "EN_PDF_148_Python_3.8_faq.md",
+        "jaccard": 0.7596,
+        "containment": 0.8992
+      },
+      {
+        "doc_a": "EN_PDF_070_Python_3.11_faq.md",
+        "doc_b": "EN_PDF_173_Python_3.7_faq.md",
+        "jaccard": 0.7263,
+        "containment": 0.8746
+      },
+      {
+        "doc_a": "EN_PDF_070_Python_3.11_faq.md",
+        "doc_b": "EN_PDF_199_Python_3.6_faq.md",
+        "jaccard": 0.6986,
+        "containment": 0.8556
+      },
+      {
+        "doc_a": "EN_PDF_071_Python_3.11_howto-annotations.md",
+        "doc_b": "EN_PY_088_Type_Annotations_HOWTO_PEP563_and_Type_Hints.md",
+        "jaccard": 0.5901,
+        "containment": 0.7683
+      },
+      {
+        "doc_a": "EN_PDF_072_Python_3.11_howto-argparse.md",
+        "doc_b": "EN_PDF_227_Python_2.7.18_howto-argparse.md",
+        "jaccard": 0.7102,
+        "containment": 0.8514
+      },
+      {
+        "doc_a": "EN_PDF_073_Python_3.11_howto-curses.md",
+        "doc_b": "EN_PDF_229_Python_2.7.18_howto-curses.md",
+        "jaccard": 0.5666,
+        "containment": 0.7679
+      },
+      {
+        "doc_a": "EN_PDF_075_Python_3.11_howto-enum.md",
+        "doc_b": "EN_PY_089_Enumerations_HOWTO_Enum_IntEnum_Flag_Bitmasks.md",
+        "jaccard": 0.2556,
+        "containment": 0.82
+      },
+      {
+        "doc_a": "EN_PDF_076_Python_3.11_howto-functional.md",
+        "doc_b": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "jaccard": 0.719,
+        "containment": 0.8532
+      },
+      {
+        "doc_a": "EN_PDF_078_Python_3.11_howto-instrumentation.md",
+        "doc_b": "EN_PDF_206_Python_3.6_howto-instrumentation.md",
+        "jaccard": 0.7321,
+        "containment": 0.8727
+      },
+      {
+        "doc_a": "EN_PDF_082_Python_3.11_howto-logging.md",
+        "doc_b": "EN_PDF_234_Python_2.7.18_howto-logging.md",
+        "jaccard": 0.7651,
+        "containment": 0.8919
+      },
+      {
+        "doc_a": "EN_PDF_083_Python_3.11_howto-regex.md",
+        "doc_b": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "jaccard": 0.7973,
+        "containment": 0.8918
+      },
+      {
+        "doc_a": "EN_PDF_085_Python_3.11_howto-sorting.md",
+        "doc_b": "EN_PDF_111_Python_3.10_howto-sorting.md",
+        "jaccard": 0.677,
+        "containment": 0.852
+      },
+      {
+        "doc_a": "EN_PDF_085_Python_3.11_howto-sorting.md",
+        "doc_b": "EN_PDF_136_Python_3.9_howto-sorting.md",
+        "jaccard": 0.6556,
+        "containment": 0.8377
+      },
+      {
+        "doc_a": "EN_PDF_085_Python_3.11_howto-sorting.md",
+        "doc_b": "EN_PDF_161_Python_3.8_howto-sorting.md",
+        "jaccard": 0.622,
+        "containment": 0.8049
+      },
+      {
+        "doc_a": "EN_PDF_085_Python_3.11_howto-sorting.md",
+        "doc_b": "EN_PDF_187_Python_3.7_howto-sorting.md",
+        "jaccard": 0.5754,
+        "containment": 0.7551
+      },
+      {
+        "doc_a": "EN_PDF_085_Python_3.11_howto-sorting.md",
+        "doc_b": "EN_PDF_213_Python_3.6_howto-sorting.md",
+        "jaccard": 0.578,
+        "containment": 0.7558
+      },
+      {
+        "doc_a": "EN_PDF_085_Python_3.11_howto-sorting.md",
+        "doc_b": "EN_PY_080_Sorting_Techniques_HOWTO_Key_Functions_Timsort.md",
+        "jaccard": 0.6486,
+        "containment": 0.8411
+      },
+      {
+        "doc_a": "EN_PDF_086_Python_3.11_howto-unicode.md",
+        "doc_b": "EN_PDF_214_Python_3.6_howto-unicode.md",
+        "jaccard": 0.5957,
+        "containment": 0.7534
+      },
+      {
+        "doc_a": "EN_PDF_086_Python_3.11_howto-unicode.md",
+        "doc_b": "EN_PY_086_Unicode_HOWTO_Python_Unicode_PEP393_Encoding.md",
+        "jaccard": 0.4996,
+        "containment": 0.8942
+      },
+      {
+        "doc_a": "EN_PDF_087_Python_3.11_howto-urllib2.md",
+        "doc_b": "EN_PDF_240_Python_2.7.18_howto-urllib2.md",
+        "jaccard": 0.6672,
+        "containment": 0.814
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_092_Python_3.11_using.md",
+        "jaccard": 0.3733,
+        "containment": 0.8714
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_095_Python_3.10_distributing.md",
+        "jaccard": 0.6776,
+        "containment": 0.8432
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_114_Python_3.10_installing.md",
+        "jaccard": 0.7516,
+        "containment": 0.8858
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_121_Python_3.9_distributing.md",
+        "jaccard": 0.623,
+        "containment": 0.824
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.7002,
+        "containment": 0.8735
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.6108,
+        "containment": 0.8222
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.6848,
+        "containment": 0.8704
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.5856,
+        "containment": 0.8113
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.6582,
+        "containment": 0.8591
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.552,
+        "containment": 0.7797
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.6185,
+        "containment": 0.8245
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_248_Python_3.12.8_tutorial.md",
+        "jaccard": 0.2343,
+        "containment": 0.841
+      },
+      {
+        "doc_a": "EN_PDF_088_Python_3.11_installing.md",
+        "doc_b": "EN_PDF_249_Python_3.12.8_using.md",
+        "jaccard": 0.3518,
+        "containment": 0.8433
+      },
+      {
+        "doc_a": "EN_PDF_089_Python_3.11_library.md",
+        "doc_b": "EN_PDF_115_Python_3.10_library.md",
+        "jaccard": 0.7455,
+        "containment": 0.8696
+      },
+      {
+        "doc_a": "EN_PDF_089_Python_3.11_library.md",
+        "doc_b": "EN_PDF_140_Python_3.9_library.md",
+        "jaccard": 0.6935,
+        "containment": 0.8438
+      },
+      {
+        "doc_a": "EN_PDF_089_Python_3.11_library.md",
+        "doc_b": "EN_PDF_165_Python_3.8_library.md",
+        "jaccard": 0.6601,
+        "containment": 0.8366
+      },
+      {
+        "doc_a": "EN_PDF_089_Python_3.11_library.md",
+        "doc_b": "EN_PDF_191_Python_3.7_library.md",
+        "jaccard": 0.6208,
+        "containment": 0.8237
+      },
+      {
+        "doc_a": "EN_PDF_089_Python_3.11_library.md",
+        "doc_b": "EN_PDF_217_Python_3.6_library.md",
+        "jaccard": 0.568,
+        "containment": 0.7979
+      },
+      {
+        "doc_a": "EN_PDF_090_Python_3.11_reference.md",
+        "doc_b": "EN_PDF_116_Python_3.10_reference.md",
+        "jaccard": 0.7594,
+        "containment": 0.88
+      },
+      {
+        "doc_a": "EN_PDF_090_Python_3.11_reference.md",
+        "doc_b": "EN_PDF_141_Python_3.9_reference.md",
+        "jaccard": 0.6857,
+        "containment": 0.8583
+      },
+      {
+        "doc_a": "EN_PDF_090_Python_3.11_reference.md",
+        "doc_b": "EN_PDF_166_Python_3.8_reference.md",
+        "jaccard": 0.651,
+        "containment": 0.8441
+      },
+      {
+        "doc_a": "EN_PDF_090_Python_3.11_reference.md",
+        "doc_b": "EN_PDF_192_Python_3.7_reference.md",
+        "jaccard": 0.6242,
+        "containment": 0.8303
+      },
+      {
+        "doc_a": "EN_PDF_090_Python_3.11_reference.md",
+        "doc_b": "EN_PDF_218_Python_3.6_reference.md",
+        "jaccard": 0.5913,
+        "containment": 0.812
+      },
+      {
+        "doc_a": "EN_PDF_091_Python_3.11_tutorial.md",
+        "doc_b": "EN_PDF_193_Python_3.7_tutorial.md",
+        "jaccard": 0.7373,
+        "containment": 0.8974
+      },
+      {
+        "doc_a": "EN_PDF_091_Python_3.11_tutorial.md",
+        "doc_b": "EN_PDF_219_Python_3.6_tutorial.md",
+        "jaccard": 0.6927,
+        "containment": 0.8679
+      },
+      {
+        "doc_a": "EN_PDF_091_Python_3.11_tutorial.md",
+        "doc_b": "PY_01_Official_Tutorial.md",
+        "jaccard": 0.7079,
+        "containment": 0.8801
+      },
+      {
+        "doc_a": "EN_PDF_092_Python_3.11_using.md",
+        "doc_b": "EN_PDF_118_Python_3.10_using.md",
+        "jaccard": 0.7053,
+        "containment": 0.8602
+      },
+      {
+        "doc_a": "EN_PDF_092_Python_3.11_using.md",
+        "doc_b": "EN_PDF_143_Python_3.9_using.md",
+        "jaccard": 0.5809,
+        "containment": 0.8326
+      },
+      {
+        "doc_a": "EN_PDF_092_Python_3.11_using.md",
+        "doc_b": "EN_PDF_194_Python_3.7_using.md",
+        "jaccard": 0.538,
+        "containment": 0.8055
+      },
+      {
+        "doc_a": "EN_PDF_092_Python_3.11_using.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.4672,
+        "containment": 0.7703
+      },
+      {
+        "doc_a": "EN_PDF_094_Python_3.10_c-api.md",
+        "doc_b": "EN_PDF_120_Python_3.9_c-api.md",
+        "jaccard": 0.6694,
+        "containment": 0.8341
+      },
+      {
+        "doc_a": "EN_PDF_094_Python_3.10_c-api.md",
+        "doc_b": "EN_PDF_145_Python_3.8_c-api.md",
+        "jaccard": 0.6277,
+        "containment": 0.8142
+      },
+      {
+        "doc_a": "EN_PDF_094_Python_3.10_c-api.md",
+        "doc_b": "EN_PDF_170_Python_3.7_c-api.md",
+        "jaccard": 0.5732,
+        "containment": 0.8196
+      },
+      {
+        "doc_a": "EN_PDF_094_Python_3.10_c-api.md",
+        "doc_b": "EN_PDF_196_Python_3.6_c-api.md",
+        "jaccard": 0.519,
+        "containment": 0.789
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_096_Python_3.10_extending.md",
+        "jaccard": 0.3397,
+        "containment": 0.8833
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_097_Python_3.10_faq.md",
+        "jaccard": 0.2768,
+        "containment": 0.8822
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_116_Python_3.10_reference.md",
+        "jaccard": 0.1683,
+        "containment": 0.8777
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_118_Python_3.10_using.md",
+        "jaccard": 0.3767,
+        "containment": 0.8813
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_122_Python_3.9_extending.md",
+        "jaccard": 0.3095,
+        "containment": 0.8113
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.7331,
+        "containment": 0.8591
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_147_Python_3.8_extending.md",
+        "jaccard": 0.3048,
+        "containment": 0.7947
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.718,
+        "containment": 0.8567
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.2944,
+        "containment": 0.7683
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.6912,
+        "containment": 0.8463
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.7326,
+        "containment": 0.8865
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.6403,
+        "containment": 0.8059
+      },
+      {
+        "doc_a": "EN_PDF_095_Python_3.10_distributing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.541,
+        "containment": 0.8052
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_114_Python_3.10_installing.md",
+        "jaccard": 0.3367,
+        "containment": 0.8644
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_121_Python_3.9_distributing.md",
+        "jaccard": 0.3094,
+        "containment": 0.8551
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.3071,
+        "containment": 0.8366
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.3032,
+        "containment": 0.8537
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.3009,
+        "containment": 0.8344
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.293,
+        "containment": 0.8459
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.2905,
+        "containment": 0.8237
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.2764,
+        "containment": 0.8063
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.2738,
+        "containment": 0.7833
+      },
+      {
+        "doc_a": "EN_PDF_096_Python_3.10_extending.md",
+        "doc_b": "EN_PDF_225_Python_2.7.18_extending.md",
+        "jaccard": 0.5614,
+        "containment": 0.7582
+      },
+      {
+        "doc_a": "EN_PDF_097_Python_3.10_faq.md",
+        "doc_b": "EN_PDF_114_Python_3.10_installing.md",
+        "jaccard": 0.275,
+        "containment": 0.8637
+      },
+      {
+        "doc_a": "EN_PDF_097_Python_3.10_faq.md",
+        "doc_b": "EN_PDF_173_Python_3.7_faq.md",
+        "jaccard": 0.7791,
+        "containment": 0.8996
+      },
+      {
+        "doc_a": "EN_PDF_097_Python_3.10_faq.md",
+        "doc_b": "EN_PDF_199_Python_3.6_faq.md",
+        "jaccard": 0.7468,
+        "containment": 0.8789
+      },
+      {
+        "doc_a": "EN_PDF_098_Python_3.10_howto-annotations.md",
+        "doc_b": "EN_PY_088_Type_Annotations_HOWTO_PEP563_and_Type_Hints.md",
+        "jaccard": 0.5936,
+        "containment": 0.772
+      },
+      {
+        "doc_a": "EN_PDF_099_Python_3.10_howto-argparse.md",
+        "doc_b": "EN_PDF_227_Python_2.7.18_howto-argparse.md",
+        "jaccard": 0.7553,
+        "containment": 0.8703
+      },
+      {
+        "doc_a": "EN_PDF_101_Python_3.10_howto-curses.md",
+        "doc_b": "EN_PDF_229_Python_2.7.18_howto-curses.md",
+        "jaccard": 0.571,
+        "containment": 0.7706
+      },
+      {
+        "doc_a": "EN_PDF_103_Python_3.10_howto-functional.md",
+        "doc_b": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "jaccard": 0.7245,
+        "containment": 0.8571
+      },
+      {
+        "doc_a": "EN_PDF_104_Python_3.10_howto-instrumentation.md",
+        "doc_b": "EN_PDF_206_Python_3.6_howto-instrumentation.md",
+        "jaccard": 0.6999,
+        "containment": 0.8413
+      },
+      {
+        "doc_a": "EN_PDF_109_Python_3.10_howto-regex.md",
+        "doc_b": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "jaccard": 0.8098,
+        "containment": 0.8975
+      },
+      {
+        "doc_a": "EN_PDF_111_Python_3.10_howto-sorting.md",
+        "doc_b": "EN_PDF_238_Python_2.7.18_howto-sorting.md",
+        "jaccard": 0.6776,
+        "containment": 0.8237
+      },
+      {
+        "doc_a": "EN_PDF_112_Python_3.10_howto-unicode.md",
+        "doc_b": "EN_PDF_214_Python_3.6_howto-unicode.md",
+        "jaccard": 0.5968,
+        "containment": 0.754
+      },
+      {
+        "doc_a": "EN_PDF_112_Python_3.10_howto-unicode.md",
+        "doc_b": "EN_PY_086_Unicode_HOWTO_Python_Unicode_PEP393_Encoding.md",
+        "jaccard": 0.4981,
+        "containment": 0.8925
+      },
+      {
+        "doc_a": "EN_PDF_113_Python_3.10_howto-urllib2.md",
+        "doc_b": "EN_PDF_240_Python_2.7.18_howto-urllib2.md",
+        "jaccard": 0.6708,
+        "containment": 0.8209
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_116_Python_3.10_reference.md",
+        "jaccard": 0.1676,
+        "containment": 0.8591
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_117_Python_3.10_tutorial.md",
+        "jaccard": 0.2375,
+        "containment": 0.8642
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_118_Python_3.10_using.md",
+        "jaccard": 0.3736,
+        "containment": 0.8634
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_121_Python_3.9_distributing.md",
+        "jaccard": 0.7423,
+        "containment": 0.8849
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_122_Python_3.9_extending.md",
+        "jaccard": 0.3073,
+        "containment": 0.795
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.7209,
+        "containment": 0.8786
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_147_Python_3.8_extending.md",
+        "jaccard": 0.3027,
+        "containment": 0.7786
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.6956,
+        "containment": 0.8714
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.2924,
+        "containment": 0.7528
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.6471,
+        "containment": 0.8329
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.7387,
+        "containment": 0.8869
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.4818,
+        "containment": 0.7547
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.5383,
+        "containment": 0.8016
+      },
+      {
+        "doc_a": "EN_PDF_114_Python_3.10_installing.md",
+        "doc_b": "EN_PDF_248_Python_3.12.8_tutorial.md",
+        "jaccard": 0.2002,
+        "containment": 0.7761
+      },
+      {
+        "doc_a": "EN_PDF_115_Python_3.10_library.md",
+        "doc_b": "EN_PDF_140_Python_3.9_library.md",
+        "jaccard": 0.7825,
+        "containment": 0.8884
+      },
+      {
+        "doc_a": "EN_PDF_115_Python_3.10_library.md",
+        "doc_b": "EN_PDF_165_Python_3.8_library.md",
+        "jaccard": 0.7365,
+        "containment": 0.876
+      },
+      {
+        "doc_a": "EN_PDF_115_Python_3.10_library.md",
+        "doc_b": "EN_PDF_191_Python_3.7_library.md",
+        "jaccard": 0.6857,
+        "containment": 0.8586
+      },
+      {
+        "doc_a": "EN_PDF_115_Python_3.10_library.md",
+        "doc_b": "EN_PDF_217_Python_3.6_library.md",
+        "jaccard": 0.6225,
+        "containment": 0.8289
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_121_Python_3.9_distributing.md",
+        "jaccard": 0.1543,
+        "containment": 0.8512
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.1536,
+        "containment": 0.8323
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.1512,
+        "containment": 0.8499
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.1506,
+        "containment": 0.8304
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_166_Python_3.8_reference.md",
+        "jaccard": 0.7344,
+        "containment": 0.8885
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.1463,
+        "containment": 0.8428
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.1457,
+        "containment": 0.8203
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_192_Python_3.7_reference.md",
+        "jaccard": 0.7012,
+        "containment": 0.8727
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.1393,
+        "containment": 0.8051
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.1385,
+        "containment": 0.7813
+      },
+      {
+        "doc_a": "EN_PDF_116_Python_3.10_reference.md",
+        "doc_b": "EN_PDF_218_Python_3.6_reference.md",
+        "jaccard": 0.6588,
+        "containment": 0.8504
+      },
+      {
+        "doc_a": "EN_PDF_117_Python_3.10_tutorial.md",
+        "doc_b": "EN_PDF_219_Python_3.6_tutorial.md",
+        "jaccard": 0.7606,
+        "containment": 0.8994
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_121_Python_3.9_distributing.md",
+        "jaccard": 0.3438,
+        "containment": 0.8549
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.3407,
+        "containment": 0.836
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.3368,
+        "containment": 0.8533
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.3338,
+        "containment": 0.8338
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_168_Python_3.8_using.md",
+        "jaccard": 0.6805,
+        "containment": 0.8836
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.3253,
+        "containment": 0.8454
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.3221,
+        "containment": 0.8231
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_194_Python_3.7_using.md",
+        "jaccard": 0.653,
+        "containment": 0.8716
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.3067,
+        "containment": 0.8064
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.3032,
+        "containment": 0.7827
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.5625,
+        "containment": 0.8331
+      },
+      {
+        "doc_a": "EN_PDF_118_Python_3.10_using.md",
+        "doc_b": "EN_PDF_249_Python_3.12.8_using.md",
+        "jaccard": 0.6508,
+        "containment": 0.8267
+      },
+      {
+        "doc_a": "EN_PDF_120_Python_3.9_c-api.md",
+        "doc_b": "EN_PDF_145_Python_3.8_c-api.md",
+        "jaccard": 0.7657,
+        "containment": 0.8799
+      },
+      {
+        "doc_a": "EN_PDF_120_Python_3.9_c-api.md",
+        "doc_b": "EN_PDF_170_Python_3.7_c-api.md",
+        "jaccard": 0.6763,
+        "containment": 0.8703
+      },
+      {
+        "doc_a": "EN_PDF_120_Python_3.9_c-api.md",
+        "doc_b": "EN_PDF_196_Python_3.6_c-api.md",
+        "jaccard": 0.6043,
+        "containment": 0.8332
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_122_Python_3.9_extending.md",
+        "jaccard": 0.3272,
+        "containment": 0.8791
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_147_Python_3.8_extending.md",
+        "jaccard": 0.3184,
+        "containment": 0.8531
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.7762,
+        "containment": 0.8759
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.3046,
+        "containment": 0.8187
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.735,
+        "containment": 0.8538
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.2878,
+        "containment": 0.7831
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.6801,
+        "containment": 0.8135
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.3911,
+        "containment": 0.7821
+      },
+      {
+        "doc_a": "EN_PDF_121_Python_3.9_distributing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.5714,
+        "containment": 0.8097
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_139_Python_3.9_installing.md",
+        "jaccard": 0.3247,
+        "containment": 0.8601
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.3168,
+        "containment": 0.8694
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.3143,
+        "containment": 0.8499
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.3027,
+        "containment": 0.8545
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.2997,
+        "containment": 0.8313
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.2849,
+        "containment": 0.8133
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.2826,
+        "containment": 0.791
+      },
+      {
+        "doc_a": "EN_PDF_122_Python_3.9_extending.md",
+        "doc_b": "EN_PDF_225_Python_2.7.18_extending.md",
+        "jaccard": 0.5754,
+        "containment": 0.762
+      },
+      {
+        "doc_a": "EN_PDF_123_Python_3.9_faq.md",
+        "doc_b": "EN_PDF_199_Python_3.6_faq.md",
+        "jaccard": 0.7867,
+        "containment": 0.89
+      },
+      {
+        "doc_a": "EN_PDF_123_Python_3.9_faq.md",
+        "doc_b": "EN_PDF_226_Python_2.7.18_faq.md",
+        "jaccard": 0.6005,
+        "containment": 0.754
+      },
+      {
+        "doc_a": "EN_PDF_126_Python_3.9_howto-curses.md",
+        "doc_b": "EN_PDF_229_Python_2.7.18_howto-curses.md",
+        "jaccard": 0.5723,
+        "containment": 0.7718
+      },
+      {
+        "doc_a": "EN_PDF_128_Python_3.9_howto-functional.md",
+        "doc_b": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "jaccard": 0.7267,
+        "containment": 0.8588
+      },
+      {
+        "doc_a": "EN_PDF_129_Python_3.9_howto-instrumentation.md",
+        "doc_b": "EN_PDF_206_Python_3.6_howto-instrumentation.md",
+        "jaccard": 0.7118,
+        "containment": 0.848
+      },
+      {
+        "doc_a": "EN_PDF_134_Python_3.9_howto-regex.md",
+        "doc_b": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "jaccard": 0.8098,
+        "containment": 0.8975
+      },
+      {
+        "doc_a": "EN_PDF_136_Python_3.9_howto-sorting.md",
+        "doc_b": "EN_PDF_238_Python_2.7.18_howto-sorting.md",
+        "jaccard": 0.6837,
+        "containment": 0.8263
+      },
+      {
+        "doc_a": "EN_PDF_137_Python_3.9_howto-unicode.md",
+        "doc_b": "EN_PDF_214_Python_3.6_howto-unicode.md",
+        "jaccard": 0.6,
+        "containment": 0.7566
+      },
+      {
+        "doc_a": "EN_PDF_137_Python_3.9_howto-unicode.md",
+        "doc_b": "EN_PY_086_Unicode_HOWTO_Python_Unicode_PEP393_Encoding.md",
+        "jaccard": 0.4981,
+        "containment": 0.8925
+      },
+      {
+        "doc_a": "EN_PDF_138_Python_3.9_howto-urllib2.md",
+        "doc_b": "EN_PDF_240_Python_2.7.18_howto-urllib2.md",
+        "jaccard": 0.6821,
+        "containment": 0.828
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_146_Python_3.8_distributing.md",
+        "jaccard": 0.7763,
+        "containment": 0.8925
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_147_Python_3.8_extending.md",
+        "jaccard": 0.316,
+        "containment": 0.8347
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.7379,
+        "containment": 0.8778
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.3023,
+        "containment": 0.801
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.6829,
+        "containment": 0.8373
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.2858,
+        "containment": 0.7666
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.3869,
+        "containment": 0.765
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.505,
+        "containment": 0.7565
+      },
+      {
+        "doc_a": "EN_PDF_139_Python_3.9_installing.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.5681,
+        "containment": 0.8063
+      },
+      {
+        "doc_a": "EN_PDF_140_Python_3.9_library.md",
+        "doc_b": "EN_PDF_191_Python_3.7_library.md",
+        "jaccard": 0.7391,
+        "containment": 0.8861
+      },
+      {
+        "doc_a": "EN_PDF_140_Python_3.9_library.md",
+        "doc_b": "EN_PDF_217_Python_3.6_library.md",
+        "jaccard": 0.6692,
+        "containment": 0.8554
+      },
+      {
+        "doc_a": "EN_PDF_141_Python_3.9_reference.md",
+        "doc_b": "EN_PDF_192_Python_3.7_reference.md",
+        "jaccard": 0.7764,
+        "containment": 0.894
+      },
+      {
+        "doc_a": "EN_PDF_141_Python_3.9_reference.md",
+        "doc_b": "EN_PDF_218_Python_3.6_reference.md",
+        "jaccard": 0.716,
+        "containment": 0.8629
+      },
+      {
+        "doc_a": "EN_PDF_143_Python_3.9_using.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.6586,
+        "containment": 0.8423
+      },
+      {
+        "doc_a": "EN_PDF_143_Python_3.9_using.md",
+        "doc_b": "EN_PDF_249_Python_3.12.8_using.md",
+        "jaccard": 0.5476,
+        "containment": 0.8088
+      },
+      {
+        "doc_a": "EN_PDF_145_Python_3.8_c-api.md",
+        "doc_b": "EN_PDF_170_Python_3.7_c-api.md",
+        "jaccard": 0.7228,
+        "containment": 0.8913
+      },
+      {
+        "doc_a": "EN_PDF_145_Python_3.8_c-api.md",
+        "doc_b": "EN_PDF_196_Python_3.6_c-api.md",
+        "jaccard": 0.6378,
+        "containment": 0.8482
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_147_Python_3.8_extending.md",
+        "jaccard": 0.3291,
+        "containment": 0.8865
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.3102,
+        "containment": 0.8415
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.759,
+        "containment": 0.8645
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.2934,
+        "containment": 0.8057
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.7033,
+        "containment": 0.8297
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.3997,
+        "containment": 0.8041
+      },
+      {
+        "doc_a": "EN_PDF_146_Python_3.8_distributing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.588,
+        "containment": 0.816
+      },
+      {
+        "doc_a": "EN_PDF_147_Python_3.8_extending.md",
+        "doc_b": "EN_PDF_164_Python_3.8_installing.md",
+        "jaccard": 0.3265,
+        "containment": 0.8666
+      },
+      {
+        "doc_a": "EN_PDF_147_Python_3.8_extending.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.3099,
+        "containment": 0.8617
+      },
+      {
+        "doc_a": "EN_PDF_147_Python_3.8_extending.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.3068,
+        "containment": 0.8383
+      },
+      {
+        "doc_a": "EN_PDF_147_Python_3.8_extending.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.292,
+        "containment": 0.8211
+      },
+      {
+        "doc_a": "EN_PDF_147_Python_3.8_extending.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.2896,
+        "containment": 0.7986
+      },
+      {
+        "doc_a": "EN_PDF_147_Python_3.8_extending.md",
+        "doc_b": "EN_PDF_225_Python_2.7.18_extending.md",
+        "jaccard": 0.5868,
+        "containment": 0.7662
+      },
+      {
+        "doc_a": "EN_PDF_148_Python_3.8_faq.md",
+        "doc_b": "EN_PDF_226_Python_2.7.18_faq.md",
+        "jaccard": 0.6528,
+        "containment": 0.8031
+      },
+      {
+        "doc_a": "EN_PDF_151_Python_3.8_howto-curses.md",
+        "doc_b": "EN_PDF_229_Python_2.7.18_howto-curses.md",
+        "jaccard": 0.5632,
+        "containment": 0.7694
+      },
+      {
+        "doc_a": "EN_PDF_152_Python_3.8_howto-descriptor.md",
+        "doc_b": "EN_PDF_230_Python_2.7.18_howto-descriptor.md",
+        "jaccard": 0.7145,
+        "containment": 0.8562
+      },
+      {
+        "doc_a": "EN_PDF_153_Python_3.8_howto-functional.md",
+        "doc_b": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "jaccard": 0.7329,
+        "containment": 0.8634
+      },
+      {
+        "doc_a": "EN_PDF_154_Python_3.8_howto-instrumentation.md",
+        "doc_b": "EN_PDF_206_Python_3.6_howto-instrumentation.md",
+        "jaccard": 0.7118,
+        "containment": 0.848
+      },
+      {
+        "doc_a": "EN_PDF_159_Python_3.8_howto-regex.md",
+        "doc_b": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "jaccard": 0.8106,
+        "containment": 0.8979
+      },
+      {
+        "doc_a": "EN_PDF_161_Python_3.8_howto-sorting.md",
+        "doc_b": "EN_PDF_238_Python_2.7.18_howto-sorting.md",
+        "jaccard": 0.6991,
+        "containment": 0.8436
+      },
+      {
+        "doc_a": "EN_PDF_162_Python_3.8_howto-unicode.md",
+        "doc_b": "EN_PDF_214_Python_3.6_howto-unicode.md",
+        "jaccard": 0.6046,
+        "containment": 0.7608
+      },
+      {
+        "doc_a": "EN_PDF_162_Python_3.8_howto-unicode.md",
+        "doc_b": "EN_PY_086_Unicode_HOWTO_Python_Unicode_PEP393_Encoding.md",
+        "jaccard": 0.4966,
+        "containment": 0.8899
+      },
+      {
+        "doc_a": "EN_PDF_163_Python_3.8_howto-urllib2.md",
+        "doc_b": "EN_PDF_240_Python_2.7.18_howto-urllib2.md",
+        "jaccard": 0.6821,
+        "containment": 0.828
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_171_Python_3.7_distributing.md",
+        "jaccard": 0.762,
+        "containment": 0.8858
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.3077,
+        "containment": 0.8226
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.7056,
+        "containment": 0.8458
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.2913,
+        "containment": 0.788
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.3953,
+        "containment": 0.786
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.518,
+        "containment": 0.7616
+      },
+      {
+        "doc_a": "EN_PDF_164_Python_3.8_installing.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.586,
+        "containment": 0.8142
+      },
+      {
+        "doc_a": "EN_PDF_165_Python_3.8_library.md",
+        "doc_b": "EN_PDF_217_Python_3.6_library.md",
+        "jaccard": 0.713,
+        "containment": 0.8697
+      },
+      {
+        "doc_a": "EN_PDF_167_Python_3.8_tutorial.md",
+        "doc_b": "EN_PDF_248_Python_3.12.8_tutorial.md",
+        "jaccard": 0.7453,
+        "containment": 0.8955
+      },
+      {
+        "doc_a": "EN_PDF_168_Python_3.8_using.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.6945,
+        "containment": 0.8656
+      },
+      {
+        "doc_a": "EN_PDF_170_Python_3.7_c-api.md",
+        "doc_b": "EN_PDF_196_Python_3.6_c-api.md",
+        "jaccard": 0.7349,
+        "containment": 0.8674
+      },
+      {
+        "doc_a": "EN_PDF_171_Python_3.7_distributing.md",
+        "doc_b": "EN_PDF_172_Python_3.7_extending.md",
+        "jaccard": 0.3235,
+        "containment": 0.8839
+      },
+      {
+        "doc_a": "EN_PDF_171_Python_3.7_distributing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.299,
+        "containment": 0.8317
+      },
+      {
+        "doc_a": "EN_PDF_171_Python_3.7_distributing.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.7265,
+        "containment": 0.8558
+      },
+      {
+        "doc_a": "EN_PDF_171_Python_3.7_distributing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.4095,
+        "containment": 0.8309
+      },
+      {
+        "doc_a": "EN_PDF_171_Python_3.7_distributing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.6079,
+        "containment": 0.8225
+      },
+      {
+        "doc_a": "EN_PDF_172_Python_3.7_extending.md",
+        "doc_b": "EN_PDF_190_Python_3.7_installing.md",
+        "jaccard": 0.3203,
+        "containment": 0.8601
+      },
+      {
+        "doc_a": "EN_PDF_172_Python_3.7_extending.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.2978,
+        "containment": 0.8276
+      },
+      {
+        "doc_a": "EN_PDF_172_Python_3.7_extending.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.2949,
+        "containment": 0.8041
+      },
+      {
+        "doc_a": "EN_PDF_172_Python_3.7_extending.md",
+        "doc_b": "EN_PDF_225_Python_2.7.18_extending.md",
+        "jaccard": 0.5953,
+        "containment": 0.7692
+      },
+      {
+        "doc_a": "EN_PDF_173_Python_3.7_faq.md",
+        "doc_b": "EN_PDF_226_Python_2.7.18_faq.md",
+        "jaccard": 0.6806,
+        "containment": 0.8219
+      },
+      {
+        "doc_a": "EN_PDF_177_Python_3.7_howto-curses.md",
+        "doc_b": "EN_PDF_229_Python_2.7.18_howto-curses.md",
+        "jaccard": 0.5632,
+        "containment": 0.7694
+      },
+      {
+        "doc_a": "EN_PDF_178_Python_3.7_howto-descriptor.md",
+        "doc_b": "EN_PDF_230_Python_2.7.18_howto-descriptor.md",
+        "jaccard": 0.7211,
+        "containment": 0.8599
+      },
+      {
+        "doc_a": "EN_PDF_179_Python_3.7_howto-functional.md",
+        "doc_b": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "jaccard": 0.7329,
+        "containment": 0.8634
+      },
+      {
+        "doc_a": "EN_PDF_180_Python_3.7_howto-instrumentation.md",
+        "doc_b": "EN_PDF_206_Python_3.6_howto-instrumentation.md",
+        "jaccard": 0.7455,
+        "containment": 0.8887
+      },
+      {
+        "doc_a": "EN_PDF_180_Python_3.7_howto-instrumentation.md",
+        "doc_b": "EN_PDF_247_Python_3.12.8_howto-instrumentation.md",
+        "jaccard": 0.7848,
+        "containment": 0.8816
+      },
+      {
+        "doc_a": "EN_PDF_185_Python_3.7_howto-regex.md",
+        "doc_b": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "jaccard": 0.812,
+        "containment": 0.8974
+      },
+      {
+        "doc_a": "EN_PDF_187_Python_3.7_howto-sorting.md",
+        "doc_b": "EN_PDF_238_Python_2.7.18_howto-sorting.md",
+        "jaccard": 0.7043,
+        "containment": 0.8601
+      },
+      {
+        "doc_a": "EN_PDF_188_Python_3.7_howto-unicode.md",
+        "doc_b": "EN_PDF_214_Python_3.6_howto-unicode.md",
+        "jaccard": 0.6051,
+        "containment": 0.7608
+      },
+      {
+        "doc_a": "EN_PDF_188_Python_3.7_howto-unicode.md",
+        "doc_b": "EN_PY_086_Unicode_HOWTO_Python_Unicode_PEP393_Encoding.md",
+        "jaccard": 0.4961,
+        "containment": 0.8899
+      },
+      {
+        "doc_a": "EN_PDF_189_Python_3.7_howto-urllib2.md",
+        "doc_b": "EN_PDF_240_Python_2.7.18_howto-urllib2.md",
+        "jaccard": 0.6857,
+        "containment": 0.8321
+      },
+      {
+        "doc_a": "EN_PDF_190_Python_3.7_installing.md",
+        "doc_b": "EN_PDF_197_Python_3.6_distributing.md",
+        "jaccard": 0.7284,
+        "containment": 0.8531
+      },
+      {
+        "doc_a": "EN_PDF_190_Python_3.7_installing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.2965,
+        "containment": 0.8102
+      },
+      {
+        "doc_a": "EN_PDF_190_Python_3.7_installing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.4045,
+        "containment": 0.8091
+      },
+      {
+        "doc_a": "EN_PDF_190_Python_3.7_installing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.5334,
+        "containment": 0.7682
+      },
+      {
+        "doc_a": "EN_PDF_190_Python_3.7_installing.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.6039,
+        "containment": 0.8209
+      },
+      {
+        "doc_a": "EN_PDF_191_Python_3.7_library.md",
+        "doc_b": "EN_PDF_217_Python_3.6_library.md",
+        "jaccard": 0.7519,
+        "containment": 0.8777
+      },
+      {
+        "doc_a": "EN_PDF_193_Python_3.7_tutorial.md",
+        "doc_b": "EN_PDF_248_Python_3.12.8_tutorial.md",
+        "jaccard": 0.713,
+        "containment": 0.8832
+      },
+      {
+        "doc_a": "EN_PDF_194_Python_3.7_using.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.7202,
+        "containment": 0.8748
+      },
+      {
+        "doc_a": "EN_PDF_194_Python_3.7_using.md",
+        "doc_b": "EN_PDF_249_Python_3.12.8_using.md",
+        "jaccard": 0.5129,
+        "containment": 0.7876
+      },
+      {
+        "doc_a": "EN_PDF_197_Python_3.6_distributing.md",
+        "doc_b": "EN_PDF_198_Python_3.6_extending.md",
+        "jaccard": 0.326,
+        "containment": 0.8861
+      },
+      {
+        "doc_a": "EN_PDF_197_Python_3.6_distributing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.4495,
+        "containment": 0.8847
+      },
+      {
+        "doc_a": "EN_PDF_197_Python_3.6_distributing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.6653,
+        "containment": 0.8708
+      },
+      {
+        "doc_a": "EN_PDF_197_Python_3.6_distributing.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.5805,
+        "containment": 0.7905
+      },
+      {
+        "doc_a": "EN_PDF_198_Python_3.6_extending.md",
+        "doc_b": "EN_PDF_216_Python_3.6_installing.md",
+        "jaccard": 0.3235,
+        "containment": 0.8622
+      },
+      {
+        "doc_a": "EN_PDF_198_Python_3.6_extending.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.2362,
+        "containment": 0.778
+      },
+      {
+        "doc_a": "EN_PDF_198_Python_3.6_extending.md",
+        "doc_b": "EN_PDF_225_Python_2.7.18_extending.md",
+        "jaccard": 0.6201,
+        "containment": 0.7886
+      },
+      {
+        "doc_a": "EN_PDF_198_Python_3.6_extending.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.235,
+        "containment": 0.7612
+      },
+      {
+        "doc_a": "EN_PDF_199_Python_3.6_faq.md",
+        "doc_b": "EN_PDF_226_Python_2.7.18_faq.md",
+        "jaccard": 0.6966,
+        "containment": 0.8339
+      },
+      {
+        "doc_a": "EN_PDF_203_Python_3.6_howto-curses.md",
+        "doc_b": "EN_PDF_229_Python_2.7.18_howto-curses.md",
+        "jaccard": 0.5644,
+        "containment": 0.7694
+      },
+      {
+        "doc_a": "EN_PDF_204_Python_3.6_howto-descriptor.md",
+        "doc_b": "EN_PDF_230_Python_2.7.18_howto-descriptor.md",
+        "jaccard": 0.7681,
+        "containment": 0.8928
+      },
+      {
+        "doc_a": "EN_PDF_205_Python_3.6_howto-functional.md",
+        "doc_b": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "jaccard": 0.7533,
+        "containment": 0.8795
+      },
+      {
+        "doc_a": "EN_PDF_206_Python_3.6_howto-instrumentation.md",
+        "doc_b": "EN_PDF_247_Python_3.12.8_howto-instrumentation.md",
+        "jaccard": 0.7508,
+        "containment": 0.89
+      },
+      {
+        "doc_a": "EN_PDF_211_Python_3.6_howto-regex.md",
+        "doc_b": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "jaccard": 0.8095,
+        "containment": 0.8952
+      },
+      {
+        "doc_a": "EN_PDF_213_Python_3.6_howto-sorting.md",
+        "doc_b": "EN_PDF_238_Python_2.7.18_howto-sorting.md",
+        "jaccard": 0.7526,
+        "containment": 0.8954
+      },
+      {
+        "doc_a": "EN_PDF_215_Python_3.6_howto-urllib2.md",
+        "doc_b": "EN_PDF_240_Python_2.7.18_howto-urllib2.md",
+        "jaccard": 0.6744,
+        "containment": 0.8256
+      },
+      {
+        "doc_a": "EN_PDF_216_Python_3.6_installing.md",
+        "doc_b": "EN_PDF_220_Python_3.6_using.md",
+        "jaccard": 0.4431,
+        "containment": 0.8594
+      },
+      {
+        "doc_a": "EN_PDF_216_Python_3.6_installing.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.5771,
+        "containment": 0.8106
+      },
+      {
+        "doc_a": "EN_PDF_216_Python_3.6_installing.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.6511,
+        "containment": 0.8625
+      },
+      {
+        "doc_a": "EN_PDF_219_Python_3.6_tutorial.md",
+        "doc_b": "EN_PDF_248_Python_3.12.8_tutorial.md",
+        "jaccard": 0.6737,
+        "containment": 0.8566
+      },
+      {
+        "doc_a": "EN_PDF_220_Python_3.6_using.md",
+        "doc_b": "EN_PDF_224_Python_2.7.18_distributing.md",
+        "jaccard": 0.3225,
+        "containment": 0.7769
+      },
+      {
+        "doc_a": "EN_PDF_220_Python_3.6_using.md",
+        "doc_b": "EN_PDF_242_Python_2.7.18_installing.md",
+        "jaccard": 0.3196,
+        "containment": 0.7595
+      },
+      {
+        "doc_a": "EN_PDF_220_Python_3.6_using.md",
+        "doc_b": "EN_PDF_249_Python_3.12.8_using.md",
+        "jaccard": 0.4486,
+        "containment": 0.7562
+      },
+      {
+        "doc_a": "EN_PDF_232_Python_2.7.18_howto-functional.md",
+        "doc_b": "EN_PY_076_Functional_Programming_HOWTO_Iterators_Itertools.md",
+        "jaccard": 0.2615,
+        "containment": 0.875
+      },
+      {
+        "doc_a": "EN_PDF_236_Python_2.7.18_howto-regex.md",
+        "doc_b": "EN_PY_081_Regular_Expression_HOWTO_Metacharacters_and_Re.md",
+        "jaccard": 0.2367,
+        "containment": 0.8538
+      },
+      {
+        "doc_a": "EN_PDF_246_Python_3.12.8_howto-enum.md",
+        "doc_b": "EN_PY_089_Enumerations_HOWTO_Enum_IntEnum_Flag_Bitmasks.md",
+        "jaccard": 0.2627,
+        "containment": 0.8583
+      },
+      {
+        "doc_a": "EN_PDF_248_Python_3.12.8_tutorial.md",
+        "doc_b": "PY_01_Official_Tutorial.md",
+        "jaccard": 0.6885,
+        "containment": 0.8688
+      },
+      {
+        "doc_a": "EN_PY_050_Internet_Access_Urllib_Request_and_SMTPLib.md",
+        "doc_b": "EN_PY_051_Dates_and_Times_Datetime_Date_Time_Zoneinfo.md",
+        "jaccard": 0.3,
+        "containment": 0.8182
+      },
+      {
+        "doc_a": "EN_PY_050_Internet_Access_Urllib_Request_and_SMTPLib.md",
+        "doc_b": "EN_PY_052_Data_Compression_Zlib_Gzip_Bz2_Zipfile.md",
+        "jaccard": 0.3,
+        "containment": 0.8182
+      },
+      {
+        "doc_a": "EN_PY_050_Internet_Access_Urllib_Request_and_SMTPLib.md",
+        "doc_b": "EN_PY_053_Performance_Measurement_Timeit_and_Profiling.md",
+        "jaccard": 0.2549,
+        "containment": 0.75
+      },
+      {
+        "doc_a": "EN_PY_051_Dates_and_Times_Datetime_Date_Time_Zoneinfo.md",
+        "doc_b": "EN_PY_052_Data_Compression_Zlib_Gzip_Bz2_Zipfile.md",
+        "jaccard": 0.6923,
+        "containment": 0.8182
+      },
+      {
+        "doc_a": "EN_PY_051_Dates_and_Times_Datetime_Date_Time_Zoneinfo.md",
+        "doc_b": "EN_PY_053_Performance_Measurement_Timeit_and_Profiling.md",
+        "jaccard": 0.5735,
+        "containment": 0.75
+      },
+      {
+        "doc_a": "EN_PY_052_Data_Compression_Zlib_Gzip_Bz2_Zipfile.md",
+        "doc_b": "EN_PY_053_Performance_Measurement_Timeit_and_Profiling.md",
+        "jaccard": 0.5735,
+        "containment": 0.75
+      },
+      {
+        "doc_a": "EN_PY_053_Performance_Measurement_Timeit_and_Profiling.md",
+        "doc_b": "EN_PY_054_Quality_Control_Doctest_and_Unittest_Testing.md",
+        "jaccard": 0.5909,
+        "containment": 0.75
+      },
+      {
+        "doc_a": "VI_PDF_001_CTU_Ngon_Ngu_Lap_Trinh_Python_Do_Thanh_Nghi.md",
+        "doc_b": "VI_PY_03_CTU_Giao_Trinh_Python3_DoThanhNghi.md",
+        "jaccard": 0.6788,
+        "containment": 0.8091
+      },
+      {
+        "doc_a": "VI_PY_019_Ung_Dung_Tu_Dien_Dem_Tan_Suat_Tu.md",
+        "doc_b": "VI_PY_100_Phuong_Phap_Su_Pham_Socratic_Dat_Cau_Hoi_Goi_Mo.md",
+        "jaccard": 0.526,
+        "containment": 0.7862
+      },
+      {
+        "doc_a": "VI_PY_024_Cau_Truc_Du_Lieu_Phuc_List_Tuple_CTU.md",
+        "doc_b": "VI_PY_033_Giai_Thuat_Tim_Kiem_Tuan_Tu_Va_Nhi_Phan_CTU.md",
+        "jaccard": 0.5235,
+        "containment": 0.7573
+      },
+      {
+        "doc_a": "VI_PY_024_Cau_Truc_Du_Lieu_Phuc_List_Tuple_CTU.md",
+        "doc_b": "VI_PY_034_Cai_Dat_Ngan_Xep_Stack_Hang_Doi_Queue_CTU.md",
+        "jaccard": 0.4789,
+        "containment": 0.7907
+      },
+      {
+        "doc_a": "VI_PY_026_Lap_Trinh_Ham_Pham_Vi_Bien_De_Quy_CTU.md",
+        "doc_b": "VI_PY_035_Ky_Thuat_Lap_Trinh_De_Quy_Va_Giai_Thua_CTU.md",
+        "jaccard": 0.5871,
+        "containment": 0.8908
+      },
+      {
+        "doc_a": "VI_PY_027_Huong_Doi_Tuong_Class_Object_Ke_Thua_CTU.md",
+        "doc_b": "VI_PY_036_Nap_Chong_Toan_Tu_Dunder_Methods_CTU.md",
+        "jaccard": 0.4237,
+        "containment": 0.8475
+      },
+      {
+        "doc_a": "VI_PY_028_Vao_Ra_Du_Lieu_Va_Xu_Ly_Ngoai_Le_CTU.md",
+        "doc_b": "VI_PY_037_Xu_Ly_Ngoai_Le_Va_Traceback_Phan_Tich_Loi_CTU.md",
+        "jaccard": 0.4802,
+        "containment": 0.7727
+      },
+      {
+        "doc_a": "VI_PY_031_Co_So_Du_Lieu_Python_MySQL_CTU.md",
+        "doc_b": "VI_PY_039_Thao_Tac_SQL_Tham_So_Hoa_Chong_SQL_Injection_CTU.md",
+        "jaccard": 0.6,
+        "containment": 0.8947
       }
     ],
     "passed": false
@@ -5108,6 +7145,10 @@
     "empty_caption_small_banners_count": 121,
     "empty_caption_true_diagram_vlm_targets": 228,
     "empty_caption_low_value_or_repeated": 205,
+    "heading_as_caption_count": 407,
+    "short_noise_caption_count": 42,
+    "authentic_figure_caption_count": 661,
+    "noisy_caption_large_diagrams_count": 272,
     "short_text_under_100_count": 25,
     "integrity_passed": true
   }

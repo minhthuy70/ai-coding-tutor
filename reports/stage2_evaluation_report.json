@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-04T16:24:29",
+  "dqi_s2": {
+    "overall_dqi_s2": 83.2,
+    "pillars": {
+      "schema_uniqueness_20pct": 75.01,
+      "token_budget_orphans_20pct": 98.58,
+      "code_ast_structural_25pct": 68.25,
+      "routing_alignment_20pct": 89.81,
+      "stage1_leakage_control_15pct": 89.71
+    }
+  },
+  "remediation_projection": {
+    "before_chunks": 68945,
+    "after_chunks": 60870,
+    "pruned_redundant_and_orphan_chunks": 8075,
+    "realigned_routing_chunks_to_version_a": 7024,
+    "before_dqi_s2": 83.2,
+    "after_dqi_s2": 92.47,
+    "dqi_gain": 9.27
+  },
+  "stage_2_1_schema_and_integrity": {
+    "total_text_chunks": 68945,
+    "total_image_chunks": 1955,
+    "combined_total_records": 70900,
+    "unique_sources_in_chunks": 531,
+    "duplicate_chunk_ids": 0,
+    "missing_required_metadata_chunks": 0,
+    "empty_text_chunks": 0,
+    "exact_full_duplicate_chunks": 10991,
+    "context_stripped_duplicate_body_chunks": 17230,
+    "image_duplicate_ids": 0,
+    "image_empty_text": 0,
+    "image_missing_url_or_path": 0,
+    "schema_passed": true
+  },
+  "stage_2_2_token_distribution": {
+    "min": 17,
+    "p5": 41.0,
+    "p25": 85.0,
+    "median": 194.0,
+    "mean": 280.65,
+    "p95": 651.0,
+    "max": 739,
+    "exceed_800_count": 0,
+    "exceed_1000_count": 0,
+    "optimal_100_600_pct": 53.03,
+    "lt_150_count": 29397,
+    "lt_150_pct": 42.64,
+    "lt_50_count": 5995,
+    "lt_50_pct": 8.7,
+    "heading_only_orphan_chunks": 982,
+    "short_lt50_valid_snippets": 5179,
+    "tiktoken_sample_checked": 2000,
+    "tiktoken_drift_gt5_count": 0
+  },
+  "stage_2_3_code_integrity": {
+    "chunks_with_fenced_blocks": 27524,
+    "total_fenced_blocks": 54986,
+    "block_taxonomy": {
+      "other_lang_shell": 17961,
+      "python_ast_valid": 7022,
+      "python_repl_valid": 14370,
+      "python_syntax_err": 10627,
+      "empty_block": 38,
+      "prose_wrapped": 4968
+    },
+    "python_strict_ast_valid_rate_pct": 39.79,
+    "python_with_repl_ast_valid_rate_pct": 66.81,
+    "naive_all_blocks_ast_rate_pct": 12.77,
+    "unclosed_fence_chunks": 37,
+    "severed_start_chunks": 6,
+    "severed_end_chunks": 134,
+    "prose_wrapped_in_code_chunks": 4184,
+    "residual_noise": {
+      "null_bytes": 0,
+      "page_comments": 0,
+      "local_dead_images": 0,
+      "html_layout_tags": 255
+    }
+  },
+  "stage_2_3_routing_audit": {
+    "version_a_qwen3_text": 54298,
+    "version_a_jina_code": 14647,
+    "version_b_qwen3_text": 47274,
+    "version_b_jina_code": 21671,
+    "version_b_drift_chunks_count": 7024,
+    "version_b_drift_pct": 10.19,
+    "boundary_ambiguous_040_060_count": 3110,
+    "prose_wrapped_pushed_to_code_in_ver_b": 129
+  },
+  "stage_2_4_coverage_matrix": {
+    "languages": {
+      "general": 4252,
+      "python": 64531,
+      "math_cs": 162
+    },
+    "content_types": {
+      "concept": 39330,
+      "exercise": 1445,
+      "code_example": 17949,
+      "debugging_error": 10221
+    },
+    "language_x_content_type": {
+      "general": {
+        "concept": 2924,
+        "exercise": 654,
+        "code_example": 510,
+        "debugging_error": 164
+      },
+      "python": {
+        "concept": 36302,
+        "debugging_error": 10028,
+        "code_example": 17411,
+        "exercise": 790
+      },
+      "math_cs": {
+        "concept": 104,
+        "code_example": 28,
+        "exercise": 1,
+        "debugging_error": 29
+      }
+    }
+  },
+  "stage_1_to_2_leakage": {
+    "chunks_from_102_redundant_python_docs": 7093,
+    "chunks_from_mislabeled_vi_docs_sampled": 0,
+    "stage1_mislabeled_vi_docs_total": 10,
+    "stage1_repeated_logo_images": 200,
+    "stage1_noisy_heading_captions": 407
+  },
+  "spotcheck_samples": {
+    "lt_50_tokens": [
+      {
+        "chunk_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0001",
+        "tokens": 43,
+        "source": "COMMON_01_MIT_Mathematics_for_CS_and_DSA.md",
+        "reason": "short_snippet"
+      },
+      {
+        "chunk_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0299",
+        "tokens": 44,
+        "source": "COMMON_01_MIT_Mathematics_for_CS_and_DSA.md",
+        "reason": "short_snippet"
+      },
+      {
+        "chunk_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0332",
+        "tokens": 43,
+        "source": "COMMON_01_MIT_Mathematics_for_CS_and_DSA.md",
+        "reason": "short_snippet"
+      },
+      {
+        "chunk_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0365",
+        "tokens": 44,
+        "source": "COMMON_01_MIT_Mathematics_for_CS_and_DSA.md",
+        "reason": "short_snippet"
+      },
+      {
+        "chunk_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0378",
+        "tokens": 43,
+        "source": "COMMON_01_MIT_Mathematics_for_CS_and_DSA.md",
+        "reason": "heading_orphan"
+      }
+    ],
+    "python_ast_errors": [
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1907",
+        "tokens": 617,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "python_syntax_err=1"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1908",
+        "tokens": 248,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "python_syntax_err=1"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1911",
+        "tokens": 595,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "python_syntax_err=1"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1912",
+        "tokens": 315,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "python_syntax_err=1"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1914",
+        "tokens": 378,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "python_syntax_err=1"
+      }
+    ],
+    "severed_code": [
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2181",
+        "tokens": 366,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "severed_start=False,severed_end=True"
+      },
+      {
+        "chunk_id": "EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard_c2940",
+        "tokens": 30,
+        "source": "EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md",
+        "reason": "severed_start=False,severed_end=True"
+      },
+      {
+        "chunk_id": "EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard_c2945",
+        "tokens": 34,
+        "source": "EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md",
+        "reason": "severed_start=False,severed_end=True"
+      },
+      {
+        "chunk_id": "EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard_c2946",
+        "tokens": 43,
+        "source": "EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md",
+        "reason": "severed_start=False,severed_end=True"
+      },
+      {
+        "chunk_id": "EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth_c3861",
+        "tokens": 151,
+        "source": "EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth.md",
+        "reason": "severed_start=False,severed_end=True"
+      }
+    ],
+    "routing_boundary": [
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1975",
+        "tokens": 50,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "ratio=0.4062,ctype=code_example"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2041",
+        "tokens": 488,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "ratio=0.4678,ctype=code_example"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2042",
+        "tokens": 193,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "ratio=0.5214,ctype=code_example"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2074",
+        "tokens": 174,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "ratio=0.4772,ctype=code_example"
+      },
+      {
+        "chunk_id": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2086",
+        "tokens": 620,
+        "source": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md",
+        "reason": "ratio=0.4777,ctype=code_example"
+      }
+    ]
+  }
+}

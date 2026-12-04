@@ -459,3 +459,54 @@ class TestResearchGradeExtensions:
             scores.append(compute_dqi_score(s11_sim, dedup_clean, pdf_clean, img_clean)["overall_dqi_s1"])
 
         assert scores[0] > scores[1] > scores[2] > scores[3]
+
+    def test_stage1_blind_spot_closures(self, tmp_path: Path):
+        # 1. Per-formula \left/\right mismatch even when global document left==right counts cancel out!
+        cancelling_lr = "$$\\left( a + b$$ and $$c + d \\right)$$\n"
+        r_lr = evaluate_markdown_document(cancelling_lr, "EN_lr.md")
+        assert r_lr["hard_pass"] is False
+        assert r_lr["latex"]["per_formula_lr_errors"] == 2
+
+        # 2. Running header/footer boilerplate repeated >= 15 times
+        repeated_hdr = "# Book\n\n" + "".join(
+            f"Copyright 2024 University Lecture Notes All Rights Reserved\n\nUnique paragraph content {i}.\n\n"
+            for i in range(16)
+        )
+        r_hdr = evaluate_markdown_document(repeated_hdr, "EN_hdr.md")
+        assert r_hdr["repeated_boilerplate_count"] == 1
+        assert any(w.startswith("running_headers=") for w in r_hdr["warnings"])
+
+        # 3. Alphabet reference literal 'abcdefghijklmnopqrstuvwxyz' must NOT trigger glued_ocr false positive
+        alpha_doc = "# String module\n\nThe constant contains abcdefghijklmnopqrstuvwxyz in Python.\n"
+        r_alpha = evaluate_markdown_document(alpha_doc, "EN_str.md")
+        assert r_alpha["vietnamese_encoding"]["glued_ocr_words_count"] == 0
+
+        # 4. Cross-format moderate overlap (Jaccard ~0.78) caught by 21-band LSH
+        shared = [f"chuong {i} cau truc du lieu giai thuat python" for i in range(60)]
+        doc_a = " ".join(shared + [f"extra_pdf_{i}" for i in range(55)])
+        doc_b = " ".join(shared + [f"extra_py_{i}" for i in range(55)])
+        dedup = audit_deduplication([("VI_PDF_001.md", doc_a), ("VI_PY_03.md", doc_b)], jaccard_threshold=0.85)
+        assert len(dedup["moderate_overlap_pairs"]) == 1
+
+        # 5. Image heading-as-caption semantic noise classification
+        img_dir = tmp_path / "data/03_parser_outputs/mineru/b2/images"
+        img_dir.mkdir(parents=True, exist_ok=True)
+        rng = np.random.default_rng(11)
+        Image.fromarray(rng.integers(0, 255, size=(300, 400, 3), dtype=np.uint8)).save(img_dir / "fig.png")
+        noisy_imgs = [
+            {
+                "id": "noisy_head",
+                "text": "Context " * 20,
+                "metadata": {
+                    "image_path": "data/03_parser_outputs/mineru/b2/images/fig.png",
+                    "relative_url": "/static/mineru/b2/images/fig.png",
+                    "caption": "## 7. Hàm split() và join():",
+                    "width": 400,
+                    "height": 300,
+                },
+            }
+        ]
+        img_res = evaluate_image_resources(noisy_imgs, root_dir=tmp_path)
+        assert img_res["heading_as_caption_count"] == 1
+        assert img_res["noisy_caption_large_diagrams_count"] == 1
+        assert img_res["authentic_figure_caption_count"] == 0

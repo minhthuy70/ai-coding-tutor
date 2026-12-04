@@ -208,18 +208,19 @@ def split_prose_and_code_blocks(text: str) -> Tuple[str, List[Dict[str, Any]], i
     return "\n".join(prose_lines), code_blocks, unclosed_fences
 
 
-def _validate_math_expression(expr: str) -> Tuple[bool, bool, bool]:
+def _validate_math_expression(expr: str) -> Tuple[bool, bool, bool, bool]:
     """
     Lightweight recursive/stack LaTeX syntax validator on a single math expression.
-    Returns (brace_error, dangling_script_error, arity_error).
+    Returns (brace_error, dangling_script_error, arity_error, left_right_error).
       - Respects escaped braces \\{ and \\}
       - Checks { } brace stack depth never goes negative and returns to 0
       - Detects trailing/dangling ^ or _ before end or closing brace
       - Detects \\frac / \\binom lacking 2 operand tokens (either {...} or single non-operator token)
+      - Checks per-formula \\left / \\right balance so multi-formula errors cannot cancel globally
     """
     s = expr.strip()
     if not s:
-        return False, False, False
+        return False, False, False, False
 
     # Strip escaped literal braces and double-backslash linebreaks before scanning grouping braces
     s_norm = s.replace(r"\\", "  ").replace(r"\{", "  ").replace(r"\}", "  ")
@@ -269,7 +270,8 @@ def _validate_math_expression(expr: str) -> Tuple[bool, bool, bool]:
             if arity_err:
                 break
 
-    return brace_err, dangling_script, arity_err
+    lr_err = len(RE_LEFT_DELIM.findall(s)) != len(RE_RIGHT_DELIM.findall(s))
+    return brace_err, dangling_script, arity_err, lr_err
 
 
 def audit_latex_deep(prose_text: str) -> Dict[str, Any]:
@@ -313,11 +315,13 @@ def audit_latex_deep(prose_text: str) -> Dict[str, Any]:
     brace_errors = 0
     dangling_script_errors = 0
     arity_errors = 0
+    per_formula_lr_errors = 0
     for expr in formulas:
-        b_err, d_err, a_err = _validate_math_expression(expr)
+        b_err, d_err, a_err, lr_err = _validate_math_expression(expr)
         brace_errors += int(b_err)
         dangling_script_errors += int(d_err)
         arity_errors += int(a_err)
+        per_formula_lr_errors += int(lr_err)
 
     # Balance \left and \right across math expressions
     left_count = len(RE_LEFT_DELIM.findall(cleaned))
@@ -349,6 +353,7 @@ def audit_latex_deep(prose_text: str) -> Dict[str, Any]:
         or odd_single_dollar
         or empty_display > 0
         or unbalanced_left_right
+        or per_formula_lr_errors > 0
         or env_mismatch_count > 0
         or brace_errors > 0
         or dangling_script_errors > 0
@@ -364,6 +369,7 @@ def audit_latex_deep(prose_text: str) -> Dict[str, Any]:
         "left_count": left_count,
         "right_count": right_count,
         "unbalanced_left_right": unbalanced_left_right,
+        "per_formula_lr_errors": per_formula_lr_errors,
         "env_mismatch_count": env_mismatch_count,
         "brace_error_formulas": brace_errors,
         "dangling_script_formulas": dangling_script_errors,
@@ -420,9 +426,10 @@ def audit_vietnamese_encoding(prose_text: str, filename: str) -> Dict[str, Any]:
     diacritic_chars = len(RE_VI_DIACRITIC.findall(cleaned))
     diacritic_ratio = (diacritic_chars / alpha_chars) if alpha_chars > 0 else 0.0
 
-    # Strip URLs and link targets before glued-word OCR check
+    # Strip URLs, link targets, and standard alphabet showcase literals before glued-word OCR check
     for_glued = RE_MD_LINK_TARGET.sub(")", RE_URL.sub("", cleaned))
-    glued_tokens = RE_GLUED_OCR_TOKEN.findall(for_glued)
+    ignored_alphabet_tokens = {"abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba"}
+    glued_tokens = [tok for tok in RE_GLUED_OCR_TOKEN.findall(for_glued) if tok not in ignored_alphabet_tokens]
 
     prose_words = re.findall(r"\b[a-z]+\b", for_glued.lower())
     en_stop_hits = sum(1 for w in prose_words if w in {"the", "and", "of", "to", "is", "in", "that", "for", "with", "this", "are"})
@@ -470,6 +477,14 @@ def evaluate_markdown_document(text: str, filename: str) -> Dict[str, Any]:
     table_res = audit_markdown_tables(prose_text)
     vi_res = audit_vietnamese_encoding(prose_text, filename)
 
+    # Detect surviving running page headers/footers repeated >= 15 times in prose
+    line_counts: Dict[str, int] = defaultdict(int)
+    for ln in prose_no_inline.splitlines():
+        s_ln = ln.strip()
+        if 12 <= len(s_ln) <= 120 and not s_ln.startswith(("#", "|", "-", "*", ">", "$")):
+            line_counts[s_ln] += 1
+    repeated_boilerplate = [ln for ln, cnt in line_counts.items() if cnt >= 15]
+
     hard_pass = (
         is_nfc
         and ctrl_chars == 0
@@ -496,6 +511,8 @@ def evaluate_markdown_document(text: str, filename: str) -> Dict[str, Any]:
         warnings.append(f"low_vi_diacritic={vi_res['diacritic_ratio']}")
     if vi_res["glued_ocr_words_count"] > 0:
         warnings.append(f"glued_ocr={vi_res['glued_ocr_words_count']}")
+    if repeated_boilerplate:
+        warnings.append(f"running_headers={len(repeated_boilerplate)}")
 
     return {
         "file_name": filename,
@@ -511,6 +528,7 @@ def evaluate_markdown_document(text: str, filename: str) -> Dict[str, Any]:
         "unclosed_fences": unclosed_fences,
         "huge_code_blocks_count": len(huge_code_blocks),
         "prose_wrapped_as_code_count": len(prose_wrapped_blocks),
+        "repeated_boilerplate_count": len(repeated_boilerplate),
         "latex": latex_res,
         "tables": table_res,
         "vietnamese_encoding": vi_res,
@@ -618,9 +636,9 @@ def audit_deduplication(docs: List[Tuple[str, str]], jaccard_threshold: float = 
         name: _minhash_signature(shingles, salts_arr) for name, shingles in shingle_map.items()
     }
 
-    # LSH 16 bands x 4 rows
-    bands = 16
-    rows = MINHASH_NUM_PERM // bands
+    # LSH 21 bands x 3 rows (catches cross-format textbook overlap >= 0.60 with >99.7% probability)
+    bands = 21
+    rows = 3
     buckets: Dict[Tuple[int, Tuple[int, ...]], List[str]] = defaultdict(list)
     for name, sig in sigs.items():
         for b in range(bands):
@@ -637,6 +655,7 @@ def audit_deduplication(docs: List[Tuple[str, str]], jaccard_threshold: float = 
 
     near_duplicates: List[Dict[str, Any]] = []
     subset_containments: List[Dict[str, Any]] = []
+    moderate_overlaps: List[Dict[str, Any]] = []
 
     for d1, d2 in sorted(candidate_pairs):
         s1, s2 = shingle_map[d1], shingle_map[d2]
@@ -660,6 +679,13 @@ def audit_deduplication(docs: List[Tuple[str, str]], jaccard_threshold: float = 
                 "jaccard": round(jaccard, 4),
                 "containment": round(containment, 4),
             })
+        elif jaccard >= 0.60 or containment >= 0.75:
+            moderate_overlaps.append({
+                "doc_a": d1,
+                "doc_b": d2,
+                "jaccard": round(jaccard, 4),
+                "containment": round(containment, 4),
+            })
 
     clusters = cluster_near_duplicates(near_duplicates)
     total_prunable = sum(c["size"] - 1 for c in clusters)
@@ -671,6 +697,7 @@ def audit_deduplication(docs: List[Tuple[str, str]], jaccard_threshold: float = 
         "duplicate_clusters": clusters,
         "total_redundant_version_docs": total_prunable,
         "high_containment_pairs": subset_containments,
+        "moderate_overlap_pairs": moderate_overlaps,
         "passed": len(exact_duplicates) == 0 and len(near_duplicates) == 0,
     }
 
@@ -826,10 +853,17 @@ def evaluate_image_resources(
     empty_cap_true_diagrams = 0
     empty_cap_low_value_or_repeated = 0
 
+    heading_as_caption_count = 0
+    short_noise_caption_count = 0
+    authentic_figure_caption_count = 0
+    noisy_cap_large_diagrams = 0
+    re_true_fig = re.compile(r"^(?:Figure|Fig\.?|Hình|Bảng|Table|Diagram|Sơ đồ)\b", re.IGNORECASE)
+
     for idx, item in enumerate(image_items):
         meta = item.get("metadata", {})
         caption = (meta.get("caption") or "").strip()
         w, h = actual_sizes[idx]
+        is_junk = (idx in repeated_logo_indices) or (idx in low_entropy_indices) or (w < 300 or h < 200)
         if not caption:
             empty_caption_count += 1
             if w >= 300 and h >= 200:
@@ -837,11 +871,22 @@ def evaluate_image_resources(
             else:
                 empty_cap_small_raw += 1
 
-            is_junk = (idx in repeated_logo_indices) or (idx in low_entropy_indices) or (w < 300 or h < 200)
             if is_junk:
                 empty_cap_low_value_or_repeated += 1
             else:
                 empty_cap_true_diagrams += 1
+        else:
+            is_noisy_cap = False
+            if caption.startswith("#"):
+                heading_as_caption_count += 1
+                is_noisy_cap = True
+            elif len(caption) < 15 and not re_true_fig.match(caption):
+                short_noise_caption_count += 1
+                is_noisy_cap = True
+            if re_true_fig.match(caption):
+                authentic_figure_caption_count += 1
+            if is_noisy_cap and not is_junk:
+                noisy_cap_large_diagrams += 1
 
     dup_path_count = sum(1 for c in duplicate_paths.values() if c > 1)
 
@@ -862,6 +907,10 @@ def evaluate_image_resources(
         "empty_caption_small_banners_count": empty_cap_small_raw,
         "empty_caption_true_diagram_vlm_targets": empty_cap_true_diagrams,
         "empty_caption_low_value_or_repeated": empty_cap_low_value_or_repeated,
+        "heading_as_caption_count": heading_as_caption_count,
+        "short_noise_caption_count": short_noise_caption_count,
+        "authentic_figure_caption_count": authentic_figure_caption_count,
+        "noisy_caption_large_diagrams_count": noisy_cap_large_diagrams,
         "short_text_under_100_count": len(short_text_items),
         "integrity_passed": len(missing_files) == 0 and len(corrupt_files) == 0 and len(url_mismatches) == 0,
     }
@@ -1208,6 +1257,7 @@ def write_markdown_reports(
         f"| **Cảnh báo văn xuôi bị bọc trong code block (`prose_wrapped_as_code`)** | `{s11['prose_wrapped_docs_count']}` tệp (`{s11['total_prose_wrapped_blocks']}` khối) | {'PASS' if s11['prose_wrapped_docs_count'] == 0 else 'LỖI CẤU TRÚC'} |",
         f"| **Cảnh báo bảng Markdown lệch số cột** | `{s11['malformed_table_docs_count']}` tệp (`{s11['total_malformed_tables']}` bảng) | {'PASS' if s11['malformed_table_docs_count'] == 0 else 'CẢNH BÁO'} |",
         f"| **Cảnh báo từ dính khoảng trắng OCR (>=24 ký tự thường liền nhau)** | `{s11['glued_ocr_docs_count']}` tệp | {'PASS' if s11['glued_ocr_docs_count'] == 0 else 'RÀ SOÁT OCR'} |",
+        f"| **Cảnh báo tiêu đề đầu/chân trang lặp lại >= 15 lần (`running_headers`)** | `{s11['repeated_boilerplate_docs_count']}` tệp | {'PASS' if s11['repeated_boilerplate_docs_count'] == 0 else 'RÀ SOÁT BOILERPLATE'} |",
         "",
     ]
 
@@ -1261,6 +1311,7 @@ def write_markdown_reports(
         f"* **Nhóm trùng tuyệt đối (SHA-256):** `{len(dedup['exact_duplicate_groups'])}` nhóm",
         f"* **Cặp trùng gần nội dung (Jaccard >= 0.85):** `{len(dedup['near_duplicate_pairs'])}` cặp — gom thành **`{len(dedup['duplicate_clusters'])}` cụm phiên bản trùng lặp** (có thể lọc bỏ `{dedup['total_redundant_version_docs']}` bản dư thừa)",
         f"* **Cặp bao hàm cao (Containment >= 0.90, Jaccard < 0.85 — ví dụ chương lẻ vs sách gộp):** `{len(dedup['high_containment_pairs'])}` cặp",
+        f"* **Cặp giao thoa trung bình / khác định dạng (Jaccard 0.60–0.85 hoặc Containment 0.75–0.90):** `{len(dedup['moderate_overlap_pairs'])}` cặp",
         "",
     ])
 
@@ -1286,6 +1337,8 @@ def write_markdown_reports(
             lines.append(f"| Near-Duplicate | `{p['doc_a']}` | `{p['doc_b']}` | {p['jaccard']} | {p['containment']} |")
         for p in dedup["high_containment_pairs"][:15]:
             lines.append(f"| Subset Containment | `{p['doc_a']}` | `{p['doc_b']}` | {p['jaccard']} | {p['containment']} |")
+        for p in dedup["moderate_overlap_pairs"][:15]:
+            lines.append(f"| Cross-Format / Moderate Overlap | `{p['doc_a']}` | `{p['doc_b']}` | {p['jaccard']} | {p['containment']} |")
         lines.append("")
 
     lines.extend([
@@ -1304,6 +1357,7 @@ def write_markdown_reports(
         f"| **Ảnh trùng thị giác (dHash cụm >= 3 — logo/banner lặp lại)** | `{s12['repeated_perceptual_logo_count']}` | Nên loại khỏi kho RAG |",
         f"| **Ảnh ít thông tin / nền trống (Entropy < 1.5 bits)** | `{s12['low_entropy_blank_count']}` | Ảnh trang trí / hộp trống |",
         f"| **Mục rỗng `caption`** | `{s12['empty_caption_count']}` (`{round(s12['empty_caption_ratio']*100, 2)}%`) | Trong đó **`{s12['empty_caption_true_diagram_vlm_targets']}` sơ đồ lớn giàu thông tin** nên ưu tiên sinh VLM caption, còn lại `{s12['empty_caption_low_value_or_repeated']}` ảnh nhỏ/logo lặp/entropy thấp |",
+        f"| **Caption nhiễu dù không rỗng (`## Heading` / `<15` ký tự rác)** | `{s12['heading_as_caption_count']}` heading + `{s12['short_noise_caption_count']}` chuỗi ngắn | Tổng **`{s12['noisy_caption_large_diagrams_count']}` sơ đồ lớn** bị gắn caption nhiễu (chỉ `{s12['authentic_figure_caption_count']}` mục có tiền tố `Figure/Hình/Table...` chuẩn) |",
         f"| **Mục có tổng `text < 100` ký tự** | `{s12['short_text_under_100_count']}` | Cần làm giàu ngữ cảnh |",
         "",
         "---",
@@ -1421,6 +1475,7 @@ def run_stage1_evaluation(
         "latex_deep_failures_count": sum(1 for r in doc_results if not r["latex"]["passed"]),
         "total_formulas_checked": sum(r["latex"]["formulas_checked"] for r in doc_results),
         "latex_brace_error_docs": sum(1 for r in doc_results if r["latex"]["brace_error_formulas"] > 0),
+        "latex_per_formula_lr_docs": sum(1 for r in doc_results if r["latex"]["per_formula_lr_errors"] > 0),
         "latex_dangling_script_docs": sum(1 for r in doc_results if r["latex"]["dangling_script_formulas"] > 0),
         "latex_arity_error_docs": sum(1 for r in doc_results if r["latex"]["arity_error_formulas"] > 0),
         "unclosed_fence_docs_count": sum(1 for r in doc_results if r["unclosed_fences"] > 0),
@@ -1431,6 +1486,7 @@ def run_stage1_evaluation(
         "total_prose_wrapped_blocks": sum(r["prose_wrapped_as_code_count"] for r in doc_results),
         "mislabeled_vi_prefix_count": sum(1 for r in doc_results if r["vietnamese_encoding"]["mislabeled_vi_prefix"]),
         "glued_ocr_docs_count": sum(1 for r in doc_results if r["vietnamese_encoding"]["glued_ocr_words_count"] > 0),
+        "repeated_boilerplate_docs_count": sum(1 for r in doc_results if r["repeated_boilerplate_count"] > 0),
         "flagged_docs_sample": flagged_docs[:50],
     }
     dqi_res = compute_dqi_score(s11_summary, dedup_res, pdf_fid_res, image_res)

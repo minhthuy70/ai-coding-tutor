@@ -5,11 +5,11 @@
 ## A. Mẫu 20 tài liệu Markdown phân tầng (6 `VI_*`, 6 `EN_*`, 3 `COMMON/PY_*` + tài liệu gắn cờ)
 | STT | Tên tệp Markdown | Máy chấm | Lỗi/Cảnh báo máy | Đọc PDF gốc vs MD sạch (Đạt / Lỗi cột / Mất bảng / Lỗi Toán) | Ghi chú |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| 1 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | FAIL | malformed_tables=1 | [ ] Đạt  [ ] Lỗi | |
-| 2 | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | FAIL | huge_code_blocks=1, prose_wrapped_as_code=124 | [ ] Đạt  [ ] Lỗi | |
+| 1 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | FAIL | malformed_tables=1, running_headers=9 | [ ] Đạt  [ ] Lỗi | |
+| 2 | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | FAIL | huge_code_blocks=1, prose_wrapped_as_code=124, running_headers=2 | [ ] Đạt  [ ] Lỗi | |
 | 3 | `EN_PDF_006_Programming_Computer_Vision_with_Python_Jan_Erik_Solem.md` | PASS | malformed_tables=3 | [ ] Đạt  [ ] Lỗi | |
-| 4 | `EN_PDF_068_Python_3.11_c-api.md` | PASS | malformed_tables=1, prose_wrapped_as_code=6, glued_ocr=3 | [ ] Đạt  [ ] Lỗi | |
-| 5 | `EN_PDF_069_Python_3.11_extending.md` | PASS | prose_wrapped_as_code=3, glued_ocr=1 | [ ] Đạt  [ ] Lỗi | |
+| 4 | `EN_PDF_068_Python_3.11_c-api.md` | PASS | malformed_tables=1, prose_wrapped_as_code=6, glued_ocr=3, running_headers=8 | [ ] Đạt  [ ] Lỗi | |
+| 5 | `EN_PDF_069_Python_3.11_extending.md` | PASS | prose_wrapped_as_code=3, glued_ocr=1, running_headers=2 | [ ] Đạt  [ ] Lỗi | |
 | 6 | `VI_PY_06_Python_Lap_Trinh_Huong_Doi_Tuong_OOP.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
 | 7 | `VI_PY_027_Huong_Doi_Tuong_Class_Object_Ke_Thua_CTU.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
 | 8 | `VI_PY_019_Ung_Dung_Tu_Dien_Dem_Tan_Suat_Tu.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
@@ -21,7 +21,7 @@
 | 14 | `EN_PDF_195_Python_3.7_whatsnew.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
 | 15 | `EN_PDF_023_MIT_6002_Lec04_Lec4_Stochastic_Programs_Probability_and_Comb.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
 | 16 | `EN_PDF_037_Cornell_CS1110_Lec12_Nested_Lists_and_Multi-dimensional_Data.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
-| 17 | `EN_PDF_145_Python_3.8_c-api.md` | PASS | prose_wrapped_as_code=1, glued_ocr=2 | [ ] Đạt  [ ] Lỗi | |
+| 17 | `EN_PDF_145_Python_3.8_c-api.md` | PASS | prose_wrapped_as_code=1, glued_ocr=2, running_headers=4 | [ ] Đạt  [ ] Lỗi | |
 | 18 | `PY_06_Official_Collections_and_Data_Structures.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
 | 19 | `PY_08_Official_Data_Model_and_Magic_Methods.md` | PASS | prose_wrapped_as_code=2 | [ ] Đạt  [ ] Lỗi | |
 | 20 | `COMMON_03_Microsoft_Security_Engineering.md` | PASS | - | [ ] Đạt  [ ] Lỗi | |
