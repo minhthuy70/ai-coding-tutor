@@ -1,6 +1,6 @@
 # BẢNG KIỂM TRA ĐỐI CHIẾU THỦ CÔNG PHÂN TẦNG GIAI ĐOẠN 2 (STAGE 2 SPOT-CHECK)
 
-> Kiểm tra trực tiếp 20 chunks thuộc 4 vùng dễ lỗi nhất: siêu ngắn (`<50`), lỗi `ast.parse()`, cắt cụt hàm/lớp (`severed`), và vùng biên định tuyến (`0,40–0,60`).
+> Kiểm tra trực tiếp 30 chunks thuộc 6 vùng dễ lỗi nhất: siêu ngắn (`<50`), lỗi `ast.parse()`, cắt cụt hàm/lớp (`severed`), vùng biên định tuyến (`0,40–0,60`), loãng Context Header (`>=40%`), và rách LaTeX/Bảng (`structural_splits`).
 
 | STT | Nhóm | Chunk ID | Tokens | Nguồn | Chi tiết máy gắn cờ | Đánh giá thủ công (Hợp lệ / Rác-Cắt cụt / Lệch routing) |
 | :---: | :--- | :--- | :---: | :--- | :--- | :---: |
@@ -9,18 +9,28 @@
 | 3 | `lt_50_tokens` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0332` | 43 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `short_snippet` | [ ] Đạt  [ ] Lỗi |
 | 4 | `lt_50_tokens` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0365` | 44 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `short_snippet` | [ ] Đạt  [ ] Lỗi |
 | 5 | `lt_50_tokens` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0378` | 43 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `heading_orphan` | [ ] Đạt  [ ] Lỗi |
-| 6 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1907` | 617 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1` | [ ] Đạt  [ ] Lỗi |
-| 7 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1908` | 248 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1` | [ ] Đạt  [ ] Lỗi |
-| 8 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1911` | 595 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1` | [ ] Đạt  [ ] Lỗi |
-| 9 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1912` | 315 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1` | [ ] Đạt  [ ] Lỗi |
-| 10 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1914` | 378 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1` | [ ] Đạt  [ ] Lỗi |
+| 6 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1907` | 617 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1 (file_header_prefix)` | [ ] Đạt  [ ] Lỗi |
+| 7 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1908` | 248 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1 (file_header_prefix)` | [ ] Đạt  [ ] Lỗi |
+| 8 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1911` | 595 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1 (file_header_prefix)` | [ ] Đạt  [ ] Lỗi |
+| 9 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1912` | 315 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1 (pdf_wrapped_comment)` | [ ] Đạt  [ ] Lỗi |
+| 10 | `python_ast_errors` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1914` | 378 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `python_syntax_err=1 (file_header_prefix)` | [ ] Đạt  [ ] Lỗi |
 | 11 | `severed_code` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2181` | 366 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
-| 12 | `severed_code` | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard_c2940` | 30 | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
-| 13 | `severed_code` | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard_c2945` | 34 | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
-| 14 | `severed_code` | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard_c2946` | 43 | `EN_PDF_002_Oxford_Python_for_Econometrics_Statistics_Kevin_Sheppard.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
-| 15 | `severed_code` | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth_c3861` | 151 | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
+| 12 | `severed_code` | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth_c3861` | 151 | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
+| 13 | `severed_code` | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth_c3876` | 270 | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth.md` | `severed_start=True,severed_end=False` | [ ] Đạt  [ ] Lỗi |
+| 14 | `severed_code` | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth_c3921` | 506 | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
+| 15 | `severed_code` | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth_c3945` | 309 | `EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth.md` | `severed_start=False,severed_end=True` | [ ] Đạt  [ ] Lỗi |
 | 16 | `routing_boundary` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c1975` | 50 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `ratio=0.4062,ctype=code_example` | [ ] Đạt  [ ] Lỗi |
 | 17 | `routing_boundary` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2041` | 488 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `ratio=0.4678,ctype=code_example` | [ ] Đạt  [ ] Lỗi |
 | 18 | `routing_boundary` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2042` | 193 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `ratio=0.5214,ctype=code_example` | [ ] Đạt  [ ] Lỗi |
 | 19 | `routing_boundary` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2074` | 174 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `ratio=0.4772,ctype=code_example` | [ ] Đạt  [ ] Lỗi |
 | 20 | `routing_boundary` | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri_c2086` | 620 | `EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri.md` | `ratio=0.4777,ctype=code_example` | [ ] Đạt  [ ] Lỗi |
+| 21 | `context_diluted` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0025` | 94 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `ctx_tokens=41/94 (43.6%)` | [ ] Đạt  [ ] Lỗi |
+| 22 | `context_diluted` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0040` | 59 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `ctx_tokens=37/59 (62.7%)` | [ ] Đạt  [ ] Lỗi |
+| 23 | `context_diluted` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0047` | 86 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `ctx_tokens=37/86 (43.0%)` | [ ] Đạt  [ ] Lỗi |
+| 24 | `context_diluted` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0049` | 74 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `ctx_tokens=37/74 (50.0%)` | [ ] Đạt  [ ] Lỗi |
+| 25 | `context_diluted` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0052` | 88 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `ctx_tokens=37/88 (42.0%)` | [ ] Đạt  [ ] Lỗi |
+| 26 | `structural_splits` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0771` | 226 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `unclosed_latex=False,severed_table=True` | [ ] Đạt  [ ] Lỗi |
+| 27 | `structural_splits` | `COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0776` | 355 | `COMMON_01_MIT_Mathematics_for_CS_and_DSA.md` | `unclosed_latex=False,severed_table=True` | [ ] Đạt  [ ] Lỗi |
+| 28 | `structural_splits` | `EN_PDF_040_Cornell_CS1110_Lec15_Recursion_Basics_and_Divide-and-Conquer_c6117` | 166 | `EN_PDF_040_Cornell_CS1110_Lec15_Recursion_Basics_and_Divide-and-Conquer.md` | `unclosed_latex=False,severed_table=True` | [ ] Đạt  [ ] Lỗi |
+| 29 | `structural_splits` | `EN_PDF_040_Cornell_CS1110_Lec15_Recursion_Basics_and_Divide-and-Conquer_c6128` | 48 | `EN_PDF_040_Cornell_CS1110_Lec15_Recursion_Basics_and_Divide-and-Conquer.md` | `unclosed_latex=False,severed_table=True` | [ ] Đạt  [ ] Lỗi |
+| 30 | `structural_splits` | `EN_PDF_050_Launchpad_Practical_Programming_in_Python_Yolanda_Rivera_c6739` | 345 | `EN_PDF_050_Launchpad_Practical_Programming_in_Python_Yolanda_Rivera.md` | `unclosed_latex=False,severed_table=True` | [ ] Đạt  [ ] Lỗi |
