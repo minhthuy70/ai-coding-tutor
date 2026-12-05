@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-05T23:03:56.997549+00:00",
+  "chunk_input_file": "03_semantic.json",
+  "image_input_file": null,
+  "collections": {
+    "qwen3_text": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "dimension": 1024,
+      "target_chunks": 54382,
+      "completed_vectors": 54382,
+      "failures_count": 0,
+      "inference_time_sec": 3130.04,
+      "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+    },
+    "jina_code": {
+      "model_id": "jinaai/jina-embeddings-v2-base-code",
+      "dimension": 768,
+      "target_chunks": 14571,
+      "completed_vectors": 14571,
+      "failures_count": 0,
+      "inference_time_sec": 244.73,
+      "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+    },
+    "book_images": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "dimension": 1024,
+      "target_chunks": 0,
+      "completed_vectors": 0,
+      "failures_count": 0,
+      "inference_time_sec": 0.0,
+      "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+    }
+  },
+  "overall": {
+    "total_embedded": 68953,
+    "text_code_overlap_count": 0,
+    "status": "SUCCESS"
+  }
+}
