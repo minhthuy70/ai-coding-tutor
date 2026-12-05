@@ -1,0 +1,2123 @@
+[
+  {
+    "id": "bench331_q_001",
+    "query": "While studying recurrence relations and algorithm analysis, I noticed sections covering the Towers of Hanoi puzzle and Merge Sort. Which specific chapters or sections discuss these classical algorithmic examples?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "COMMON_01_MIT_Mathematics_for_CS_and_DSA"
+    ],
+    "gold_section_title": "V Recurrences",
+    "gold_evidence": "## V Recurrences\n\nIntroduction 865\n\n21 Recurrences 867\n\n21.1 The Towers of Hanoi 867\n\n21.2 Merge Sort 870\n\n21.3 Linear Recurrences 874\n\n21.4 Divide-and-Conquer Recurrences 881",
+    "gold_key_facts": [
+      "Recurrences are covered in Part V starting around page 867.",
+      "Section 21.1 covers The Towers of Hanoi.",
+      "Section 21.2 covers Merge Sort."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1628
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_002",
+    "query": "Could you tell me what specific report title is highlighted on the main CWE page regarding dangerous software vulnerabilities for the year 2023?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "COMMON_04_MITRE_CWE_Top_25_Vulnerabilities"
+    ],
+    "gold_section_title": "General",
+    "gold_evidence": "<title>CWE -\n2023 CWE Top 25 Most Dangerous Software Weaknesses</title>\n</head>\n<body onload=\"onloadCookie()\">\n\n\t                <a href=\"/index.html\" style=\"color:#32498D; text-decoration:none\">\n\t                <img src=\"/images/cwe-20years-logo.png\" width=\"203\" height=\"58\" style=\"float:left;border:0;margin-right:6px\" alt=\"CWE\" />\n\t                <h1 style=\"color:#314a8d;font-size:1.5em;font-family:'Verdana',sans-serif;#eee;margin: .1em auto\">Common Weakness Enumeration</h1>\n\t                <p style=\"color:#314a8d;font-family:'Times New Roman';font-style:italic;font-size:1em;#eee;margin:.1em auto 0 auto\">Celebrating 20 years of community-developed cybersecurity weakness knowledge!</p>\n\t                </a>",
+    "gold_key_facts": [
+      "The page is titled '2023 CWE Top 25 Most Dangerous Software Weaknesses'.",
+      "It comes from the Common Weakness Enumeration project."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0575
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_003",
+    "query": "According to the design philosophy of the AIPython repository, how is code readability prioritized over optimization, and what analogy do the authors use to explain this?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_004_Cambridge_AIPython_Code_for_Understanding_AI_Poole_Mackworth"
+    ],
+    "gold_section_title": "Python for Artificial Intelligence",
+    "gold_evidence": "• Readability is more important than efficiency, although the asymptotic complexity is not compromised. AIPython is not a replacement for welldesigned libraries, or optimized tools. Think of it like a model of an engine made of glass, so you can see the inner workings; don’t expect it to power a big truck, but it lets you see how an engine works to power a truck.",
+    "gold_key_facts": [
+      "Readability is considered more important than efficiency, while still keeping asymptotic complexity uncompromised.",
+      "The code is not meant to replace optimized libraries, acting instead like a glass engine model to reveal internal mechanics."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1111
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_004",
+    "query": "How does the course material define the mathematical objective when calculating a square root?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_008_MIT_6001_Lec01_Lec1_What_is_Computation_Python_Branching_and"
+    ],
+    "gold_section_title": "A NUMERICAL EXAMPLE",
+    "gold_evidence": "## A NUMERICAL EXAMPLE\n\nsquare root of a number x is y such that $\\mathrm{y}^{*}\\mathrm{y} = \\mathrm{x}$\n\nrecipe for deducing square root of a number x (16)\n\n1) Start with a **guess**, g",
+    "gold_key_facts": [
+      "The square root of a number x is defined as a value y such that y times y equals x.",
+      "The process begins by starting with an initial guess denoted as g."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0938
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_005",
+    "query": "How does the mutability of Python lists affect an existing list when you update one of its elements through an index assignment?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_012_MIT_6001_Lec05_Lec5_Tuples_Lists_Aliasing_Mutability_and_Clo"
+    ],
+    "gold_section_title": "CHANGING ELEMENTS",
+    "gold_evidence": "## CHANGING ELEMENTS\n\nlists are **mutable**!\n\nassigning to an element at an index changes the value\n\n$$\n\\mathsf {L} = [ 2, 1, 3 ]\n$$\n\n$$\nL [ 1 ] = 5\n$$\n\nL is now [2, 5, 3], note this is the **same object** L",
+    "gold_key_facts": [
+      "Lists are mutable, meaning their elements can be changed in place.",
+      "Assigning a new value to a specific index updates the elements within the existing list object rather than creating a new one."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.122
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_006",
+    "query": "How are list objects typically structured internally in Python according to the lecture materials?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_015_MIT_6001_Lec08_Lec8_Object_Oriented_Programming_and_Python_C"
+    ],
+    "gold_section_title": "EXAMPLE: [1,2,3,4] has type list",
+    "gold_evidence": "## EXAMPLE: [1,2,3,4] has type list\n\nhow are lists **represented internally**? linked list of cells\n\nhow to **manipulate** lists?\n\n• L[i], L[i:j], +\n\n• len(), min(), max(), del(L[i])",
+    "gold_key_facts": [
+      "Lists are represented internally as a linked list of cells.",
+      "Lists can be manipulated using various operations like indexing, slicing, concatenation, and built-in functions."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1471
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_007",
+    "query": "Is it mandatory for the collection to be pre-ordered when performing a bisection search compared to a brute force approach?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_019_MIT_6001_Lec12_Lec12_Searching_and_Sorting_Algorithms_in_Pyth"
+    ],
+    "gold_section_title": "SEARCHING ALGORITHMS",
+    "gold_evidence": "## SEARCHING ALGORITHMS\n\n§\tlinear\tsearch\n\n• **brute\tforce**\tsearch\t(aka\tBriAsh\tMuseum\talgorithm)\n\n• \tlist\tdoes\tnot\thave\tto\tbe\tsorted\n\n§\tbisecAon\tsearch\n\n• \tlist\t**MUST\tbe\tsorted**\tto\tgive\tcorrect\tanswer",
+    "gold_key_facts": [
+      "Linear search (brute force) does not require the list to be sorted.",
+      "Bisection search requires the list to be sorted to yield a correct answer."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1389
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_008",
+    "query": "How is the random integer generation implemented inside the die rolling function in the lecture code?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_023_MIT_6002_Lec04_Lec4_Stochastic_Programs_Probability_and_Comb"
+    ],
+    "gold_section_title": "Stochastic Processes",
+    "gold_evidence": "def rollDie(): \"\"\" returns a randomly chosen int between 1 and 6\"\"\"\n\n```python\ndef rollDie():\n    \"\"\"returns a random int between 1 and 6\"\"\"\n    return random.choice([1,2,3,4,5,6])\n\ndef testRoll(n = 10):\n    result = ''\n    for i in range(n):\n        result = result + str(rollDie())\n    print(result)\n```",
+    "gold_key_facts": [
+      "The rollDie function uses random.choice to pick an integer from 1 to 6.",
+      "The testRoll function concatenates the string representations of n die rolls."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0488
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_009",
+    "query": "How is simple random sampling distinct from general probability sampling according to the criteria for choosing items?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_027_MIT_6002_Lec08_Lec8_Sampling_and_Standard_Error"
+    ],
+    "gold_section_title": "Probability Sampling",
+    "gold_evidence": "## Probability Sampling\n\n§Each member of the population has a nonzero probability of being included\tin\ta sample\n\n§Simple random sampling:\teach\tmember\thas\tan\tequal chance of\tbeing chosen",
+    "gold_key_facts": [
+      "In probability sampling, every individual in the population possesses a nonzero probability of selection.",
+      "In simple random sampling, every individual has an identical and equal probability of being chosen."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1613
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_010",
+    "query": "How are the player details for receivers structured as lists in the Python examples, and what specific attributes do they record for athletes like Edelman or Gronkowski?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_030_MIT_6002_Lec11_Lec11_Machine_Learning_Overview_in_Python"
+    ],
+    "gold_section_title": "■ Receivers:",
+    "gold_evidence": "## ■ Receivers:\n\n• edelman = ['edelman', 70, 200]\n\n\\- hogan = ['hogan', 73, 210]\n\n• gronkowski = ['gronkowski', 78, 265]\n\n\\- amendola = ['amendola', 71, 190]\n\n• bennett = ['bennett', 78, 275]",
+    "gold_key_facts": [
+      "Receivers are represented using Python lists containing strings and numeric values.",
+      "The list structure stores the player's name as a string followed by integer values for height and weight."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0811
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_011",
+    "query": "Can you explain why the slide about skipping lectures warns against looking at percentage changes alone, and what example is used to show how the baseline changes the outcome?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_034_MIT_6002_Lec15_Lec15_Computational_Thinking_and_Course_Review"
+    ],
+    "gold_section_title": "Relative to What?",
+    "gold_evidence": "## Relative to What?\n\n■Skipping lectures increases your probability of failing 6.0002 by 50%\n\n■ From 0.5 to 0.75\n\n■From 0.005 to 0.0075\n\n■Moral: Beware of percentage change when you don’t know the denominator",
+    "gold_key_facts": [
+      "Skipping lectures increases the probability of failing 6.0002 by 50%.",
+      "A 50% increase can mean jumping from 0.5 to 0.75, or from 0.005 to 0.0075 depending on the baseline.",
+      "The core lesson is to be careful with percentage changes when the denominator is unknown."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.14
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_012",
+    "query": "Could you explain the distinct parts that make up a standard for-loop structure in Python based on the lecture slides?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_038_Cornell_CS1110_Lec13_Tuples_Sets_and_Dictionaries"
+    ],
+    "gold_section_title": "Executing a For-Loop",
+    "gold_evidence": "## Executing a For-Loop\n\n**The for-loop:**\n\n**for** x in seqn:\n\nprint(x)\n\n• **iterable:** seqn\n\n• **loop variable**: x\n\n• **body**: print(x)",
+    "gold_key_facts": [
+      "The iterable in the loop is represented by seqn.",
+      "The loop variable is denoted as x.",
+      "The body of the loop executes print(x)."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1852
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_013",
+    "query": "Is it possible to slice ranges in Python dictionaries the same way you do with standard lists?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_042_Cornell_CS1110_Lec17_Object-Oriented_Programming_and_Class_De"
+    ],
+    "gold_section_title": "Using Dictionaries (Type dict)",
+    "gold_evidence": "• Can test if a key exists\n\n§ 'jrs1’ in d evals to True\n\n§ 'abc1' in d evals to False\n\n• But cannot slice ranges!\n\nd = {‘jrs1':'John',’jrs2':'John', 'wmw2':'Walker'}",
+    "gold_key_facts": [
+      "Dictionaries allow testing if a key exists using the 'in' operator",
+      "Dictionaries do not support slicing ranges"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1143
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_014",
+    "query": "How is the base class named SlideContent structured in Python to initialize basic coordinates and dimensions according to the lecture example?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_045_Cornell_CS1110_Lec20_Polymorphism_Method_Overriding_and_Super"
+    ],
+    "gold_section_title": "Defining a Subclass",
+    "gold_evidence": "## Defining a Subclass\n\nclass SlideContent(object): \"\"\"Any object on a slide.\"\"\"\n\ndef \\_\\_init\\_\\_(self, x, y, w, h): … def draw\\_frame(self): … def select(self): …",
+    "gold_key_facts": [
+      "The base class is defined as class SlideContent(object).",
+      "It includes an initializer method __init__(self, x, y, w, h)."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0541
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_015",
+    "query": "How does Python's try-except structure compare to standard conditional branching in terms of execution behavior?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_049_Cornell_CS1110_Lec25_Binary_Search_and_Sorting_Algorithms"
+    ],
+    "gold_section_title": "Using Try-Except",
+    "gold_evidence": "## Using Try-Except\n\n```python\ntry:\n    result = input('Number: ')\n# get number\n    x = float(result)\n# convert to float\n    print('The next number is +str(x+1))\nexce\nSimilar to if-else\n■ But always does the try block\n■ Might not do all of the try block\n```",
+    "gold_key_facts": [
+      "It is similar to an if-else statement.",
+      "It always executes the try block, whereas an if-else chooses one branch.",
+      "It might not complete all statements inside the try block if an error occurs."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1429
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_016",
+    "query": "I tried updating a character in my string variable using index notation, but Python keeps throwing an exception. Why does this happen with strings while similar assignments work perfectly fine for my list objects?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_053_Cornell_CS1110_Lec12_Nested_Lists_and_Multi-dimensional_"
+    ],
+    "gold_section_title": "Lists are Mutable",
+    "gold_evidence": "§ Variable is unchanged\n\n• Strings cannot do this\n\n• x[1] = 8\n\n§ s = 'Hello World!'\n\n§ s[0] = 'J' **ERROR**\n\n§ String are **immutable**\n\nx **id1**\n\n<table><tr><td rowspan=\"4\">id10</td><td colspan=\"2\">RGB</td></tr><tr><td>red</td><td>255</td></tr><tr><td>green</td><td>0</td></tr><tr><td>blue</td><td>0</td></tr><tr><td rowspan=\"4\">id11</td><td colspan=\"2\">RGB</td></tr><tr><td>red</td><td>0</td></tr><tr><td>green</td><td>255</td></tr><tr><td>blue</td><td>0</td></tr><tr><td rowspan=\"4\">id12</td><td colspan=\"2\">RGB</td></tr><tr><td>red</td><td>0</td></tr><tr><td>green</td><td>0</td></tr><tr><td>blue</td><td>255</td></tr></table>",
+    "gold_key_facts": [
+      "Strings are immutable, meaning individual characters cannot be reassigned via index.",
+      "Lists are mutable, allowing for direct modification of elements at specific indices.",
+      "Attempting to assign a value to a specific index in a string results in an error."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0625
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_017",
+    "query": "I am looking at the family tree example involving the Person class. Can you clarify how the attributes are structured to represent the lineage of an individual within this specific object-oriented model?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_057_Cornell_CS1110_Lec16_Advanced_Recursion_and_Call_Frame_T"
+    ],
+    "gold_section_title": "Recursion and Objects",
+    "gold_evidence": "## Recursion and Objects\n\n• Class Person (person.py)\n\n§ Objects have 3 attributes\n\n§ name: String\n\n§ mom: Person (or None)\n\n§ dad: Person (or None)\n\n• Represents the “family tree”",
+    "gold_key_facts": [
+      "The Person class uses three attributes: name, mom, and dad.",
+      "The mom and dad attributes are references to other Person objects or None.",
+      "This structure allows the class to represent a hierarchical family tree."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1395
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_018",
+    "query": "Why should I include assert statements inside my class constructor when defining attributes for a new object?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_060_Cornell_CS1110_Lec19_Inheritance_and_Subclassing_in_Pyth"
+    ],
+    "gold_section_title": "def \\_\\_init\\_\\_(self, hour, min):",
+    "gold_evidence": "assert 0 <= hour and hour < 24\n\nof the instance attributes.\n\nassert type(min) == int\n\nAsserts in initializer guarantee the\n\nassert 0 <= min and min < 60\n\n<u>initial values satisfy the invariant.</u>",
+    "gold_key_facts": [
+      "Assert statements in the initializer ensure that initial attribute values comply with the class invariant.",
+      "They verify that the data provided during object creation meets the required type and range constraints."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0541
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_019",
+    "query": "If I am building a game and need to track player statistics that persist across different function calls, why shouldn't I just rely on local variables within my methods?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_064_Cornell_CS1110_Lec23_GUI_Programming_and_Event-Driven_Ar"
+    ],
+    "gold_section_title": "Advantage of Class-Based Applications",
+    "gold_evidence": "§ What if you want to keep statistics?\n\n• **Objects** live in the **heap**\n\n§ Any attributes will continue to persist\n\n§ Still have functions (methods) to do stuff",
+    "gold_key_facts": [
+      "Local variables are lost once a function call or game session is complete.",
+      "Objects stored in the heap allow data to persist.",
+      "Attributes of objects are used to maintain state across method calls."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1064
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_020",
+    "query": "I am setting up a C source file to work with the Python/C API. What specific macro needs to be defined right before loading the main header file?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_068_Python_3.11_c-api"
+    ],
+    "gold_section_title": "1.2 Include Files",
+    "gold_evidence": "## 1.2 Include Files\n\nAll function, type and macro definitions needed to use the Python/C API are included in your code by the following line:\n\n```c\n#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n```",
+    "gold_key_facts": [
+      "You must define PY_SSIZE_T_CLEAN prior to including Python.h.",
+      "The primary header file to include is Python.h."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1277
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_021",
+    "query": "Why might code using prog, python3, help fail in The basics, and how do you diagnose and fix that issue?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_072_Python_3.11_howto-argparse"
+    ],
+    "gold_section_title": "2 The basics",
+    "gold_evidence": "Following is a result of running the code:\n\n```yaml\n$ python3 prog.py\n$ python3 prog.py --help\nusage: prog.py [-h]\n\noptions:\n  -h, --help  show this help message and exit\n$ python3 prog.py --verbose\nusage: prog.py [-h]\nprog.py: error: unrecognized arguments: --verbose\n$ python3 prog.py foo\n```",
+    "gold_key_facts": [
+      "Covers The basics focusing on prog.",
+      "Highlights behavior/usage of prog, python3."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1538
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_022",
+    "query": "How should Weekday, Enum, They be implemented cleanly when working on Contents, and what behavior does it produce?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_075_Python_3.11_howto-enum"
+    ],
+    "gold_section_title": "Contents",
+    "gold_evidence": "They are most useful when you have a variable that can take one of a limited selection of values. For example, the days of the week:\n\n```python\n>>> from enum import Enum\n>>> class Weekday (Enum):\n...     MONDAY = 1\n...     TUESDAY = 2\n...     WEDNESDAY = 3\n...     THURSDAY = 4\n...     FRIDAY = 5\n...     SATURDAY = 6\n...     SUNDAY = 7\n```",
+    "gold_key_facts": [
+      "Covers Contents focusing on Weekday.",
+      "Highlights behavior/usage of Weekday, Enum."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0714
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_023",
+    "query": "If I pass the integer 1 into the library, how does the system decide between an IPv4 or IPv6 result, and what specific method should I use if I need to ensure the output is definitely an IPv6 format?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_079_Python_3.11_howto-ipaddress"
+    ],
+    "gold_section_title": "1.2 IP Host Addresses",
+    "gold_evidence": "```txt\n>>> ipaddress.ip_address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv4Address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv6Address(1)\nIPv6Address('::1')\n```",
+    "gold_key_facts": [
+      "The generic ipaddress() factory function defaults to IPv4 when given small integers.",
+      "Directly invoking the IPv6Address class constructor forces the creation of an IPv6 object regardless of the input value."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.027
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_024",
+    "query": "Could you clarify the core idea behind it, inside, Metacharacters when learning about Matching Characters?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_083_Python_3.11_howto-regex"
+    ],
+    "gold_section_title": "2.1 Matching Characters",
+    "gold_evidence": "Metacharacters (except \\) are not active inside classes. For example, [akm\\$] will match any of the characters 'a', 'k', 'm', or '\\$'; '\\$' is usually a metacharacter, but inside a character class it’s stripped of its special nature.",
+    "gold_key_facts": [
+      "Covers Matching Characters focusing on it.",
+      "Highlights behavior/usage of it, inside."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.119
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_025",
+    "query": "How does the urllib.request module handle advanced tasks like managing cookies or proxies in Python?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_087_Python_3.11_howto-urllib2"
+    ],
+    "gold_section_title": "1 Introduction",
+    "gold_evidence": "**urllib.request** is a Python module for fetching URLs (Uniform Resource Locators). It offers a very simple interface, in the form of the urlopen function. This is capable of fetching URLs using a variety of different protocols. It also offers a slightly more complex interface for handling common situations - like basic authentication, cookies, proxies and so on. These are provided by objects called handlers and openers.",
+    "gold_key_facts": [
+      "urllib.request provides a simple interface through the urlopen function.",
+      "It offers a more complex interface involving handlers and openers for handling situations like basic authentication, cookies, and proxies."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1525
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_026",
+    "query": "Why does the official language reference avoid including excessive low-level details about CPython, and how are specific runtime constraints still communicated?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_090_Python_3.11_reference"
+    ],
+    "gold_section_title": "INTRODUCTION",
+    "gold_evidence": "It is dangerous to add too many implementation details to a language reference document — the implementation may change, and other implementations of the same language may work differently. On the other hand, CPython is the one Python implementation in widespread use (although alternate implementations continue to gain support), and its particular quirks are sometimes worth being mentioned, especially where the implementation imposes additional limitations. Therefore, you’ll find short “implementation notes” sprinkled throughout the text.",
+    "gold_key_facts": [
+      "Adding too many implementation details is dangerous because implementations may change or vary across different versions.",
+      "CPython quirks and implementation limitations are highlighted using specific implementation notes sprinkled throughout the text."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0959
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_027",
+    "query": "What are the two primary motivations or use cases for developers to utilize the Python/C Application Programmer's Interface?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_094_Python_3.10_c-api"
+    ],
+    "gold_section_title": "INTRODUCTION",
+    "gold_evidence": "## INTRODUCTION\n\nThe Application Programmer’s Interface to Python gives C and C++ programmers access to the Python interpreter at a variety of levels. The API is equally usable from C++, but for brevity it is generally referred to as the Python/C API. There are two fundamentally different reasons for using the Python/C API. The first reason is to write extension modules for specific purposes; these are C modules that extend the Python interpreter. This is probably the most common use. The second reason is to use Python as a component in a larger application; this technique is generally referred to as embedding Python in an application.",
+    "gold_key_facts": [
+      "Writing custom extension modules in C to extend the Python interpreter's capabilities.",
+      "Embedding the Python interpreter as a component inside a larger software application."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1791
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_028",
+    "query": "Why does printing the annotations of a subclass that defines no attributes in Python 3.9 incorrectly display the parent class annotations?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_098_Python_3.10_howto-annotations"
+    ],
+    "gold_section_title": "2 Accessing The Annotations Dict Of An Object In Python 3.9 And Older",
+    "gold_evidence": "```python\nclass Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)\n```\n\nThis will print the annotations dict from Base, not Derived.",
+    "gold_key_facts": [
+      "Classes can inherit attributes from their base classes in Python versions 3.9 and older.",
+      "Accessing the __annotations__ attribute on a class without its own annotations will inadvertently return the base class dict.",
+      "The code example shows Derived inheriting from Base, causing print(Derived.__annotations__) to output Base's annotations."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1765
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_029",
+    "query": "Where is the computed value actually kept when retrieving data through a constant-returning descriptor instance?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_102_Python_3.10_howto-descriptor"
+    ],
+    "gold_section_title": "1.1 Simple example: A descriptor that returns a constant",
+    "gold_evidence": "Note that the value 10 is not stored in either the class dictionary or the instance dictionary. Instead, the value 10 is computed on demand.\n\nThis example shows how a simple descriptor works, but it isn’t very useful. For retrieving constants, normal attribute lookup would be better.",
+    "gold_key_facts": [
+      "The value 10 is not stored in either the class dictionary or the instance dictionary.",
+      "The value is computed on demand rather than being pre-stored."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1633
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_030",
+    "query": "How does calling IPv6Address(1) behave differently compared to the general ip_address function when passing small integer arguments?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_105_Python_3.10_howto-ipaddress"
+    ],
+    "gold_section_title": "1.2 IP Host Addresses",
+    "gold_evidence": "```txt\n>>> ipaddress.ip_address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv4Address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv6Address(1)\nIPv6Address('::1')\n```",
+    "gold_key_facts": [
+      "Passing an integer like 1 to ipaddress.ip_address() defaults to creating an IPv4Address.",
+      "Invoking the ipaddress.IPv6Address class directly with small integers forces the creation of an IPv6 address instead of IPv4."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1364
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_031",
+    "query": "I am trying to include a dollar sign inside a character class in my regex, but it seems to be treated as a literal character instead of a special symbol. Why does this happen and how do metacharacters behave when placed inside square brackets?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_109_Python_3.10_howto-regex"
+    ],
+    "gold_section_title": "2.1 Matching Characters",
+    "gold_evidence": "Metacharacters (except \\) are not active inside classes. For example, [akm\\$] will match any of the characters 'a', 'k', 'm', or '\\$'; '\\$' is usually a metacharacter, but inside a character class it’s stripped of its special nature.",
+    "gold_key_facts": [
+      "Most metacharacters lose their special functionality when placed inside a character class.",
+      "The backslash character is the only exception that remains active inside a character class.",
+      "Placing a character like '$' inside square brackets causes the engine to treat it as a literal character to be matched."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1475
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_032",
+    "query": "How can I download a webpage using the urllib module and save its content directly into a temporary file in Python?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_113_Python_3.10_howto-urllib2"
+    ],
+    "gold_section_title": "2 Fetching URLs",
+    "gold_evidence": "## 2 Fetching URLs\n\nThe simplest way to use urllib.request is as follows:\n\n```python\nimport urllib.request\nwith urllib.request.urlopen('http://python.org/') as response:\n    html = response.read()\n\n    If you wish to retrieve a resource via URL and store it in a temporary location, you can do so via the shutil. copyfileobj() and tempfile.NamedTemporaryFile() functions:\n\nimport shutil\nimport tempfile\nimport urllib.request\n\nwith urllib.request.urlopen('http://python.org/') as response:\n    with tempfile.NamedTemporaryFile(delete=False) as tmp_file:\n        shutil.copyfileobj(response, tmp_file)\n\nwith open(tmp_file.name) as html:\n    pass\n```",
+    "gold_key_facts": [
+      "The simplest way to fetch a URL is using urllib.request.urlopen inside a context manager and calling .read().",
+      "To store a retrieved resource in a temporary location, you can combine tempfile.NamedTemporaryFile() with shutil.copyfileobj()."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.129
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_033",
+    "query": "What core traits and characteristics make Python a great choice for fast application building and scripting across different platforms?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_117_Python_3.10_tutorial"
+    ],
+    "gold_section_title": "D Copyright",
+    "gold_evidence": "## D Copyright\n\nPython is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming. Python’s elegant syntax and dynamic typing, together with its interpreted nature, make it an ideal language for scripting and rapid application development in many areas on most platforms.",
+    "gold_key_facts": [
+      "Python features dynamic typing along with an elegant syntax.",
+      "It combines high-level data structures with an interpreted nature, making it ideal for rapid scripting.",
+      "It provides a simple yet effective approach to object-oriented programming."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1356
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_034",
+    "query": "Which standard header files are automatically pulled in when adding the primary Python header to a C source file?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_120_Python_3.9_c-api"
+    ],
+    "gold_section_title": "1.2 Include Files",
+    "gold_evidence": "## 1.2 Include Files\n\nAll function, type and macro definitions needed to use the Python/C API are included in your code by the following line:\n\n```c\n#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n```",
+    "gold_key_facts": [
+      "Including Python.h implies the inclusion of several standard C headers.",
+      "Included headers include stdio.h, string.h, errno.h, limits.h, assert.h, and stdlib.h."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1795
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_035",
+    "query": "How does the parser determine the purpose of a positional argument like the source and destination paths in a copy utility?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_124_Python_3.9_howto-argparse"
+    ],
+    "gold_section_title": "1 Concepts",
+    "gold_evidence": "• If we want beyond what it provides by default, we tell it a bit more. In this case, we want it to display a different directory, pypy. What we did is specify what is known as a positional argument. It’s named so because the program should know what to do with the value, solely based on where it appears on the command line. This concept is more relevant to a command like **cp**, whose most basic usage is cp SRC DEST. The first position is what you want copied, and the second position is where you want it copied to.",
+    "gold_key_facts": [
+      "Positional arguments are interpreted based solely on their order of appearance on the command line.",
+      "For utilities like cp, the first position specifies the source while the second position specifies the destination."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0959
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_036",
+    "query": "Why does the functional paradigm heavily discourage functions that produce side effects?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_128_Python_3.9_howto-functional"
+    ],
+    "gold_section_title": "1 Introduction",
+    "gold_evidence": "In a functional program, input flows through a set of functions. Each function operates on its input and produces some output. Functional style discourages functions with side effects that modify internal state or make other changes that aren’t visible in the function’s return value. Functions that have no side effects at all are called **purely functional**. Avoiding side effects means not using data structures that get updated as a program runs; every function’s output must only depend on its input.",
+    "gold_key_facts": [
+      "Functional style discourages side effects because they modify internal state or make changes not visible in the return value.",
+      "Functions without any side effects are known as purely functional.",
+      "Avoiding side effects ensures that every function's output depends solely on its input."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0909
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_037",
+    "query": "What is the standard minimum severity threshold established by default in Python's logging module, and how does it affect message filtering?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_132_Python_3.9_howto-logging"
+    ],
+    "gold_section_title": "1.1 When to use logging",
+    "gold_evidence": "The default level is WARNING, which means that only events of this level and above will be tracked, unless the logging package is configured to do otherwise.\n\nEvents that are tracked can be handled in different ways. The simplest way of handling tracked events is to print them to the console. Another common way is to write them to a disk file.",
+    "gold_key_facts": [
+      "The default logging level is set to WARNING.",
+      "Only events at the WARNING level and higher are tracked by default unless reconfigured."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1034
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_038",
+    "query": "How can I sort a collection of student tuples ordered by their numerical age using a lambda function as a key?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_136_Python_3.9_howto-sorting"
+    ],
+    "gold_section_title": "2 Key Functions",
+    "gold_evidence": "A common pattern is to sort complex objects using some of the object’s indices as keys. For example:\n\n```python\n>>> student_tuples = [\n...        ('john', 'A', 15),\n...        ('jane', 'B', 12),\n...        ('dave', 'B', 10),\n... ]\n>>> sorted(student_tuples, key=lambda student: student[2])    # sort by age\n[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]\n```",
+    "gold_key_facts": [
+      "A lambda function can be passed to the key parameter to extract elements at specific indices, such as student[2] for age.",
+      "The sorted() function correctly orders complex tuples based on the returned value of the key function."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.2273
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_039",
+    "query": "Which tool is recommended as the standard package installer, and from which version onwards is it automatically bundled with the official binary installers?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_139_Python_3.9_installing"
+    ],
+    "gold_section_title": "KEY TERMS",
+    "gold_evidence": "## KEY TERMS\n\n• pip is the preferred installer program. Starting with Python 3.4, it is included by default with the Python binary installers.\n\n• A virtual environment is a semi-isolated Python environment that allows packages to be installed for use by a particular application, rather than being installed system wide.",
+    "gold_key_facts": [
+      "pip is identified as the preferred installer program.",
+      "It is included by default with the Python binary installers starting from Python 3.4."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1346
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_040",
+    "query": "How should I structure my terminal command when running Python with interface options and passing extra arguments?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_143_Python_3.9_using"
+    ],
+    "gold_section_title": "1.1 Command line",
+    "gold_evidence": "## 1.1 Command line\n\nWhen invoking Python, you may specify any of these options:\n\n```powershell\npython [-bBdEhiIOqsSuvVWx?] [-c command | -m module-name | script | - ] [args]\n```",
+    "gold_key_facts": [
+      "Python can be invoked using the command pattern: python [-bBdEhiIOqsSuvVWx?] [-c command | -m module-name | script | - ] [args]",
+      "Optional flags can be passed to configure interpreter behavior before specifying the script, module, or inline command."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1176
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_041",
+    "query": "Is it safe to assume that a custom C extension written for CPython will run seamlessly across alternative Python implementations like PyPy or Jython?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_147_Python_3.8_extending"
+    ],
+    "gold_section_title": "2.1 Extending Python with C or C++",
+    "gold_evidence": "The compilation of an extension module depends on its intended use as well as on your system setup; details are given in later chapters.\n\n**Note:** The C extension interface is specific to CPython, and extension modules do not work on other Python implementations. In many cases, it is possible to avoid writing C extensions and preserve portability to other implementations. For example, if your use case is calling C library functions or system calls, you should consider using the ctypes module or the [cffi](https://cffi.readthedocs.io/) library rather than writing custom C code. These modules let you write Python code to interface with C code and are more portable between implementations of P",
+    "gold_key_facts": [
+      "The C extension interface is specific strictly to CPython.",
+      "Extension modules written in C do not work on other Python implementations.",
+      "Developers can use alternatives like ctypes or cffi to maintain cross-implementation portability instead of writing native C extensions."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1236
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_042",
+    "query": "How do you initialize a terminal screen using the Python curses library and disable automatic key echoing?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_151_Python_3.8_howto-curses"
+    ],
+    "gold_section_title": "2 Starting and ending a curses application",
+    "gold_evidence": "```python\nimport curses\nstdscr = curses.initscr()\n```\n\nUsually curses applications turn off automatic echoing of keys to the screen, in order to be able to read keys and only display them under certain circumstances. This requires calling the noecho() function.",
+    "gold_key_facts": [
+      "Import the curses module and call curses.initscr() to initialize the application and obtain the stdscr window object.",
+      "Call curses.noecho() to turn off the automatic echoing of pressed keys onto the screen."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1628
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_043",
+    "query": "Is there any promise of backward compatibility for DTrace probes across different releases of the CPython interpreter?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_154_Python_3.8_howto-instrumentation"
+    ],
+    "gold_section_title": "author David Malcolm",
+    "gold_evidence": "**CPython implementation detail:** DTrace markers are implementation details of the CPython interpreter. No guarantees are made about probe compatibility between versions of CPython. DTrace scripts can stop working or work incorrectly without warning when changing CPython versions.",
+    "gold_key_facts": [
+      "DTrace markers are considered implementation details of the CPython interpreter.",
+      "There are no guarantees regarding probe compatibility across various versions of CPython.",
+      "Scripts relying on DTrace can break unexpectedly when updating the CPython version."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1538
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_044",
+    "query": "Why might code using tools, there, things fail in Update your code, and how do you diagnose and fix that issue?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_158_Python_3.8_howto-pyporting"
+    ],
+    "gold_section_title": "2.5 Update your code",
+    "gold_evidence": "Unfortunately the tools can’t automate everything to make your code work under Python 3 and so there are a handful of things you will need to update manually to get full Python 3 support (which of these steps are necessary vary between the tools). Read the documentation for the tool you choose to use to see what it fixes by default and what it can do optionally to know what will (not) be fixed for you and what you may have to fix on your own (e.g. using io.open() over the built-in open() function is off by default in Modernize). Luckily, though, there are only a couple of things to watch out for which can be considered large issues that may be hard to debug if not watched for.",
+    "gold_key_facts": [
+      "Covers Update your code focusing on tools.",
+      "Highlights behavior/usage of tools, there."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1413
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_045",
+    "query": "Could you clarify the technical difference between a character and a code point, and how exactly are these specific numerical values typically denoted in documentation?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_162_Python_3.8_howto-unicode"
+    ],
+    "gold_section_title": "1.1 Definitions",
+    "gold_evidence": "The Unicode standard describes how characters are represented by **code points**. A code point value is an integer in the range 0 to 0x10FFFF (about 1.1 million values, with some 110 thousand assigned so far). In the standard and in this document, a code point is written using the notation U+265E to mean the character with value 0x265e (9,822 in decimal).",
+    "gold_key_facts": [
+      "A code point is an integer value ranging from 0 to 0x10FFFF.",
+      "Code points are represented using the U+ notation followed by their hexadecimal value.",
+      "A code point serves as a unique identifier that represents a specific character."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1667
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_046",
+    "query": "Why should I be cautious when relying on specific behaviors described in the documentation, and what exactly are those brief remarks about the primary Python implementation meant to highlight?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_166_Python_3.8_reference"
+    ],
+    "gold_section_title": "INTRODUCTION",
+    "gold_evidence": "It is dangerous to add too many implementation details to a language reference document — the implementation may change, and other implementations of the same language may work differently. On the other hand, CPython is the one Python implementation in widespread use (although alternate implementations continue to gain support), and its particular quirks are sometimes worth being mentioned, especially where the implementation imposes additional limitations. Therefore, you’ll find short “implementation notes” sprinkled throughout the text.",
+    "gold_key_facts": [
+      "Language reference documents avoid excessive implementation details because implementations can change or differ.",
+      "Implementation notes are included to warn users about specific quirks or limitations imposed by CPython."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1026
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_047",
+    "query": "I am trying to understand how the new assignment syntax simplifies code. Could you explain how this specific construct helps optimize the way we handle function calls like len() within a conditional check?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_169_Python_3.8_whatsnew"
+    ],
+    "gold_section_title": "2.1 Assignment expressions",
+    "gold_evidence": "In this example, the assignment expression helps avoid calling len() twice:\n\n```python\nif (n := len(a)) > 10:\n    print(f\"List is too long ({n} elements, expected <= 10)\")\n```",
+    "gold_key_facts": [
+      "The walrus operator (:=) allows variable assignment within an expression.",
+      "It prevents redundant function calls by storing the result of a calculation for immediate reuse within the same statement."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1224
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_048",
+    "query": "Could you explain the core characteristics that define Python as a programming language and mention its compatibility across different operating systems?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_173_Python_3.7_faq"
+    ],
+    "gold_section_title": "1.1.1 What is Python?",
+    "gold_evidence": "## 1.1.1 What is Python?\n\nPython is an interpreted, interactive, object-oriented programming language. It incorporates modules, exceptions, dynamic typing, very high level dynamic data types, and classes. Python combines remarkable power with very clear syntax. It has interfaces to many system calls and libraries, as well as to various window systems, and is extensible in C or C++. It is also usable as an extension language for applications that need a programmable interface. Finally, Python is portable: it runs on many Unix variants, on the Mac, and on Windows 2000 and later.",
+    "gold_key_facts": [
+      "Python is an interpreted, interactive, and object-oriented language.",
+      "It features dynamic typing, classes, and support for C/C++ extensions.",
+      "The language is portable and runs on Windows, Mac, and various Unix variants."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1139
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_049",
+    "query": "If I am building a text-based application and need to implement interactive elements like buttons or checkboxes, is the standard curses library sufficient for this task, or should I look for alternatives?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_177_Python_3.7_howto-curses"
+    ],
+    "gold_section_title": "1 What is curses?",
+    "gold_evidence": "The curses library provides fairly basic functionality, providing the programmer with an abstraction of a display containing multiple non-overlapping windows of text. The contents of a window can be changed in various ways— adding text, erasing it, changing its appearance—and the curses library will figure out what control codes need to be sent to the terminal to produce the right output. curses doesn’t provide many user-interface concepts such as buttons, checkboxes, or dialogs; if you need such features, consider a user interface library such as [Urwid](https://pypi.org/project/urwid/).",
+    "gold_key_facts": [
+      "The curses library is limited to basic text window abstractions and does not include built-in UI components like buttons or dialogs.",
+      "Developers requiring advanced user interface features should consider using external libraries such as Urwid."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1348
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_050",
+    "query": "I am trying to represent the integer 1 as an IP address, but the standard factory function keeps defaulting to IPv4. How can I explicitly generate an IPv6 object for this specific integer value instead?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_181_Python_3.7_howto-ipaddress"
+    ],
+    "gold_section_title": "1.2 IP Host Addresses",
+    "gold_evidence": "```txt\n>>> ipaddress.ip_address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv4Address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv6Address(1)\nIPv6Address('::1')\n```",
+    "gold_key_facts": [
+      "The ipaddress.ip_address() factory function defaults to IPv4 for small integers.",
+      "Directly invoking the ipaddress.IPv6Address class allows users to override the default behavior and force IPv6 representation."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0278
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_051",
+    "query": "I am currently maintaining a legacy project that still supports Python 2.5. If I decide to keep this compatibility instead of upgrading to 2.7, what are the specific trade-offs regarding the automated tools mentioned in this guide?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_184_Python_3.7_howto-pyporting"
+    ],
+    "gold_section_title": "2.1 Drop support for Python 2.6 and older",
+    "gold_evidence": "## 2.1 Drop support for Python 2.6 and older\n\nWhile you can make Python 2.5 work with Python 3, it is **much** easier if you only have to work with Python 2.7. If dropping Python 2.5 is not an option then the [six](https://pypi.org/project/six) project can help you support Python 2.5 & 3 simultaneously (pip install six). Do realize, though, that nearly all the projects listed in this HOWTO will not be available to you.",
+    "gold_key_facts": [
+      "Supporting Python 2.5 makes the porting process significantly more difficult compared to targeting Python 2.7.",
+      "Most of the automated tools and libraries recommended in the guide will not be available for projects that must maintain Python 2.5 compatibility.",
+      "The 'six' library is a necessary dependency if one must support both Python 2.5 and Python 3 simultaneously."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1392
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_052",
+    "query": "I am confused about the relationship between symbols and their numerical identifiers in the Unicode standard. Could you clarify how these mappings are structured based on the provided examples?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_188_Python_3.7_howto-unicode"
+    ],
+    "gold_section_title": "1.1 Definitions",
+    "gold_evidence": "The Unicode standard contains a lot of tables listing characters and their corresponding code points:\n\n```csv\n'a'; LATIN SMALL LETTER A\n'b'; LATIN SMALL LETTER B\n'c'; LATIN SMALL LETTER C\n''; LEFT CURLY BRACKET\n'W'; ROMAN NUMERAL EIGHT\n'X'; ROMAN NUMERAL NINE\n'Z'; BLACK CHESS KNIGHT\n'Z'; BLACK CHESS PAWN\n'Z'; GRINNING FACE\n'Z'; WINKING FACE\n```",
+    "gold_key_facts": [
+      "The Unicode standard utilizes tables to map specific characters to their corresponding code point values.",
+      "A single code point represents a unique character, such as a letter, symbol, or emoji."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0833
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_053",
+    "query": "Can you explain the unique characteristics of the PyPy interpreter and why its codebase is considered beneficial for developers who want to experiment with the language itself?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_192_Python_3.7_reference"
+    ],
+    "gold_section_title": "1.1 Alternate Implementations",
+    "gold_evidence": "**PyPy** An implementation of Python written completely in Python. It supports several advanced features not found in other implementations like stackless support and a Just in Time compiler. One of the goals of the project is to encourage experimentation with the language itself by making it easier to modify the interpreter (since it is written in Python). Additional information is available on [the PyPy project’s home page](http://pypy.org/).",
+    "gold_key_facts": [
+      "PyPy is an implementation of Python written entirely in the Python language.",
+      "It features advanced capabilities such as stackless support and a Just-in-Time (JIT) compiler.",
+      "Its design makes it easier for developers to modify the interpreter, encouraging language experimentation."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1515
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_054",
+    "query": "I am setting up my C project to interact with the Python interpreter. What is the specific header file I must add to my source code to gain access to all the necessary macros, types, and functions provided by the API?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_196_Python_3.6_c-api"
+    ],
+    "gold_section_title": "1.1 Include Files",
+    "gold_evidence": "## 1.1 Include Files\n\nAll function, type and macro definitions needed to use the Python/C API are included in your code by the following line:\n\n```c\n#include \"Python.h\"\n```",
+    "gold_key_facts": [
+      "The primary header file required is Python.h.",
+      "Including this file provides access to all necessary function, type, and macro definitions for the Python/C API."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1837
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_055",
+    "query": "Could you explain the primary characteristics that define Python as a programming language according to the official documentation?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_199_Python_3.6_faq"
+    ],
+    "gold_section_title": "1.1.1 What is Python?",
+    "gold_evidence": "## 1.1.1 What is Python?\n\nPython is an interpreted, interactive, object-oriented programming language. It incorporates modules, exceptions, dynamic typing, very high level dynamic data types, and classes. Python combines remarkable power with very clear syntax. It has interfaces to many system calls and libraries, as well as to various window systems, and is extensible in C or C++. It is also usable as an extension language for applications that need a programmable interface. Finally, Python is portable: it runs on many Unix variants, on the Mac, and on Windows 2000 and later.",
+    "gold_key_facts": [
+      "Python is an interpreted, interactive, and object-oriented language.",
+      "It supports dynamic typing, high-level data types, and exception handling.",
+      "The language is highly portable and can be extended using C or C++."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1053
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_056",
+    "query": "Why should I invoke the noecho function when building a terminal-based interface with Python, and what specific behavior does it prevent during user input?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_203_Python_3.6_howto-curses"
+    ],
+    "gold_section_title": "2 Starting and ending a curses application",
+    "gold_evidence": "```python\nimport curses\nstdscr = curses.initscr()\n```\n\nUsually curses applications turn off automatic echoing of keys to the screen, in order to be able to read keys and only display them under certain circumstances. This requires calling the noecho() function.",
+    "gold_key_facts": [
+      "The noecho() function disables the automatic display of pressed keys on the terminal screen.",
+      "This allows the programmer to control exactly when and how input characters are rendered to the user."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0943
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_057",
+    "query": "I am trying to convert the integer 1 into an IP address object, but the library defaults to IPv4. How can I explicitly ensure that this integer is interpreted as an IPv6 address instead?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_207_Python_3.6_howto-ipaddress"
+    ],
+    "gold_section_title": "1.2 IP Host Addresses",
+    "gold_evidence": "```txt\n>>> ipaddress.ip_address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv4Address(1)\nIPv4Address('0.0.0.1')\n>>> ipaddress.IPv6Address(1)\nIPv6Address('::1')\n```",
+    "gold_key_facts": [
+      "The ipaddress.ip_address() factory function defaults to IPv4 for small integers.",
+      "Directly invoking the ipaddress.IPv6Address class allows you to force the creation of an IPv6 object regardless of the input value."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0294
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_058",
+    "query": "I am trying to include a dollar sign inside my character class, but I am worried it will be treated as a special operator. How does Python handle metacharacters when they are placed inside square brackets?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_211_Python_3.6_howto-regex"
+    ],
+    "gold_section_title": "2.1 Matching Characters",
+    "gold_evidence": "same as [a-c] , which uses a range to express the same set of characters. If you wanted to match only lowercase letters, your RE would be [a-z].\n\nMetacharacters are not active inside classes. For example, [akm\\$] will match any of the characters 'a', 'k', 'm' , or ' \\$ ' ; ' \\$ ' is usually a metacharacter, but inside a character class it’s stripped of its special nature.",
+    "gold_key_facts": [
+      "Metacharacters are inactive when placed inside character classes.",
+      "Special characters like the dollar sign lose their unique functional meaning when enclosed in square brackets."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1857
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_059",
+    "query": "Why was the original 16-bit design of Unicode eventually expanded to support a much larger range of numeric values up to 0x10FFFF?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_214_Python_3.6_howto-unicode"
+    ],
+    "gold_section_title": "1.1 History of Character Codes",
+    "gold_evidence": "Unicode started out using 16-bit characters instead of 8-bit characters. 16 bits means you have 2^16 = 65,536 distinct values available, making it possible to represent many different characters from many different alphabets; an initial goal was to have Unicode contain the alphabets for every single human language. It turns out that even 16 bits isn’t enough to meet that goal, and the modern Unicode specification uses a wider range of codes, 0 through 1,114,111 ( 0x10FFFF in base 16).",
+    "gold_key_facts": [
+      "The initial 16-bit design provided 65,536 values intended to cover all human languages.",
+      "16 bits proved insufficient to represent the alphabets of every human language.",
+      "The current Unicode standard supports a range up to 1,114,111."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1507
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_060",
+    "query": "Could you clarify the core idea behind libraries, Java, Jython when learning about Alternate Implementations?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_218_Python_3.6_reference"
+    ],
+    "gold_section_title": "1.1 Alternate Implementations",
+    "gold_evidence": "**Jython** Python implemented in Java. This implementation can be used as a scripting language for Java applications, or can be used to create applications using the Java class libraries. It is also often used to create tests for Java libraries. More information can be found at [the Jython website](http://www.jython.org/).",
+    "gold_key_facts": [
+      "Covers Alternate Implementations focusing on libraries.",
+      "Highlights behavior/usage of libraries, Java."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0851
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_061",
+    "query": "When I am writing game logic that needs to track movement across multiple frames, why is it insufficient to just use local variables inside my update method, and what should I be using instead?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_222_Cornell_CS1110_Lec24_File_IO_CSV_Data_Processing"
+    ],
+    "gold_section_title": "Inter-Frame",
+    "gold_evidence": "## Inter-Frame\n\n• Computation across frames\n\n§ Use values from last frame\n\n• **Example:** Movement\n\n§ Need old position/velocity\n\n§ Compute next position\n\n• Requires **attributes**",
+    "gold_key_facts": [
+      "Inter-frame computations require values from the previous frame.",
+      "Local variables are insufficient because they do not persist across frames.",
+      "Attributes must be used to store state like old position or velocity for multi-frame calculations."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0851
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_062",
+    "query": "Why might code using language, dynamic, very fail in What is Python?, and how do you diagnose and fix that issue?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_226_Python_2.7.18_faq"
+    ],
+    "gold_section_title": "1.1.1 What is Python?",
+    "gold_evidence": "## 1.1.1 What is Python?\n\nPython is an interpreted, interactive, object-oriented programming language. It incorporates modules, exceptions, dynamic typing, very high level dynamic data types, and classes. Python combines remarkable power with very clear syntax. It has interfaces to many system calls and libraries, as well as to various window systems, and is extensible in C or C++. It is also usable as an extension language for applications that need a programmable interface. Finally, Python is portable: it runs on many Unix variants, on the Mac, and on PCs under MS-DOS, Windows, Windows NT, and OS/2.",
+    "gold_key_facts": [
+      "Covers What is Python? focusing on language.",
+      "Highlights behavior/usage of language, dynamic."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1084
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_063",
+    "query": "How does Python's curses binding streamline text output operations relative to the original C curses library?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_229_Python_2.7.18_howto-curses"
+    ],
+    "gold_section_title": "1.1 The Python curses module",
+    "gold_evidence": "## 1.1 The Python curses module\n\nThy Python module is a fairly simple wrapper over the C functions provided by curses; if you’re already familiar with curses programming in C, it’s really easy to transfer that knowledge to Python. The biggest difference is that the Python interface makes things simpler, by merging different C functions such as addstr(), mvaddstr(), mvwaddstr(), into a single addstr() method. You’ll see this covered in more detail later.",
+    "gold_key_facts": [
+      "Python's curses module acts as a simplified wrapper around the underlying C curses library.",
+      "It merges separate C display functions such as addstr(), mvaddstr(), and mvwaddstr() into a unified addstr() method."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0923
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_064",
+    "query": "I want to send logs to both a text file and the terminal simultaneously. If I use the logging library, is there a limit on how many different output destinations I can attach to a single logger instance, and how do I set up different severity thresholds for each?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_233_Python_2.7.18_howto-logging-cookbook"
+    ],
+    "gold_section_title": "3 Multiple handlers and formatters",
+    "gold_evidence": "```python\nimport logging\n\nlogger = logging.getLogger('simple_example')\nlogger.setLevel(logging.DEBUG)\n# create file handler which logs even debug messages\nfh = logging.FileHandler('spam.log')\nfh.setLevel(logging.DEBUG)\n# create console handler with a higher log level\nch = logging.StreamHandler()\n```",
+    "gold_key_facts": [
+      "There is no fixed limit on the number of handlers that can be attached to a logger object.",
+      "Different handlers can be assigned distinct severity levels using the setLevel method to filter output independently.",
+      "Application code remains unchanged regardless of how many handlers are configured."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0847
+    },
+    "source_builder": "gemini_cached"
+  },
+  {
+    "id": "bench331_q_065",
+    "query": "How should server, clientsocket, accept be implemented cleanly when working on Creating Socket, and what behavior does it produce?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_237_Python_2.7.18_howto-sockets"
+    ],
+    "gold_section_title": "2 Creating a Socket",
+    "gold_evidence": "Now that we have a “server” socket, listening on port 80, we can enter the mainloop of the web server:\n\n```python\nwhile 1:\n    #accept connections from outside\n    (clientsocket, address) = serversocket.accept()\n    #now do something with the clientsocket\n    #in this case, we'll pretend this is a threaded server\n    ct = client_thread(clientsocket)\n    ct.run()\n```",
+    "gold_key_facts": [
+      "Covers Creating Socket focusing on server.",
+      "Highlights behavior/usage of server, clientsocket."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0926
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_066",
+    "query": "Why might code using CGI, enable, cgitb fail in Simple script for testing CGI, and how do you diagnose and fix that issue?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_241_Python_2.7.18_howto-webservers"
+    ],
+    "gold_section_title": "Simple script for testing CGI",
+    "gold_evidence": "## Simple script for testing CGI\n\nTo test whether your web server works with CGI, you can use this short and simple CGI program:\n\n```python\n#!/usr/bin/env python\n# -*- coding: UTF-8 -*-\n\n# enable debugging\nimport cgitb\ncgitb.enable()\n\nprint \"Content-Type: text/plain;charset=utf-8\"\nprint\n\nprint \"Hello World!\"\n```",
+    "gold_key_facts": [
+      "Covers Simple script for testing CGI focusing on CGI.",
+      "Highlights behavior/usage of CGI, enable."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1765
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_067",
+    "query": "Could you clarify the core idea behind libraries, Java, Jython when learning about Alternate Implementations?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_244_Python_2.7.18_reference"
+    ],
+    "gold_section_title": "1.1 Alternate Implementations",
+    "gold_evidence": "**Jython** Python implemented in Java. This implementation can be used as a scripting language for Java applications, or can be used to create applications using the Java class libraries. It is also often used to create tests for Java libraries. More information can be found at [the Jython website](http://www.jython.org/).",
+    "gold_key_facts": [
+      "Covers Alternate Implementations focusing on libraries.",
+      "Highlights behavior/usage of libraries, Java."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0851
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_068",
+    "query": "Could you clarify the core idea behind test, Sockets, Asynchronous when learning about CONTENTS?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_248_Python_3.12.8_tutorial"
+    ],
+    "gold_section_title": "CONTENTS",
+    "gold_evidence": "- C.3.2 Sockets 138\n- C.3.3 Asynchronous socket services 139\n- C.3.4 Cookie management 139\n- C.3.5 Execution tracing 139\n- C.3.6 UUencode and UUdecode functions 140\n- C.3.7 XML Remote Procedure Calls 141\n- C.3.8 test\\_epoll 141\n- C.3.9 Select kqueue 142\n- C.3.10 SipHash24 142\n- C.3.11 strtod and dtoa 143\n- C.3.12 OpenSSL 143\n- C.3.13 expat 146\n- C.3.14 libffi 147\n- C.3.15 zlib 147\n- C.3.16 cfuhash 148\n- C.3.17 libmpdec 148\n- C.3.18 W3C C14N test suite 149\n- C.3.19 Audioop 150\n- C.3.20 asyncio 150\n- right **151**\n- **153**",
+    "gold_key_facts": [
+      "Covers CONTENTS focusing on test.",
+      "Highlights behavior/usage of test, Sockets."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.038
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_069",
+    "query": "How should fruits, banana, apple be implemented cleanly when working on Data Structures (Lists, Stacks, Queues,, and what behavior does it produce?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "PY_02_DataStructures_and_OOP_Classes"
+    ],
+    "gold_section_title": "5. Data Structures (Lists, Stacks, Queues, Tuples, Dictionaries)",
+    "gold_evidence": "```python\n>>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana']\n>>> fruits.count('apple')\n2\n>>> fruits.count('tangerine')\n0\n>>> fruits.index('banana')\n3\n>>> fruits.index('banana', 4)  # Find next banana starting at position 4\n6\n>>> fruits.reverse()\n>>> fruits\n['banana', 'apple', 'kiwi', 'banana', 'pear', 'apple', 'orange']\n>>> fruits.append('grape')\n>>> fruits\n['banana', 'apple', 'kiwi', 'banana', 'pear', 'apple', 'orange', 'grape']\n>>> fruits.sort()\n>>> fruits\n['apple', 'apple', 'banana', 'banana', 'grape', 'kiwi', 'orange', 'pear']\n>>> fruits.pop()\n'pear'\n```",
+    "gold_key_facts": [
+      "Covers Data Structures (Lists, Stacks, Queues, focusing on fruits.",
+      "Highlights behavior/usage of fruits, banana."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0682
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_070",
+    "query": "Could you clarify the core idea behind is, class, ChainMap when learning about :class:`ChainMap` objects?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "PY_06_Official_Collections_and_Data_Structures"
+    ],
+    "gold_section_title": ":class:`ChainMap` objects",
+    "gold_evidence": "### :class:`ChainMap` objects\n\nA `class` class is provided for quickly linking a number of mappings\nso they can be treated as a single unit.  It is often much faster than creating\na new dictionary and running multiple `dict.update()` calls.",
+    "gold_key_facts": [
+      "Covers :class:`ChainMap` objects focusing on is.",
+      "Highlights behavior/usage of is, class."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0909
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_071",
+    "query": "Trong phần về Cú pháp, đoạn code liên quan đến hi, def, name xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "VI_PDF_001_CTU_Ngon_Ngu_Lap_Trinh_Python_Do_Thanh_Nghi"
+    ],
+    "gold_section_title": "Cú pháp",
+    "gold_evidence": "```python\n• Dòng header bắt đầu câu lệnh (bằng một từ khoá tương ứng ví dụ như if, def, ...) và kết thúc bằng dấu hai chấm : theo sau là một suite\ndef hi(name):\n    print 'Hello' + name\n    print 'Have a good day!'\nhi('nghi')\n```",
+    "gold_key_facts": [
+      "Covers Cú pháp focusing on hi.",
+      "Highlights behavior/usage of hi, def."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0926
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_072",
+    "query": "Trong phần về Tạo mới file jupyter notebook, đoạn code liên quan đến notebook, import, file xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_003_KGC_UIT_Python_May_Hoc_Bai02_Cu_Phap_Du_Lieu"
+    ],
+    "gold_section_title": "• Tạo mới file jupyter notebook",
+    "gold_evidence": "## • Tạo mới file jupyter notebook\n\nTạo mới notebook Python 3\n\n```python\nimport os\nimport numpy as np\n\nx = np.arange(1, 10, 1)\npython\nIn [3]: y = [i**2 for i in x]\n    print(y)\n        [1, 4, 9, 16, 25, 36, 49, 64, 81]\n```",
+    "gold_key_facts": [
+      "Covers Tạo mới file jupyter notebook focusing on notebook.",
+      "Highlights behavior/usage of notebook, import."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1277
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_073",
+    "query": "Bảng tổng hợp về Classes: phân biệt sự khác nhau giữa cleanlab, params, Classes theo các tiêu chí nào?",
+    "language": "vi",
+    "category": "table_or_comparison",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_005_KGC_UIT_Python_May_Hoc_Bai04_Mang_NumPy"
+    ],
+    "gold_section_title": "Classes:",
+    "gold_evidence": "## Classes:\n\n| OutOfDistribution ([params]) | Provides scores to detect Out Of Distribution (OOD) examples that are outliers in a dataset. |\n| --- | --- |\n\nclass cleanlab.outlier.OutofDistribution(params=None)",
+    "gold_key_facts": [
+      "Covers Classes: focusing on cleanlab.",
+      "Highlights behavior/usage of cleanlab, params."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0811
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_074",
+    "query": "Trong phần về Điểm MI (Ví dụ), đoạn code liên quan đến make_mi_scores, mi_scores, discrete_features xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_007_KGC_UIT_Python_May_Hoc_Bai07_Truc_Quan_Hoa_Du_Lieu"
+    ],
+    "gold_section_title": "Điểm MI (Ví dụ)",
+    "gold_evidence": "## Điểm MI (Ví dụ)\n\n```python\nfrom sklearn.feature_selection import mutual_info_regression\n\ndef make_mi_scores(X, y, discrete_features):\n    mi_scores = mutual_info_regression(X, y, discrete_features=discrete_features)\n    mi_scores = pd.Series(mi_scores, name=\"MI Scores\", index=X.columns)\n    mi_scores = mi_scores.sort_values(ascending=False)\n    return mi_scores\n\nmi_scores = make_mi_scores(X, y, discrete_features)\nmi_scores[::3]  # show a few features with their MI scores\n```",
+    "gold_key_facts": [
+      "Covers Điểm MI (Ví dụ) focusing on make_mi_scores.",
+      "Highlights behavior/usage of make_mi_scores, mi_scores."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.14
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_075",
+    "query": "Trong phần về KFold, đoạn code liên quan đến import, KFold, train xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "VI_PDF_010_KGC_UIT_Python_May_Hoc_Bai10_Toi_Uu_Pipeline"
+    ],
+    "gold_section_title": "KFold",
+    "gold_evidence": "```python\n>>> import numpy as np\n>>> from sklearn.model_selection import KFold\n\n>>> X = [\"a\", \"b\", \"c\", \"d\"]\n>>> kf = KFold(n_splits=2)\n>>> for train, test in kf.split(X):\n...     print(\"%s %s\" % (train, test))\n[2 3] [0 1]\n[0 1] [2 3]\n```",
+    "gold_key_facts": [
+      "Covers KFold focusing on import.",
+      "Highlights behavior/usage of import, KFold."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0682
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_076",
+    "query": "Trong phần về How: complete example clazz.py, đoạn code liên quan đến Person, __init__, describe xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_012_NIIE_Lap_Trinh_Huong_Doi_Tuong_OOP_Python"
+    ],
+    "gold_section_title": "How: complete example clazz.py",
+    "gold_evidence": "## How: complete example clazz.py\n\n```python\n#!/usr/bin/env python3\nclass Person:\n    def __init__(self, n, a):\n        self.name = n\n        self.age = a\n\n    def describe(self):\n        print(\"Name:\", self.name)\n        print(\"Age:\", self.age)\n\n    def __lt__(self, other):\n        return self.age < other.age\n\n    def __str__(self):\n        return f\"My name is {self.name}. I am {self.age.\"\n\nmacron = Person(\"Emmanuel Macron\", 43)\nmacron.describe()\nprint(macron)\n\nbiden = Person(\"Joe Biden\", 78)\nprint(f\"Macron is younger: {macron < biden}\")\n```",
+    "gold_key_facts": [
+      "Covers How: complete example clazz.py focusing on Person.",
+      "Highlights behavior/usage of Person, __init__."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1481
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_077",
+    "query": "Khi gặp sự cố với get, status, Change ở phần Change the status code, nguyên nhân gốc rễ và hướng khắc phục là gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_014_NIIE_Xay_Dung_REST_API_FastAPI_Python"
+    ],
+    "gold_section_title": "Change the status code",
+    "gold_evidence": "## Change the status code\n\n**@app.get('/blog/{id}', status\\_code=404)**\n\n**def get\\_blog(id: int):**\n\n**if id > 5:**\n\n**return {'error': f'Blog {id} not found'}**",
+    "gold_key_facts": [
+      "Covers Change the status code focusing on get.",
+      "Highlights behavior/usage of get, status."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1351
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_078",
+    "query": "Khi gặp sự cố với Cau, code, for ở phần Cau 3: Cho biết kết, nguyên nhân gốc rễ và hướng khắc phục là gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_016_NIIE_Bo_Cau_Hoi_Trac_Nghiem_Kien_Thuc_Python"
+    ],
+    "gold_section_title": "Cau 3: Cho biết kết quả của đoạn code sau",
+    "gold_evidence": "## Cau 3: Cho biết kết quả của đoạn code sau\n\n```python\nfor i in range(1,5):\n    print(i,end=' ')\n        if i == 3:\n            break\n\n                ■    IndentationError: expected an indented block\n                ■    1 2 3\n                ■    1 2 3 4\n                ■    1 2\n```",
+    "gold_key_facts": [
+      "Covers Cau 3: Cho biết kết focusing on Cau.",
+      "Highlights behavior/usage of Cau, code."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1556
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_079",
+    "query": "Trong phần về EXAMPLE, đoạn code liên quan đến tech, str, EXAMPLE xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_019_28Tech_Ly_Thuyet_Vong_Lap_For_While_Break_Continue"
+    ],
+    "gold_section_title": "00 EXAMPLE",
+    "gold_evidence": "## 00 EXAMPLE\n\n```python\nVòng lặp sẽ lặp vĩnh viễn cho tới khi\nbạn nhập xấu là 28tech\nwhile True:\n    str = input('Enter your\npassword :')\n    if str == '28tech':\n        print('OK')\n        break\n    else:\n        print('NOT OK')\n```",
+    "gold_key_facts": [
+      "Covers EXAMPLE focusing on tech.",
+      "Highlights behavior/usage of tech, str."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0426
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_080",
+    "query": "Trong phần về Enclosing scope:, đoạn code liên quan đến outer, inner, def xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_021_28Tech_Ly_Thuyet_Pham_Vi_Bien_Scope_Local_Global"
+    ],
+    "gold_section_title": "3. Enclosing scope:",
+    "gold_evidence": "## 3. Enclosing scope:\n\nTrong nested function, khi bạn khai báo 2 biến có cùng tên ở trong 2 hàm này thì 2 biến này có phạm vi khác nhau\n\n```python\ndef outer():\n    x = 2804\n    def inner():\n        print(x)\n    inner()\n    print(x)\nouter()\npython\nPython tạo 1 biến x có cùng tên\n    trong phạm vi của hàm inner\n\ndef outer():\n    x = 2804\n    def inner():\n        x = 1000\n        print(x)\n    inner()\n    print(x)\nouter()\n```",
+    "gold_key_facts": [
+      "Covers Enclosing scope: focusing on outer.",
+      "Highlights behavior/usage of outer, inner."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.12
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_081",
+    "query": "Khái niệm cốt lõi và vai trò của Lambda, ngh, đượ trong chuyên đề Lambda là gì được hiểu như thế nào?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_023_28Tech_Ly_Thuyet_Ham_An_Danh_Lambda_Function"
+    ],
+    "gold_section_title": "1. Lambda là gì ?",
+    "gold_evidence": "## 1. Lambda là gì ?\n\nLambda là một cách đơn giản để định nghĩa một hàm trong Python. Lambda thường được gọi dưới cái tên toán tử lambda hoặc hàm lambda.\n\nLambda là một cách để định nghĩa hàm vô danh (anonymous), một hàm mà không cần tên hàm. Nó được sử dụng khi bạn cần xây dựng những.hà l bdhàm chỉ bao gồm 1 câu lệnh, khi đó việc sử dụng keyword def để định nghĩa hàm là quá thừa thãi và dài dòng.",
+    "gold_key_facts": [
+      "Covers Lambda là gì focusing on Lambda.",
+      "Highlights behavior/usage of Lambda, ngh."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0857
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_082",
+    "query": "Bảng tổng hợp về Slicing với chỉ số âm: phân biệt sự khác nhau giữa Slicing, Negative, index theo các tiêu chí nào?",
+    "language": "vi",
+    "category": "table_or_comparison",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_025_28Tech_Ly_Thuyet_Ky_Thuat_Cat_Lat_List_Slicing"
+    ],
+    "gold_section_title": "2. Slicing với chỉ số âm:",
+    "gold_evidence": "## 2. Slicing với chỉ số âm:\n\n| a | 2 | 3 | 1 | 5 | 7 | 4 | 3 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Negative index | -7 | -6 | -5 | -4 | -3 | -2 | -1 |",
+    "gold_key_facts": [
+      "Covers Slicing với chỉ số âm: focusing on Slicing.",
+      "Highlights behavior/usage of Slicing, Negative."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.2333
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_083",
+    "query": "Trong phần về .Duyệt dict():, đoạn code liên quan đến infor, name, tech xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "VI_PDF_028_28Tech_Ly_Thuyet_Cau_Truc_Du_Lieu_Dictionary"
+    ],
+    "gold_section_title": "4.Duyệt dict():",
+    "gold_evidence": "```python\ninfor = {\n    'name' : '28tech',\n    'job' : 'dev',\n}\na = list(infor.keys())\nb = list(infor.values())\nc = list(infor.items())\nprint(a)\nprint(b)\nprint(c)\ntxt\n['name', 'job']\n['28tech', 'dev']\n[('name', '28tech'), ('job', 'dev')]\n```",
+    "gold_key_facts": [
+      "Covers .Duyệt dict(): focusing on infor.",
+      "Highlights behavior/usage of infor, name."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0571
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_084",
+    "query": "Khái niệm cốt lõi và vai trò của getItem, EXAMPLE, mbda trong chuyên đề EXAMPLE được hiểu như thế nào?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_030_28Tech_Ly_Thuyet_Thuat_Toan_Sap_Xep_Sort"
+    ],
+    "gold_section_title": "00 EXAMPLE",
+    "gold_evidence": "## 00 EXAMPLE\n\nmbda.Sắp xếp nested list theo thành phần thứ 2 tăng dần, sau đó tới thành phần thứ 1 tăng dần: def getItem(n): return n[1], n[0]\n\na = [[3, 2], [4, 1], [5, 3], [3, 1], [4, 4]] a.sort(key = getItem) print(a) **OUTPUT**",
+    "gold_key_facts": [
+      "Covers EXAMPLE focusing on getItem.",
+      "Highlights behavior/usage of getItem, EXAMPLE."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0638
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_085",
+    "query": "Trong phần về OUTPUT, đoạn code liên quan đến Person, __init__, getCount xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_032_28Tech_Ly_Thuyet_OOP_Ke_Thua_Va_Da_Hinh"
+    ],
+    "gold_section_title": "OUTPUT",
+    "gold_evidence": "## OUTPUT\n\nHello 28tech Hello 28tech\n\n```python\nclass Person:\n    count = 0\n    def __init__(self):\n        self.count += 1\n    def getCount(self):\n        return self.count\nclass Student(Person):\n    def change(self):\n        self.count += 1\nif __name__ == '__main__':\n    s = Student()\n    print(s.getCount())\n    s.change()\n    print(s.getCount())\n```",
+    "gold_key_facts": [
+      "Covers OUTPUT focusing on Person.",
+      "Highlights behavior/usage of Person, __init__."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1053
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_086",
+    "query": "Khái niệm cốt lõi và vai trò của EXAMPLE, input, Nhap trong chuyên đề EXAMPLE được hiểu như thế nào?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_035_28Tech_Ly_Thuyet_Nhap_Xuat_Du_Lieu_Input_Map"
+    ],
+    "gold_section_title": "00 EXAMPLE",
+    "gold_evidence": "## 00 EXAMPLE\n\n00\n\nn = input('Nhap so :') print(type(n)) print(n)\n\n**INPUT**\n\n**OUTPUT**\n\n20\n\n&lt;class 'str'&gt; 20\n\n00\n\nEXAMPLE\n\n00\n\nÉp sang kiểu là số nguyên hoặc thực bằng hàm int(), float() n = int(input('Nhap so :')) print(type(n)) print(n)",
+    "gold_key_facts": [
+      "Covers EXAMPLE focusing on EXAMPLE.",
+      "Highlights behavior/usage of EXAMPLE, input."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0714
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_087",
+    "query": "Giải thích ý nghĩa và cách áp dụng chủ đề [Kiểu dữ liệu-IF ELSE]. Bài trong lập trình.",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_037_28Tech_Contest01_Kieu_Du_Lieu_Toan_Tu_Re_Nhanh"
+    ],
+    "gold_section_title": "[Kiểu dữ liệu-IF ELSE]. Bài 5. Khoảng cách Euclid.",
+    "gold_evidence": "## [Kiểu dữ liệu-IF ELSE]. Bài 5. Khoảng cách Euclid.\n\n```txt\nProblem\tSubmissions\tLeaderboard\tDiscussions\n\nCó nhiều khoảng cách giữa 2 điểm trong hệ toa độ ví dụ như khoảng cách Manhattan, Euclid, Minkowski.\nNhưng trong chương trình toán phổ thông các bạn sử dụng nhiều nhất là khoảng cách Euclid. Vi vậy bạn hãy\ntính khoảng cách Euclid giữa 2 điểm trong hệ toa độ Oxy\n\nInput Format\n\nTọa độ của 2 điểm (x1, y1) và (x2, y2) là các số nguyên\n\nConstraints\n\n-10^6≤xi,yi≤10^6\n\nOutput Format\n\nIn ra khoảng cách giữa 2 điểm, lấy độ chính xác 2 số sau dấu phấy.\n\nSample Input 0\n\n1 4 4 8\n\nSample Output 0\n\n5.00\n```",
+    "gold_key_facts": [
+      "Covers [Kiểu dữ liệu-IF ELSE]. Bài focusing on kho.",
+      "Highlights behavior/usage of kho, Euclid."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 6,
+      "lexical_jaccard": 0.1294
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_088",
+    "query": "Trong phần về [Hàm, Lý Thuyết Số]. Bài, đoạn code liên quan đến Sample, Input, Output xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_039_28Tech_Contest03_Ham_Va_Ly_Thuyet_So_Thuat_Toan"
+    ],
+    "gold_section_title": "[Hàm, Lý Thuyết Số]. Bài 23. Tổng ước số",
+    "gold_evidence": "## [Hàm, Lý Thuyết Số]. Bài 23. Tổng ước số\n\n```txt\nProblem\tSubmissions\tLeaderboard\tDiscussions\n\nTính tổng ước của 1 số nguyên dương N.\n\nInput Format\n\n1 số nguyên dương N\n\nConstraints\n\n1≤N≤10^12.\n\nOutput Format\n\nTổng ước số của N\n\nSample Input 0\n\n100\n\nSample Output 0\n\n217\n\nSample Input 1\n\n28\n\nSample Output 1\n\n56\n```",
+    "gold_key_facts": [
+      "Covers [Hàm, Lý Thuyết Số]. Bài focusing on Sample.",
+      "Highlights behavior/usage of Sample, Input."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1702
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_089",
+    "query": "Trong phần về [Màng chiều cơ bản]. Bài, đoạn code liên quan đến nguy, Input, Format xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_041_28Tech_Contest05_Mang_1_Chieu_Thao_Tac_List"
+    ],
+    "gold_section_title": "[Màng 1 chiều cơ bản]. Bài 3. Số nhỏ nhất",
+    "gold_evidence": "## [Màng 1 chiều cơ bản]. Bài 3. Số nhỏ nhất\n\n```txt\nProblem\tSubmissions\tDiscussions\n\nCho màng số nguyên A[] gồm N phần tử, hây đếm xem trong màng của bạn có bao nhiêu số có cùng giá trị nhỏ nhất. Ví dụ màng A = {1, 2, 1, 3, 5} thì số nhỏ nhất trong màng là 1 xuất hiện 2 lần.\n\nInput Format\n\nDòng đầu tiên là số nguyên dương N; Dòng thứ 2 gồm N số nguyên viết cách nhau một vài khoảng trắng\n\nConstraints\n\n1<=N<=1000; -10^3<=A[i]<=10^3;\n\nOutput Format\n\nIn ra đáp án của bài toán\n\nSample Input 0\n\n5\n-854 600 222 472 207\n\nSample Output 0\n\n1\n```",
+    "gold_key_facts": [
+      "Covers [Màng chiều cơ bản]. Bài focusing on nguy.",
+      "Highlights behavior/usage of nguy, Input."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1136
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_090",
+    "query": "Trong phần về [Set Map]. Bài 12. Symmetric, đoạn code liên quan đến Input, Format, Output xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_044_28Tech_Contest08_Set_Dictionary_Dem_Phan_Tu"
+    ],
+    "gold_section_title": "[Set Map]. Bài 12. Symmetric difference",
+    "gold_evidence": "## [Set Map]. Bài 12. Symmetric difference\n\n```txt\nProblem\tSubmissions\tLeaderboard\tDiscussions\n\nCho măng A[] và B[] lần lượt gồm N và M số nguyên, nhiệm vụ của bạn là tìm những phần tử xuất hiện ở 1 trong 2 măng nhưng không được xuất hiện ở cả 2 măng.\n\nInput Format\n• Dòng 1 gồm N và M\n• Dòng 2 gồm N số trong măng A[]\n• Dòng 3 gồm M số trong măng B[]\nConstraints\n• 1<=N,M<=10^5\n• -10^9<=A[i],B[i]<=10^9\n\nOutput Format\nIn ra đáp án của bài toán theo thứ tự từ bề đến lớn\n\nSample Input 0\n\n9 8\n9 0 2 3 9 7 8 1 4\n1 0 2 1 1 2 0 5\n\nSample Output 0\n\n3 4 5 7 6 9\n```",
+    "gold_key_facts": [
+      "Covers [Set Map]. Bài 12. Symmetric focusing on Input.",
+      "Highlights behavior/usage of Input, Format."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1585
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_091",
+    "query": "Trong phần về [Xâu ký tự]. Bài 1., đoạn code liên quan đến Input, Format, Output xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_046_28Tech_Contest10_Xu_Ly_Xau_Ky_Tu_Regex"
+    ],
+    "gold_section_title": "[Xâu ký tự]. Bài 1. Đếm số loại ký tự trong xâu.",
+    "gold_evidence": "## [Xâu ký tự]. Bài 1. Đếm số loại ký tự trong xâu.\n\n```txt\nProblem\tSubmissions\tDiscussions\n\nCho một xấu kí tự, hay đếm số lượng kí tự là chữ cái, chữ số và kí tự đặc biệt(Các kí tự không phải là chữ cái và chữ số).\n\nInput Format\n\nXâu kí tự S.\n\nConstraints\n\n1≤len(S)≤1000.\n\nOutput Format\n\nIn ra số lượng chữ cái, chữ số, và kì tự đặc biệt xuất hiện trong xấu\n\nSample Input 0\n\nabcd123 $%^ a\n\nSample Output 0\n\n5 3 5\n```",
+    "gold_key_facts": [
+      "Covers [Xâu ký tự]. Bài 1. focusing on Input.",
+      "Highlights behavior/usage of Input, Format."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.1833
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_092",
+    "query": "Khi gặp sự cố với code, sai, ngh ở phần NHỮNG KẾT QUẢ CHẤM BÀI, nguyên nhân gốc rễ và hướng khắc phục là gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_048_28Tech_Huong_Dan_Ky_Nang_Thuc_Hanh_Lap_Trinh"
+    ],
+    "gold_section_title": "NHỮNG KẾT QUẢ CHẤM BÀI",
+    "gold_evidence": "## NHỮNG KẾT QUẢ CHẤM BÀI\n\n| Kết quả | Ý nghĩa | Cách xử lý |\n| --- | --- | --- |\n| Wrong Answer | Kết quả của bạn bị sai | Xem lại code của mình bị sai trong những trường hợp đặc biệt nào |\n| Terminated due to timeout | Chạy quá thời gian | Cải thiện thuật toán để code chạy nhanh hơn |\n| Compilation error | Biên dịch code bị lỗi, thường là do lỗi cú pháp hoặc bạn chưa chọn ngôn ngữ là C++ | Hãy chạy thử trên máy của bạn, nếu nó đúng test mẫu thì hãy submit |",
+    "gold_key_facts": [
+      "Covers NHỮNG KẾT QUẢ CHẤM BÀI focusing on code.",
+      "Highlights behavior/usage of code, sai."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.0941
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_093",
+    "query": "Khái niệm cốt lõi và vai trò của nghi, đượ, thuy trong chuyên đề Đặt vấn đề được hiểu như thế nào?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_050_KGC_Ung_Dung_Hoc_May_Giao_Dich_Chung_Khoan_Python"
+    ],
+    "gold_section_title": "1. Đặt vấn đề",
+    "gold_evidence": "Phần còn lại của nghiên cứu được cấu trúc như sau. Phần 2 là lược khảo lý thuyết về các chỉ báo, chiến lược giao dịch theo chỉ báo, phương pháp tối ưu rủi ro danh mục đầu tư. Phần 3 trình bày về quy trình nghiên cứu và mô tả dữ liệu. Phần 4 trình bày kết quả nghiên cứu và kết luận được trình bày ở phần 5.",
+    "gold_key_facts": [
+      "Covers Đặt vấn đề focusing on nghi.",
+      "Highlights behavior/usage of nghi, đượ."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0597
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_094",
+    "query": "Khi gặp sự cố với the, for, While ở phần Mastering Regular Expressions, Third Edition, nguyên nhân gốc rễ và hướng khắc phục là gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_053_28Tech_Tai_Lieu_Chuyen_Sau_Thu_Vien_Re_Python"
+    ],
+    "gold_section_title": "Mastering Regular Expressions, Third Edition",
+    "gold_evidence": "While every precaution has been taken in the preparation of this book, the publisher and author assume no responsibility for errors or omissions, or for damages resulting from the use of the information contained herein.",
+    "gold_key_facts": [
+      "Covers Mastering Regular Expressions, Third Edition focusing on the.",
+      "Highlights behavior/usage of the, for."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0588
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_095",
+    "query": "Bảng tổng hợp về NIIE Bai Tap Thuc Hanh phân biệt sự khác nhau giữa say, World, Hello theo các tiêu chí nào?",
+    "language": "vi",
+    "category": "table_or_comparison",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_055_NIIE_Bai_Tap_Thuc_Hanh_Python_Lop_4"
+    ],
+    "gold_section_title": "General",
+    "gold_evidence": "| 7. Output cua chuong trinh duoi day la gi? |\n| --- |\n| def say(message, times = 1): print(message * times)say('Hello')say('World', 5) |\n| (a) Hello WorldWorldWorldWorld(b) Hello |\n| (c) Hello World,World,World,World,World(d) Hello HelloHelloHelloHello |",
+    "gold_key_facts": [
+      "Covers NIIE Bai Tap Thuc Hanh focusing on say.",
+      "Highlights behavior/usage of say, World."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0682
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_096",
+    "query": "Khái niệm cốt lõi và vai trò của that, The, ultimate trong chuyên đề Remixing an Open Book được hiểu như thế nào?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_057_NIIE_Giao_Trinh_Kham_Pha_Xu_Ly_Du_Lieu_PythonLearn"
+    ],
+    "gold_section_title": "Remixing an Open Book",
+    "gold_evidence": "**The ultimate goal of all of these changes is to shift from a Computer Science to an Informatics focus and to only include topics into a first technology class that can be useful even if one chooses not to become a professional programmer.**",
+    "gold_key_facts": [
+      "Covers Remixing an Open Book focusing on that.",
+      "Highlights behavior/usage of that, The."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0714
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_097",
+    "query": "Trong phần về Cú pháp, đoạn code liên quan đến hi, name, def xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "VI_PY_03_CTU_Giao_Trinh_Python3_DoThanhNghi"
+    ],
+    "gold_section_title": "Cú pháp",
+    "gold_evidence": "```python\n- Dòng header bắt đầu câu lệnh (bằng một từ khoá tương ứng ví dụ như if, def, ...) và kết thúc bằng dấu hai chấm : theo sau là một suite\ndef hi(name):\n    print('Hello ' + name)\n    print('Have a good day!')\nhi('nghi')\nperl\n>>> print('hello')\nhello\n>>> print('hi','there')\nhi there\n>>> a = 7.0\n>>> b = 2\n>>> name = 'toto'\n>>> print('%f/%d = %f' %(a, b, a/b))\n7.000000/2 = 3.500000\n>>> print('Hi %s' %name)\nHi toto\n```",
+    "gold_key_facts": [
+      "Covers Cú pháp focusing on hi.",
+      "Highlights behavior/usage of hi, name."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0746
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_098",
+    "query": "Trong phần về diem.py, đoạn code liên quan đến Diem, dat_vi_tri, khoang_cach_tu_tam_o xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_06_Python_Lap_Trinh_Huong_Doi_Tuong_OOP"
+    ],
+    "gold_section_title": "diem.py",
+    "gold_evidence": "## diem.py\n\n```python\nfrom math import *\n\nclass Diem:\n    x = 0\n    y = 0\n\n    def dat_vi_tri(self, x, y):\n        self.x = x\n        self.y = y\n\n    def khoang_cach_tu_tam_o(self):\n        return sqrt(self.x * self.x + self.y * self.y)\n\n    def khoang_cach(self, other):\n        dx = self.x - other.x\n        dy = self.y - other.y\n        return sqrt(dx * dx + dy * dy)\n```",
+    "gold_key_facts": [
+      "Covers diem.py focusing on Diem.",
+      "Highlights behavior/usage of Diem, dat_vi_tri."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1081
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_099",
+    "query": "Trong phần về SQLite Browser, đoạn code liên quan đến SELECT, FROM, rowid xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_08_Python_Co_So_Du_Lieu_SQLite"
+    ],
+    "gold_section_title": "SQLite Browser",
+    "gold_evidence": "1 - 2 of 12 >\n\nGo to:\n\n×\n\nSQL Log\n\nShow SQL submitted by\n\nApplication\n\nClear\n\n```sql\nPRAGMA foreign_keys = \"1\";\nPRAGMA encoding\nSELECT type, name, sql, tbl_name FROM sqlite_master;\nSELECT COUNT(*) FROM (SELECT rowid,* FROM `total_members` ORDER BY `rowid` ASC);\nSELECT rowid,* FROM `total_members` ORDER BY `rowid` ASC LIMIT 0, 50000;\n```",
+    "gold_key_facts": [
+      "Covers SQLite Browser focusing on SELECT.",
+      "Highlights behavior/usage of SELECT, FROM."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.06
+    },
+    "source_builder": "offline_local"
+  },
+  {
+    "id": "bench331_q_100",
+    "query": "Trong phần về Python Nen Tang Va Thuc, đoạn code liên quan đến tri_recursion, myfunc, result xử lý logic và trả kết quả ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_10_Python_Nen_Tang_Va_Thuc_Hanh_Co_Ban"
+    ],
+    "gold_section_title": "12",
+    "gold_evidence": "## 12\n\n```python\nreturn 5 * x\nprint(my_function3(3))\nprint(my_function3(5))\n\nEmil Refsnes\nI am from India\nI am from Norway\n15\n25\n\ndef tri_recursion(k):\n    if(k > 0):\n        result = k + tri_recursion(k - 1)\n        print(result,end=' ')\n    else:\n        result = 0\n    return result\ntri_recursion(6)\n1 3 6 10 15 21\npython\nPython Lambda (ân danh)\nx = lambda a: a + 10\nprint(x(5))\nx = lambda a, b: a * b\nprint(x(5, 6))\nx = lambda a, b, c: a + b + c\nprint(x(5, 6, 2))\ndef myfunc(n):\n    return lambda a : a * n\nmydoubler = myfunc(2)\nprint(mydoubler(11))\n15\n30\n13\n```",
+    "gold_key_facts": [
+      "Covers Python Nen Tang Va Thuc focusing on tri_recursion.",
+      "Highlights behavior/usage of tri_recursion, myfunc."
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0635
+    },
+    "source_builder": "offline_local"
+  }
+]
