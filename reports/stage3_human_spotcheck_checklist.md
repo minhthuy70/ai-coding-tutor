@@ -1,0 +1,21 @@
+# BẢNG KIỂM TRA ĐỐI CHIẾU THỦ CÔNG GIAI ĐOẠN 3 (STAGE 3 RUNTIME & VECTOR SPOT-CHECK)
+
+> Kiểm tra trực tiếp các trường hợp sai lệch không gian vector Runtime vs Offline, self-query ties và chênh lệch tìm ảnh `$contains` vs Dense 1024d.
+
+| STT | Nhóm kiểm định | Định danh / Query | Chi tiết đo được | Thẩm định thực tế |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `self_query_tie` | `qwen3_text:EN_PDF_092_Python_3.11_using_c19287` | `top1=EN_PDF_068_Python_3.11_c-api_c8558, dist=-1e-06, in_top5=True` | [ ] Đạt  [ ] Lỗi |
+| 2 | `self_query_tie` | `jina_code:EN_PDF_154_Python_3.8_howto-instrumentation_c34736` | `top1=EN_PDF_078_Python_3.11_howto-instrumentation_c9570, dist=1e-06, in_top5=True` | [ ] Đạt  [ ] Lỗi |
+| 3 | `self_query_tie` | `jina_code:EN_PDF_104_Python_3.10_howto-instrumentation_c21348` | `top1=EN_PDF_078_Python_3.11_howto-instrumentation_c9582, dist=1e-06, in_top5=True` | [ ] Đạt  [ ] Lỗi |
+| 4 | `runtime_hash_drift` | `Q01`: Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì? | `cos_q=0.0095, overlap@5=0, real_sim=0.882 vs hash_sim=0.5614` | [ ] Đạt  [ ] Lỗi |
+| 5 | `runtime_hash_drift` | `Q02`: Bản chất của kỹ thuật lập trình hướng đối tượng (OOP) là gì? | `cos_q=-0.0293, overlap@5=0, real_sim=0.8777 vs hash_sim=0.591` | [ ] Đạt  [ ] Lỗi |
+| 6 | `runtime_hash_drift` | `Q03`: Định nghĩa và nguyên lý của phương pháp quy nạp cấu trúc (Structural Induction)? | `cos_q=0.0308, overlap@5=0, real_sim=0.888 vs hash_sim=0.556` | [ ] Đạt  [ ] Lỗi |
+| 7 | `runtime_hash_drift` | `Q04`: Sự khác biệt giữa mutable và immutable object trong mô hình dữ liệu Python? | `cos_q=-0.0206, overlap@5=0, real_sim=0.8861 vs hash_sim=0.548` | [ ] Đạt  [ ] Lỗi |
+| 8 | `runtime_hash_drift` | `Q05`: Độ phức tạp Big-O trường hợp xấu nhất của thuật toán QuickSort là bao nhiêu? | `cos_q=0.009, overlap@5=0, real_sim=0.852 vs hash_sim=0.5528` | [ ] Đạt  [ ] Lỗi |
+| 9 | `runtime_hash_drift` | `Q06`: Tính đóng gói (Encapsulation) và che giấu thông tin được thể hiện như thế nào tr | `cos_q=-0.0292, overlap@5=0, real_sim=0.885 vs hash_sim=0.5729` | [ ] Đạt  [ ] Lỗi |
+| 10 | `book_images_retrieval` | `Q01`: Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì? | `kw_cnt=2 (VI_PDF_008_KGC_UIT_Python_May_Hoc_Bai08_Huan_Luyen_Hoi_Quy__img_page_4_chart_4) vs dense=(EN_PDF_245_GreenTeaPress_Think_Python_2nd_Edition_Allen_Downey__img_page_116_image_2, sim=0.7517)` | [ ] Đạt  [ ] Lỗi |
+| 11 | `book_images_retrieval` | `Q02`: Bản chất của kỹ thuật lập trình hướng đối tượng (OOP) là gì? | `kw_cnt=2 (VI_PDF_004_KGC_UIT_Python_May_Hoc_Bai03_Ham_Dieu_Khien__img_page_17_image_0) vs dense=(EN_PDF_016_MIT_6001_Lec09_Lec9_Python_Classes_and_Inheritance__img_page_4_image_10, sim=0.805)` | [ ] Đạt  [ ] Lỗi |
+| 12 | `book_images_retrieval` | `Q03`: Định nghĩa và nguyên lý của phương pháp quy nạp cấu trúc (Structural I | `kw_cnt=2 (VI_PDF_008_KGC_UIT_Python_May_Hoc_Bai08_Huan_Luyen_Hoi_Quy__img_page_4_chart_4) vs dense=(COMMON_01_MIT_Mathematics_for_CS_and_DSA__img_page_144_image_5, sim=0.7431)` | [ ] Đạt  [ ] Lỗi |
+| 13 | `book_images_retrieval` | `Q04`: Sự khác biệt giữa mutable và immutable object trong mô hình dữ liệu Py | `kw_cnt=2 (VI_PDF_028_28Tech_Ly_Thuyet_Cau_Truc_Du_Lieu_Dictionary__img_page_6_image_4) vs dense=(EN_PDF_245_GreenTeaPress_Think_Python_2nd_Edition_Allen_Downey__img_page_130_image_2, sim=0.7756)` | [ ] Đạt  [ ] Lỗi |
+| 14 | `book_images_retrieval` | `Q05`: Độ phức tạp Big-O trường hợp xấu nhất của thuật toán QuickSort là bao  | `kw_cnt=2 (VI_PDF_053_28Tech_Tai_Lieu_Chuyen_Sau_Thu_Vien_Re_Python__img_page_248_image_6) vs dense=(EN_PDF_019_MIT_6001_Lec12_Lec12_Searching_and_Sorting_Algorithms_in_Pyth__img_page_13_image_6, sim=0.7985)` | [ ] Đạt  [ ] Lỗi |
+| 15 | `book_images_retrieval` | `Q06`: Tính đóng gói (Encapsulation) và che giấu thông tin được thể hiện như  | `kw_cnt=2 (VI_PY_04_Giao_Trinh_Python_Co_Ban_Dai_Hoc__img_page_110_image_2) vs dense=(VI_PDF_057_NIIE_Giao_Trinh_Kham_Pha_Xu_Ly_Du_Lieu_PythonLearn__img_page_191_image_2, sim=0.7376)` | [ ] Đạt  [ ] Lỗi |
