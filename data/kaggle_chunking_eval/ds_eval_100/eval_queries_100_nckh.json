@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "nckh_q_001",
+    "query": "Why is adding an integer to a string like 3 + 'hi' flagged as a static semantic error even if syntax parses?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_008_MIT_6001_Lec01_Lec1_What_is_Computation_Python_Branching_and"
+    ],
+    "gold_section_title": "syntax",
+    "gold_evidence": "◦ programming language: 3. 2\\*5 → syntactically valid 3+\"hi\"→ static semantic error\n\n```txt\n- English: \"I are hungry\" → syntactically valid but static semantic error\n```",
+    "gold_key_facts": [
+      "Arithmetic between int and str fails static semantics",
+      "Expression 3.2*5 is valid while 'I are hungry' illustrates static semantic mismatch"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1562
+    }
+  },
+  {
+    "id": "nckh_q_002",
+    "query": "How can nested conditional branches in an adventure game trap execution inside a repeated screen loop?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_009_MIT_6001_Lec02_Lec2_Branching_Programs_Conditionals_and_Whil"
+    ],
+    "gold_section_title": "keep going right, takes you back to this same screen, stuck in a loop",
+    "gold_evidence": "if &lt;exit right&gt;:\n\n```python\n<set background to woods_background>\nif <exit right>:\n    <set background to woods_background>\n    if <exit right>:\n        <set background to woods_background>\n        and so on and on and on...\n    else:\n        <set background to exit_background>\nelse:\n    <set background to exit_background>\nelse:\n<set background to exit_background>\n```",
+    "gold_key_facts": [
+      "Deeply nested if <exit right> branches revisit the same woods_background",
+      "Missing exit conditions prevent reaching exit_background"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 0,
+      "lexical_jaccard": 0.0
+    }
+  },
+  {
+    "id": "nckh_q_003",
+    "query": "How do positive and negative bracket positions work when accessing characters in a 3-letter string?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_010_MIT_6001_Lec03_Lec3_String_Manipulation_Guess_and_Check_Appr"
+    ],
+    "gold_section_title": "STRINGS",
+    "gold_evidence": "## STRINGS\n\nsquare brackets used to perform **indexing** into a string to get the value at a certain index/position\n\n```toml\ns = \"abc\"\nindex: 0 1 2 ← indexing always starts at 0\nindex: -3 -2 -1 ← last element always at index -1\n\ns [0] → evaluates to \"a\"\ns [1] → evaluates to \"b\"\ns [2] → evaluates to \"c\"\ns [3] → trying to index out of bounds, error\ns [-1] → evaluates to \"c\"\ns [-2] → evaluates to \"b\"\ns [-3] → evaluates to \"a\"\n```",
+    "gold_key_facts": [
+      "Positive positions start at index 0 up to length-1",
+      "Negative index -1 accesses the last character while out-of-range positions raise an error"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0612
+    }
+  },
+  {
+    "id": "nckh_q_004",
+    "query": "How do you define and invoke a documented function checking parity with modulo arithmetic?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_011_MIT_6001_Lec04_Lec4_Decomposition_Abstraction_Functions_and_"
+    ],
+    "gold_section_title": "HOW TO WRITE and CALL/INVOKE A FUNCTION",
+    "gold_evidence": "## HOW TO WRITE and CALL/INVOKE A FUNCTION\n\n```python\ndef is_even( i ): parameters or arguments\n    \"\"\"\n    Input: i, a positive int\n    Returns True if i is even, otherwise False\n    \"\"\"\n    print(\"inside is_even\")\n    return i%2 == 0\n\n    is_even(3)\n```",
+    "gold_key_facts": [
+      "Function is_even(i) includes a docstring describing input/output",
+      "Uses i % 2 == 0 to return boolean True/False"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.125
+    }
+  },
+  {
+    "id": "nckh_q_005",
+    "query": "What operations work on tuples—such as slicing and concatenation—and why does item assignment fail?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_012_MIT_6001_Lec05_Lec5_Tuples_Lists_Aliasing_Mutability_and_Clo"
+    ],
+    "gold_section_title": "TODAY",
+    "gold_evidence": "```txt\n■ represented with parentheses\n    te = ( ) empty tuple\n    t = (2,\"mit\",3)\n    t[0] → evaluates to 2\n    (2,\"mit\",3) + (5,6) → evaluates to (2,\"mit\",3,5,6)\n    t[1:2] → slice tuple, evaluates to (\"mit\",)\n    t[1:3] → slice tuple, evaluates to (\"mit\",3)\n    len(t) → evaluates to 3\n    t[1] = 4 → gives error, can't modify object\n```",
+    "gold_key_facts": [
+      "Tuples use parentheses, support indexing, slicing, and + concatenation",
+      "Attempting t[1] = 4 raises an error because tuples are immutable"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 0,
+      "lexical_jaccard": 0.0
+    }
+  },
+  {
+    "id": "nckh_q_006",
+    "query": "How does a 2D Coordinate class initialize x/y attributes and compute Euclidean distance to another instance?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_015_MIT_6001_Lec08_Lec8_Object_Oriented_Programming_and_Python_C"
+    ],
+    "gold_section_title": "DEFINE A METHOD FOR THE Coordinate CLASS",
+    "gold_evidence": "# DEFINE A METHOD FOR THE Coordinate CLASS\n\n```python\nclass Coordinate(object):\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def distance(self, other):\n        x_diff_sq = (self.x-other.x)**2\n        y_diff_sq = (self.y-other.y)**2\n        return (x_diff_sq + y_diff_sq)**0.5\n```",
+    "gold_key_facts": [
+      "__init__ stores self.x and self.y coordinates",
+      "distance(self, other) computes sqrt((self.x-other.x)**2 + (self.y-other.y)**2)"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1818
+    }
+  },
+  {
+    "id": "nckh_q_007",
+    "query": "What methods and formatting logic implement item value, calories, density, and string output in class Food?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_020_MIT_6002_Lec01_Lec1_Optimization_and_the_0-1_Knapsack_Proble"
+    ],
+    "gold_section_title": "Class Food",
+    "gold_evidence": "## Class Food\n\n```python\nclass Food(object):\n    def __init__(self, n, v, w):\n        self.name = n\n        self.value = v\n        self.calories = w\n\n    def getValue(self):\n        return self.value\n\n    def getCost(self):\n        return self.calories\n\n    def density(self):\n        return self.getValue()/self.cost()\n\n    def __str__(self):\n        return self.name + ':<' + str(self.value)\\n        + ', ' + str(self.calories) + '>'\n```",
+    "gold_key_facts": [
+      "Stores name, value, and calories with getValue and getCost getters",
+      "__str__ formats name, value, and calories inside angle brackets"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1667
+    }
+  },
+  {
+    "id": "nckh_q_008",
+    "query": "How does a memo dictionary prevent redundant recursive calls and handle cache misses when computing Fibonacci?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_021_MIT_6002_Lec02_Lec2_Optimization_Problems_and_Dynamic_Progra"
+    ],
+    "gold_section_title": "Using a Memo to Compute Fibonnaci",
+    "gold_evidence": "## Using a Memo to Compute Fibonnaci\n\n```python\ndef fastFib(n, memo = {}):\n    \"\"\"Assumes n is an int >= 0, memo used only by\n      recursive calls\n    Returns Fibonacci of n\"\"\"\n    if n == 0 or n == 1:\n      return 1\n    try:\n      return memo[n]\n    except KeyError:\n      result = fastFib(n-1, memo) +\\\n              fastFib(n-2, memo)\n    memo[n] = result\n    return result\n```",
+    "gold_key_facts": [
+      "Tries returning cached memo[n] first and catches KeyError on cache miss",
+      "Computes fastFib(n-1)+fastFib(n-2) and stores result in memo[n]"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1163
+    }
+  },
+  {
+    "id": "nckh_q_009",
+    "query": "How do you simulate rolling a fair 6-sided die repeatedly and collect outcomes into a text sequence?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_023_MIT_6002_Lec04_Lec4_Stochastic_Programs_Probability_and_Comb"
+    ],
+    "gold_section_title": "Stochastic Processes",
+    "gold_evidence": "def rollDie(): \"\"\" returns a randomly chosen int between 1 and 6\"\"\"\n\n```python\ndef rollDie():\n    \"\"\"returns a random int between 1 and 6\"\"\"\n    return random.choice([1,2,3,4,5,6])\n\ndef testRoll(n = 10):\n    result = ''\n    for i in range(n):\n        result = result + str(rollDie())\n    print(result)\n```",
+    "gold_key_facts": [
+      "rollDie() selects randomly from 1..6 via random.choice",
+      "testRoll loops n times appending str(rollDie()) to result"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0698
+    }
+  },
+  {
+    "id": "nckh_q_010",
+    "query": "How is the normal distribution probability density equation implemented and sampled over [-4, 4] for plotting?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_026_MIT_6002_Lec07_Lec7_Confidence_Intervals_and_Empirical_Rules"
+    ],
+    "gold_section_title": "PDF for Normal Distribution",
+    "gold_evidence": "## PDF for Normal Distribution\n\n```python\ndef gaussian(x, mu, sigma):\n    factor1 = (1.0/(sigma*((2*pylab.pi)**0.5)))\n    factor2 = pylab.e**-(((x-mu)**2)/(2*sigma**2))\n    return factor1*factor2\n\nxVals, yVals = [], []\nmu, sigma = 0, 1\nx = -4\n\nwhile x <= 4:\n    xVals.append(x)\n    yVals.append(gaussian(x, mu, sigma))\n    x += 0.05\n\npylab.plot(xVals, yVals)\npylab.title('Normal Distribution, mu = ' + str(mu)\\n+ ', sigma = ' + str(sigma))\n```",
+    "gold_key_facts": [
+      "gaussian(x, mu, sigma) computes factor1 * factor2 exponential density",
+      "Iterates x from -4 to 4 in steps of 0.05 appending y values for pylab.plot"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0976
+    }
+  },
+  {
+    "id": "nckh_q_011",
+    "query": "How can you generate 100,000 samples from uniform, Gaussian, and exponential RNGs to plot separate histograms?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_027_MIT_6002_Lec08_Lec8_Sampling_and_Standard_Error"
+    ],
+    "gold_section_title": "Looking at\tDistributions",
+    "gold_evidence": "## Looking at\tDistributions\n\n```python\ndef plotDistributions():\n    uniform, normal, exp = [], [], []\n    for i in range(100000):\n        uniform.append(random.random())\n        normal.append(random.gauss(0, 1))\n        exp.append(random.expovariate(0.5))\n    makeHist(uniform, 'Uniform', 'Value', 'Frequency')\n    pylab.figure()\n    makeHist(normal, 'Gaussian', 'Value', 'Frequency')\n    pylab.figure()\n    makeHist(exp, 'Exponential', 'Value', 'Frequency')\n```",
+    "gold_key_facts": [
+      "Draws 100000 samples using random.random, random.gauss(0,1), and random.expovariate(0.5)",
+      "Creates separate pylab figures and calls makeHist for each distribution"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0714
+    }
+  },
+  {
+    "id": "nckh_q_012",
+    "query": "How does mean squared error compare linear versus quadratic polynomial fits on observed data?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_028_MIT_6002_Lec09_Lec9_Understanding_Experimental_Data_and_Curv"
+    ],
+    "gold_section_title": "Comparing Mean Squared Error",
+    "gold_evidence": "## Comparing Mean Squared Error\n\n```python\ndef aveMeanSquareError(data, predicted):\n    error = 0.0\n    for i in range(len(data)):\n        error += (data[i] - predicted[i])*2\n    return error/len(data)\n\nestYVals = pylab.polyval(model1, xVals)\nprint('Ave. mean square error for linear model =',\n    aveMeanSquareError(yVals, estYVals))\nestYVals = pylab.polyval(model2, xVals)\nprint('Ave. mean square error for quadratic model =',\n    aveMeanSquareError(yVals, estYVals))\ntxt\nAve. mean square error for linear model = 9372.73078965\nAve. mean square error for quadratic model = 1524.02044718\n```",
+    "gold_key_facts": [
+      "aveMeanSquareError sums squared residuals over len(data) and averages",
+      "Quadratic model shows lower MSE (~1524) than linear model (~9372)"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1395
+    }
+  },
+  {
+    "id": "nckh_q_013",
+    "query": "Why should k-means raise a ValueError if a centroid gets zero assigned points across multiple random restarts?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_031_MIT_6002_Lec12_Lec12_Clustering_Algorithms_in_Python"
+    ],
+    "gold_section_title": "kmeans",
+    "gold_evidence": "## kmeans\n\n```python\ndef kmeans(examples, k, verbose = False):\n    #Get k randomly chosen initial centroids,\n    #create cluster for each\n    #Iterate until centroids do not change\n        #Associate each example with closest centroid\n        for c in newClusters: #Avoid having empty clusters\n            if len(c) == 0:\n                raise ValueError('Empty Cluster')\n\n        #Update each cluster; check if a centroid has changed\ndef trykmeans(examples, numClusters, numTrials, verbose=False):\n    \"\"\"Calls kmeans numTrials times and returns the result with\n        the lowest dissimilarity\"\"\"\n```",
+    "gold_key_facts": [
+      "kmeans checks len(c) == 0 on clusters and raises ValueError('Empty Cluster')",
+      "trykmeans runs numTrials repetitions and picks lowest dissimilarity"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0923
+    }
+  },
+  {
+    "id": "nckh_q_014",
+    "query": "Why do we drop one indicator column when encoding mutually exclusive cabin classes as binary ML features?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_033_MIT_6002_Lec14_Lec14_Classification_and_Statistical_Sins"
+    ],
+    "gold_section_title": "Correlated \tFeatures,\ta n \tExample",
+    "gold_evidence": "## Correlated \tFeatures,\ta n \tExample\n\n```python\n■c1 + c2 + c3 = 1\n    - l.e., values are not independent\n    - Is being in 1st class good, or being in the other classes bad?\n\n■Suppose we eliminate c1?\n\n    def __init__(self, pClass, age, gender, survived, name):\n        self.name = name\n        if pClass == 2:\n            self.featureVec = [1, 0, age, gender]\n        elif pClass == 3:\n            self.featureVec = [0, 1, age, gender]\n        else:\n            self.featureVec = [0, 0, age, gender]\n        self.label = survived\n        self.cabinClass = pClass\n```",
+    "gold_key_facts": [
+      "Collinear indicators c1+c2+c3=1 are linearly dependent",
+      "Omitting c1 leaves [1,0] for class 2, [0,1] for class 3, and [0,0] for class 1"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0492
+    }
+  },
+  {
+    "id": "nckh_q_015",
+    "query": "How can Monte Carlo simulation estimate the chance that a single community records at least 143 cases over three years?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_034_MIT_6002_Lec15_Lec15_Computational_Thinking_and_Course_Review"
+    ],
+    "gold_section_title": "How Likely Is it Just Bad Luck?",
+    "gold_evidence": "## How Likely Is it Just Bad Luck?\n\n```python\nnumCasesPerYear = 36000\nnumYears = 3\nstateSize = 10000\ncommunitySize = 10\nnumCommunities = stateSize//communitySize\n\nnumTrials = 100\nnumGreater = 0\nfor t in range(numTrials):\n    locs = [0]*numCommunities\n    for i in range(numYears*numCasesPerYear):\n        locs[random.choice(range(numCommunities))] += 1\n    if locs[111] >= 143:\n        numGreater += 1\nprob = round(numGreater/numTrials, 4)\nprint('Est. probability of region 111 having\\\nat least 143 cases =', prob)\n```",
+    "gold_key_facts": [
+      "Distributes 3*36000 random cases across 1000 communities per trial",
+      "Counts trials where locs[111] >= 143 to estimate collision probability"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.0833
+    }
+  },
+  {
+    "id": "nckh_q_016",
+    "query": "What maintenance difference exists between for-range and while-loop list element incrementers?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_047_Cornell_CS1110_Lec22_Custom_Exceptions_and_Error_Propagation"
+    ],
+    "gold_section_title": "How to Design While-Loops",
+    "gold_evidence": "```python\ndef increment_for(seq):\n    \"\"\"Increments each\n    element of seq list\n    Prec: seq contains ints\"\"\"\n    for k in range(len(seq)):\n        seq[k] = seq[k]+1\n\n    Must still remember\n    to increment\n\n    def increment_while(seq):\n        \"\"\"Increments each\n        element of seq list\n        Prec: seq contains ints\"\"\"\n        k = 0\n        while k < len(seq):\n            seq[k] = seq[k]+1\n            k = k + 1\n```",
+    "gold_key_facts": [
+      "increment_for iterates over range(len(seq)) automatically",
+      "increment_while requires manually initializing and incrementing counter k"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1471
+    }
+  },
+  {
+    "id": "nckh_q_017",
+    "query": "How do nested caller-callee invocations appear inside a Python Traceback when an error crashes execution?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_052_Cornell_CS1110_Lec11_Lists,_Slicing_and_Sequence_Operati"
+    ],
+    "gold_section_title": "Errors and the Call Stack",
+    "gold_evidence": "## Errors and the Call Stack\n\n\\# error.py\n\nCrashes produce the call stack:\n\ndef function\\_1(x,y): return function\\_2(x,y)\n\nTraceback (most recent call last):\n\ndef function\\_2(x,y): return function\\_3(x,y)",
+    "gold_key_facts": [
+      "Nested calls function_1 -> function_2 -> function_3 unwind in the Traceback call stack",
+      "Crashes display each active frame line leading to the failure"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0882
+    }
+  },
+  {
+    "id": "nckh_q_018",
+    "query": "What is the purpose of a class invariant versus per-method specifications when designing an abstract type?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_060_Cornell_CS1110_Lec19_Inheritance_and_Subclassing_in_Pyth"
+    ],
+    "gold_section_title": "Making a Class into a Type",
+    "gold_evidence": "§ This often influences the previous question\n\n• To make (1) precise: write a class invariant\n\n§ Statement we promise to keep true **after every method call**\n\n• To make (2) precise: write method specifications",
+    "gold_key_facts": [
+      "A class invariant states conditions maintained true after every method call",
+      "Method specifications make operations on the type values precise"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1667
+    }
+  },
+  {
+    "id": "nckh_q_019",
+    "query": "How does a subclass reuse its parent constructor via super() instead of duplicating initialization logic?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_061_Cornell_CS1110_Lec20_Polymorphism,_Method_Overriding_and"
+    ],
+    "gold_section_title": "Accessing the “Previous” Method",
+    "gold_evidence": "§ Do not want to repeat code from the original version\n\nclass Employee(object):\n\n• Use the function super()\n\n**object**\n\nsuper().\\_\\_init\\_\\_(n,d)\n\ndef \\_\\_init\\_\\_(self,n,d,s=50000.0): self.\\_name = n self.\\_start = d self.\\_salary = s",
+    "gold_key_facts": [
+      "Calls super().__init__(n, d) to delegate shared setup",
+      "Avoids repeating Employee initialization code in derived classes"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0238
+    }
+  },
+  {
+    "id": "nckh_q_020",
+    "query": "What numeric invariant must the denominator satisfy in a rational Fraction class?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_062_Cornell_CS1110_Lec21_Exception_Handling_with_Try-Except-"
+    ],
+    "gold_section_title": "class Fraction(object):",
+    "gold_evidence": "## class Fraction(object):\n\n\"\"\"Instance is a fraction n/d\"\"\"\n\n```python\n>>> p = Fraction(1,2)\n```\n\n\\# \\_numerator: an int\n\n\\# \\_denominator: an int > 0\n\n```python\n>>> q = 2 # an int\n```",
+    "gold_key_facts": [
+      "Fraction represents n/d with integer numerator",
+      "Denominator invariant requires an integer strictly greater than 0"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1111
+    }
+  },
+  {
+    "id": "nckh_q_021",
+    "query": "What subtle pitfall occurs when inspecting __annotations__ on an empty subclass in Python 3.9 and older?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_071_Python_3.11_howto-annotations"
+    ],
+    "gold_section_title": "2 Accessing The Annotations Dict Of An Object In Python 3.9 And Older",
+    "gold_evidence": "```python\nclass Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)\n```\n\nThis will print the annotations dict from Base, not Derived.",
+    "gold_key_facts": [
+      "Derived without its own annotations resolves Base.__annotations__",
+      "Inspecting Derived.__annotations__ unexpectedly returns parent annotations"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0882
+    }
+  },
+  {
+    "id": "nckh_q_022",
+    "query": "How do custom classes store sortable attributes and expose readable tuple formatting via __repr__?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PDF_085_Python_3.11_howto-sorting"
+    ],
+    "gold_section_title": "2 Key Functions",
+    "gold_evidence": "The same technique works for objects with named attributes. For example:\n\n```python\n>>> class Student:\n...     def __init__(self, name, grade, age):\n...         self.name = name\n...         self.grade = grade\n...         self.age = age\n...     def __repr__(self):\n...         return repr((self.name, self.grade, self.age))\n\n>>> student_objects = [\n...     Student('john', 'A', 15),\n...     Student('jane', 'B', 12),\n...     Student('dave', 'B', 10),\n```",
+    "gold_key_facts": [
+      "Student.__init__ assigns name, grade, and age attributes",
+      "__repr__ formats repr((self.name, self.grade, self.age))"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0465
+    }
+  },
+  {
+    "id": "nckh_q_023",
+    "query": "Why does accessing Derived.__annotations__ in Python 3.10 yield the parent dictionary when Derived declares no hints?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PDF_098_Python_3.10_howto-annotations"
+    ],
+    "gold_section_title": "2 Accessing The Annotations Dict Of An Object In Python 3.9 And Older",
+    "gold_evidence": "```python\nclass Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)\n```\n\nThis will print the annotations dict from Base, not Derived.",
+    "gold_key_facts": [
+      "Subclass pass inherits parent Base.__annotations__ attribute lookup",
+      "Does not isolate an empty dictionary for Derived"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1562
+    }
+  },
+  {
+    "id": "nckh_q_024",
+    "query": "How should responsibilities be divided across classes when structuring a large object-oriented application?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PDF_222_Cornell_CS1110_Lec24_File_IO_CSV_Data_Processing"
+    ],
+    "gold_section_title": "Designing Complex Applications",
+    "gold_evidence": "• **Idea**: Break application up into several classes\n\n§ Start with a “main” class\n\n§ Other classes have roles\n\n§ Main class delegates work\n\nMainApp\n\n§ Processes input",
+    "gold_key_facts": [
+      "Break the program into distinct classes with dedicated roles",
+      "Start with a main orchestrator class like MainApp that delegates work"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0968
+    }
+  },
+  {
+    "id": "nckh_q_025",
+    "query": "In what ways does Python provide stronger structure and type safety than shell scripts or C?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PY_001_Whetting_Your_Appetite_and_Architecture"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "Python is simple to use, but it is a real programming language,\noffering much more structure and support for large programs than shell\nscripts or batch files can offer.  On the other hand, Python also\noffers much more error checking than C, and, being a *very-high-level\nlanguage*, it has high-level data types built in, such as flexible\narrays and dictionaries.  Because of its more general data types",
+    "gold_key_facts": [
+      "Offers richer high-level built-in types like flexible arrays and dicts than shell/batch scripts",
+      "Provides substantially more runtime error checking than C"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1452
+    }
+  },
+  {
+    "id": "nckh_q_026",
+    "query": "Where is the CPython 3.12 binary typically located on Unix and how does PATH enable running it directly?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PY_002_Using_Python_Interpreter_and_Environment"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "The Python interpreter is usually installed as\n\"/usr/local/bin/python3.12\" on those machines where it is available;\nputting \"/usr/local/bin\" in your Unix shell’s search path makes it\npossible to start it by typing the command:",
+    "gold_key_facts": [
+      "Usually installed at /usr/local/bin/python3.12",
+      "Adding /usr/local/bin to Unix shell search path lets users invoke python3.12 directly"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1818
+    }
+  },
+  {
+    "id": "nckh_q_027",
+    "query": "What happens in Python interactive mode if you reference an identifier before assigning any value to it?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_003_Numeric_Types_and_Calculator_Semantics"
+    ],
+    "gold_section_title": "... and now a third!",
+    "gold_evidence": "```python\n>>> width = 20\n>>> height = 5 * 9\n>>> width * height\n900\n\n```\n\nIf a variable is not “defined” (assigned a value), trying to use it\nwill give you an error:",
+    "gold_key_facts": [
+      "Variables store expressions like width*height=900 once assigned",
+      "Evaluating an undefined variable raises an error"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.2059
+    }
+  },
+  {
+    "id": "nckh_q_028",
+    "query": "Why does adjacent string concatenation trigger SyntaxError when mixing a variable or repeated expression with a literal?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_004_Strings_Text_Sequences_and_Slicing"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "This only works with two literals though, not with variables or\nexpressions:\n\n```python\n>>> prefix = 'Py'\n>>> prefix 'thon'  # can't concatenate a variable and a string literal\n  File \"<stdin>\", line 1\n    prefix 'thon'\n           ^^^^^^\nSyntaxError: invalid syntax\n>>> ('un' * 3) 'ium'\n  File \"<stdin>\", line 1\n    ('un' * 3) 'ium'\n               ^^^^^\nSyntaxError: invalid syntax\n\n```",
+    "gold_key_facts": [
+      "Adjacent concatenation only works between two literal strings",
+      "Writing prefix 'thon' or ('un'*3) 'ium' raises SyntaxError"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1667
+    }
+  },
+  {
+    "id": "nckh_q_029",
+    "query": "How do lists differ from strings in terms of mutability after creation?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_005_Lists_Dynamic_Arrays_and_Indexing"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\n>>> squares + [36, 49, 64, 81, 100]\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\n```\n\nUnlike strings, which are *immutable*, lists are a *mutable* type,\ni.e. it is possible to change their content:",
+    "gold_key_facts": [
+      "Lists can be concatenated with + like strings",
+      "Unlike immutable strings, lists are mutable so their contents can be modified in place"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.05
+    }
+  },
+  {
+    "id": "nckh_q_030",
+    "query": "How do match/case statements map HTTP status numbers to messages with a default fallback branch?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_009_Pass_Statements_and_Structural_Pattern_Matching"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "The simplest form compares a subject value against one or more\nliterals:\n\n```python\ndef http_error(status):\n    match status:\n        case 400:\n            return \"Bad request\"\n        case 404:\n            return \"Not found\"\n        case 418:\n            return \"I'm a teapot\"\n        case _:\n            return \"Something's wrong with the internet\"\n\n```",
+    "gold_key_facts": [
+      "match status compares literal integers like 400, 404, 418",
+      "Wildcard case _ handles unmatched status codes"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1087
+    }
+  },
+  {
+    "id": "nckh_q_031",
+    "query": "How does a function print all Fibonacci numbers strictly below an upper bound using tuple unpacking?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_010_Function_Definitions_and_Parameter_Semantics"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\n>>> def fib(n):    # write Fibonacci series less than n\n...     \"\"\"Print a Fibonacci series less than n.\"\"\"\n...     a, b = 0, 1\n...     while a < n:\n...         print(a, end=' ')\n...         a, b = b, a+b\n...     print()\n>>> # Now call the function we just defined:\n>>> fib(2000)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597\n\n```",
+    "gold_key_facts": [
+      "fib(n) updates a, b = b, a+b inside a while a < n loop",
+      "Prints each term separated by spaces until n is reached"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0784
+    }
+  },
+  {
+    "id": "nckh_q_032",
+    "query": "How do slash / and asterisk * markers separate positional-only, standard, and keyword-only parameters in def?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_012_Keyword_Arguments_and_Positional_Only_Parameters"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "A function definition may look like:\n\n```python\ndef f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):\n      -----------    ----------     ----------\n        |             |                  |\n        |        Positional or keyword   |\n        |                                - Keyword only\n         -- Positional only\n\n```",
+    "gold_key_facts": [
+      "Parameters before / are positional-only",
+      "Parameters between / and * accept positional or keyword; after * are keyword-only"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1429
+    }
+  },
+  {
+    "id": "nckh_q_033",
+    "query": "How are multi-line docstrings formatted inside functions and retrieved at runtime via .__doc__?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_014_Documentation_Strings_Annotations_and_Style"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "Here is an example of a multi-line docstring:\n\n```python\n>>> def my_function():\n...     \"\"\"Do nothing, but document it.\n...     No, really, it doesn't do anything.\n...     \"\"\"\n...     pass\n>>> print(my_function.__doc__)\nDo nothing, but document it.\n\n    No, really, it doesn't do anything.\n\n```",
+    "gold_key_facts": [
+      "Multi-line triple-quoted docstrings describe function purpose",
+      "Printing fn.__doc__ inspects the stored documentation string"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0833
+    }
+  },
+  {
+    "id": "nckh_q_034",
+    "query": "What dual helper functions are commonly placed inside a standalone Fibonacci module for printing versus returning sequences?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_024_Modules_Execution_as_Scripts_and_Module_Path"
+    ],
+    "gold_section_title": "Fibonacci numbers module",
+    "gold_evidence": "# Fibonacci numbers module\n\n```python\ndef fib(n):    # write Fibonacci series up to n\n    a, b = 0, 1\n    while a < n:\n        print(a, end=' ')\n        a, b = b, a+b\n    print()\n\ndef fib2(n):   # return Fibonacci series up to n\n    result = []\n    a, b = 0, 1\n    while a < n:\n        result.append(a)\n        a, b = b, a+b\n    return result\n\n```",
+    "gold_key_facts": [
+      "fib(n) prints terms less than n directly",
+      "fib2(n) builds and returns a Python list of Fibonacci terms"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0833
+    }
+  },
+  {
+    "id": "nckh_q_035",
+    "query": "How can you append a custom module folder at runtime and inspect symbols exported by a module?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_025_Standard_Modules_Sys_and_The_Dir_Function"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\n>>> import sys\n>>> sys.path.append('/ufs/guido/lib/python')\n\n```\n\n6.3. The \"dir()\" Function\n=========================\n\nThe built-in function \"dir()\" is used to find out which names a module\ndefines.  It returns a sorted list of strings:",
+    "gold_key_facts": [
+      "sys.path.append adds new directories to module search path",
+      "dir() returns a sorted list of string names defined by a module"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0698
+    }
+  },
+  {
+    "id": "nckh_q_036",
+    "query": "What lookup sequence does 'from package import item' follow and when does Python raise ImportError?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PY_026_Packages_Namespace_Architecture_and_Imports"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "echofilter(input, output, delay=0.7, atten=4)\n\nNote that when using \"from package import item\", the item can be\neither a submodule (or subpackage) of the package, or some  other name\ndefined in the package, like a function, class or variable.  The\n\"import\" statement first tests whether the item is defined in the\npackage; if not, it assumes it is a module and attempts to load it.\nIf it fails to find it, an \"ImportError\" exception is raised.",
+    "gold_key_facts": [
+      "First checks whether item is defined inside the package namespace",
+      "If absent, tries loading it as a submodule and raises ImportError if both fail"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1148
+    }
+  },
+  {
+    "id": "nckh_q_037",
+    "query": "How does the '=' specifier inside an f-string simplify print-based debugging of multiple variables?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_027_Formatted_String_Literals_FStrings_and_StrFormat"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "The \"=\" specifier can be used to expand an expression to the text of\nthe expression, an equal sign, then the representation of the\nevaluated expression:\n\n```python\n>>> bugs = 'roaches'\n>>> count = 13\n>>> area = 'living room'\n>>> print(f'Debugging {bugs=} {count=} {area=}')\nDebugging bugs='roaches' count=13 area='living room'\n```",
+    "gold_key_facts": [
+      "Putting = after an expression prints expression text, '=', and its repr value",
+      "Example f'{bugs=} {count=}' displays variable names alongside values"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.2
+    }
+  },
+  {
+    "id": "nckh_q_038",
+    "query": "Which exception occurs when invoking f.read() after calling f.close() or leaving a with-block?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_028_Reading_and_Writing_Files_File_Objects_Buffering"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "After a file object is closed, either by a \"with\" statement or by\ncalling \"f.close()\", attempts to use the file object will\nautomatically fail.\n\n```python\n>>> f.close()\n>>> f.read()\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nValueError: I/O operation on closed file.\n\n```",
+    "gold_key_facts": [
+      "Once a file is closed via with or f.close(), subsequent I/O fails",
+      "Python raises ValueError: I/O operation on closed file"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1778
+    }
+  },
+  {
+    "id": "nckh_q_039",
+    "query": "How do except clauses interact with exception class inheritance when catching base versus derived error types?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_031_Handling_Exceptions_Try_Except_Else_Clauses"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\n... except (RuntimeError, TypeError, NameError):\n...     pass\n\n```\n\nA class in an \"except\" clause matches exceptions which are instances\nof the class itself or one of its derived classes (but not the other\nway around — an *except clause* listing a derived class does not match\ninstances of its base classes). For example, the following code will\nprint B, C, D in that order:",
+    "gold_key_facts": [
+      "Listing a base class in except catches instances of that class and subclasses",
+      "Listing a derived class does NOT catch instances of its base classes"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0714
+    }
+  },
+  {
+    "id": "nckh_q_040",
+    "query": "How do local, nonlocal, and global declarations alter where variable assignments write inside nested functions?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_037_Namespaces_Scopes_and_LEGB_Resolution_Rule"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\ndef scope_test():\n    def do_local():\n        spam = \"local spam\"\n\n    def do_nonlocal():\n        nonlocal spam\n        spam = \"nonlocal spam\"\n\n    def do_global():\n        global spam\n        spam = \"global spam\"\n\n    spam = \"test spam\"\n    do_local()\n    print(\"After local assignment:\", spam)\n    do_nonlocal()\n    print(\"After nonlocal assignment:\", spam)\n    do_global()\n    print(\"After global assignment:\", spam)\n\nscope_test()\nprint(\"In global scope:\", spam)\n\n```",
+    "gold_key_facts": [
+      "Plain assignment binds inside local scope without modifying enclosing spam",
+      "nonlocal updates the enclosing function binding while global modifies module scope"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1071
+    }
+  },
+  {
+    "id": "nckh_q_041",
+    "query": "How can attributes, methods, and docstrings be accessed directly on a class object like MyClass?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_038_Class_Definitions_Class_Objects_and_Instances"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\nclass MyClass:\n    \"\"\"A simple example class\"\"\"\n    i = 12345\n\n    def f(self):\n        return 'hello world'\n\n```\n\nthen \"MyClass.i\" and \"MyClass.f\" are valid attribute references,\nreturning an integer and a function object, respectively. Class\nattributes can also be assigned to, so you can change the value of\n\"MyClass.i\" by assignment. \"__doc__\" is also a valid attribute,\nreturning the docstring belonging to the class: \"\"A simple example\nclass\"\".",
+    "gold_key_facts": [
+      "MyClass.i accesses class integer attribute and can be reassigned",
+      "MyClass.f returns the function object and __doc__ returns the class docstring"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1569
+    }
+  },
+  {
+    "id": "nckh_q_042",
+    "query": "How do you subclass threading.Thread to compress a file asynchronously and block the main thread until finished?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_056_Logging_Architecture_Loggers_Handlers_Formatters"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\nimport threading, zipfile\n\nclass AsyncZip(threading.Thread):\n    def __init__(self, infile, outfile):\n        threading.Thread.__init__(self)\n        self.infile = infile\n        self.outfile = outfile\n\n    def run(self):\n        f = zipfile.ZipFile(self.outfile, 'w', zipfile.ZIP_DEFLATED)\n        f.write(self.infile)\n        f.close()\n        print('Finished background zip of:', self.infile)\n\nbackground = AsyncZip('mydata.txt', 'myarchive.zip')\nbackground.start()\nprint('The main program continues to run in foreground.')\n\nbackground.join()    # Wait for the background task to finish\nprint('Main program waited until background was done.')\n\n```",
+    "gold_key_facts": [
+      "Subclass overrides run() to write a ZipFile in background",
+      "Calling start() launches thread while join() waits for completion"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1321
+    }
+  },
+  {
+    "id": "nckh_q_043",
+    "query": "Why is collections.deque preferred over plain lists when implementing a FIFO breadth-first search queue?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_057_Weak_References_Weakref_and_Memory_Cycles"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\n>>> from collections import deque\n>>> d = deque([\"task1\", \"task2\", \"task3\"])\n>>> d.append(\"task4\")\n>>> print(\"Handling\", d.popleft())\nHandling task1\n\nunsearched = deque([starting_node])\ndef breadth_first_search(unsearched):\n    node = unsearched.popleft()\n    for m in gen_moves(node):\n        if is_goal(m):\n            return m\n        unsearched.append(m)\n\n```",
+    "gold_key_facts": [
+      "deque supports efficient append() and popleft() queue operations",
+      "Used to pop unsearched frontier nodes and enqueue neighbor moves"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.05
+    }
+  },
+  {
+    "id": "nckh_q_044",
+    "query": "How can you confirm inside Python that an activated virtual environment isolated its package search path?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_059_Virtual_Environments_Venv_and_Pip_Management"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "$ source ~/envs/tutorial-env/bin/activate\n   (tutorial-env) $ python\n   Python 3.5.1 (default, May  6 2016, 10:59:36)\n\n```python\n>>> import sys\n>>> sys.path\n['', '/usr/local/lib/python35.zip', ...,\n'~/envs/tutorial-env/lib/python3.5/site-packages']\n>>>\n\n```",
+    "gold_key_facts": [
+      "Activating venv modifies prompt and python binary path",
+      "Inspecting sys.path shows the virtual environment site-packages directory"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0476
+    }
+  },
+  {
+    "id": "nckh_q_045",
+    "query": "What consistency property links numeric __repr__()/__str__() output back to numeric constructors?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PY_061_Data_Model_Objects_Values_and_Types"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "The string representations of the numeric classes, computed by\n\"__repr__()\" and \"__str__()\", have the following properties:\n\n* They are valid numeric literals which, when passed to their class\n  constructor, produce an object having the value of the original\n  numeric.",
+    "gold_key_facts": [
+      "String representations produce valid numeric literals",
+      "Passing them to the class constructor recreates the original numeric value"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.1053
+    }
+  },
+  {
+    "id": "nckh_q_046",
+    "query": "What range of values can a bytes object hold and how is it converted back into readable text?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_062_The_Standard_Type_Hierarchy_Callable_and_Modules"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\nsince parentheses must be usable for grouping of expressions).  An\nempty tuple can be formed by an empty pair of parentheses.\n\n```\n\nBytes\n   A bytes object is an immutable array.  The items are 8-bit bytes,\n   represented by integers in the range 0 <= x < 256.  Bytes literals\n   (like \"b'abc'\") and the built-in \"bytes()\" constructor can be used\n   to create bytes objects.  Also, bytes objects can be decoded to\n   strings via the \"decode()\" method.",
+    "gold_key_facts": [
+      "Bytes stores immutable 8-bit integers in 0 <= x < 256",
+      "Can be built with b'...' or bytes() and converted to strings via .decode()"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.129
+    }
+  },
+  {
+    "id": "nckh_q_047",
+    "query": "How does attribute retrieval transform classmethod and staticmethod objects stored inside a class namespace?",
+    "language": "en",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "EN_PY_064_Object_Representation_Str_Repr_and_Bytes"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "When a class attribute reference (for class \"C\", say) would yield a\nclass method object, it is transformed into an instance method object\nwhose \"__self__\" attribute is \"C\". When it would yield a\n\"staticmethod\" object, it is transformed into the object wrapped by\nthe static method object. See section Implementing Descriptors for\nanother way in which attributes retrieved from a class may differ from\nthose actually contained in its \"__dict__\".",
+    "gold_key_facts": [
+      "Class attribute lookup converts classmethod into a bound method with __self__=C",
+      "Retrieving staticmethod unwraps the underlying callable instead of raw descriptor"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0755
+    }
+  },
+  {
+    "id": "nckh_q_048",
+    "query": "In type-annotated inheritance hierarchies, what dictionary does Derived.__annotations__ yield when Derived adds no fields?",
+    "language": "en",
+    "category": "debugging",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_088_Type_Annotations_HOWTO_PEP563_and_Type_Hints"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\nclass Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)\n\n```\n\nThis will print the annotations dict from \"Base\", not \"Derived\".",
+    "gold_key_facts": [
+      "Empty subclass Derived inherits Base.__annotations__",
+      "Inspecting Derived.__annotations__ returns parent Base annotations"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0606
+    }
+  },
+  {
+    "id": "nckh_q_049",
+    "query": "How does a three-level call chain (baz calling bar calling foo) demonstrate cumulative time profiling?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "EN_PY_090_Performance_Profiling_HOWTO_cProfile_and_Pstats"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "For example, consider the following script:\n\n```python\ndef foo(n):\n    result = 0\n    for _ in range(n):\n        result += 1\n    return result\n\ndef bar(n):\n    foo(n)\n\ndef baz(n):\n    bar(n)\n\nif __name__ == \"__main__\":\n    baz(1000000)\n\n```",
+    "gold_key_facts": [
+      "foo loops n times accumulating a sum",
+      "bar invokes foo and baz invokes bar under __main__ for profiler call graphs"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0857
+    }
+  },
+  {
+    "id": "nckh_q_050",
+    "query": "How can binary search with bisect map numeric test scores onto letter grades via threshold breakpoints?",
+    "language": "en",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "EN_PY_095_Bisect_Module_Binary_Search_in_Sorted_Sequences"
+    ],
+    "gold_section_title": "Technical Overview & Formal Specification",
+    "gold_evidence": "```python\n>>> def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):\n...     i = bisect(breakpoints, score)\n...     return grades[i]\n>>> [grade(score) for score in [33, 99, 77, 70, 89, 90, 100]]\n['F', 'A', 'C', 'C', 'B', 'A', 'A']\n\n```",
+    "gold_key_facts": [
+      "bisect(breakpoints, score) locates insertion index in O(log n)",
+      "Maps score thresholds [60,70,80,90] directly to 'FDCBA' grade characters"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0789
+    }
+  },
+  {
+    "id": "nckh_q_051",
+    "query": "Làm sao lọc ra các dòng trong DataFrame Pandas thỏa điều kiện giá trị ở một cột lớn hơn ngưỡng?",
+    "language": "vi",
+    "category": "table_or_comparison",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_003_KGC_UIT_Python_May_Hoc_Bai02_Cu_Phap_Du_Lieu"
+    ],
+    "gold_section_title": "Xử lý dữ liệu với Pandas",
+    "gold_evidence": "## Xử lý dữ liệu với Pandas\n\n• Lấy tập con theo dòng\n\n```txt\n# Lấy tập con theo dòng\nsub_df = df1[df1.Y > 10]\n```\n\n|  | X | Y | Z |\n| --- | --- | --- | --- |\n| 1 | A | 15 | 30 |\n| 2 | B | 12 | 28 |\n| 3 | O | 10 | 23 |\n| 4 | AB | 12 | 29 |",
+    "gold_key_facts": [
+      "Sử dụng boolean indexing dạng df1[df1.Y > 10]",
+      "Chỉ giữ lại các hàng có cột Y > 10 như dòng 1, 2 và 4"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.04
+    }
+  },
+  {
+    "id": "nckh_q_052",
+    "query": "Trong OOP Python, làm cách nào nạp chồng toán tử so sánh nhỏ hơn và tùy biến chuỗi khi in đối tượng Person?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_012_NIIE_Lap_Trinh_Huong_Doi_Tuong_OOP_Python"
+    ],
+    "gold_section_title": "How: complete example clazz.py",
+    "gold_evidence": "## How: complete example clazz.py\n\n```python\n#!/usr/bin/env python3\nclass Person:\n    def __init__(self, n, a):\n        self.name = n\n        self.age = a\n\n    def describe(self):\n        print(\"Name:\", self.name)\n        print(\"Age:\", self.age)\n\n    def __lt__(self, other):\n        return self.age < other.age\n\n    def __str__(self):\n        return f\"My name is {self.name}. I am {self.age.\"\n\nmacron = Person(\"Emmanuel Macron\", 43)\nmacron.describe()\nprint(macron)\n\nbiden = Person(\"Joe Biden\", 78)\nprint(f\"Macron is younger: {macron < biden}\")\n```",
+    "gold_key_facts": [
+      "Định nghĩa __lt__(self, other) so sánh thuộc tính age",
+      "Cài đặt __str__(self) trả về chuỗi mô tả tên và tuổi"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0345
+    }
+  },
+  {
+    "id": "nckh_q_053",
+    "query": "Làm thế nào gắn hàm xử lý sự kiện khi người dùng nhấn nút tk.Button trong Tkinter và hiện hộp thoại thông báo?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_013_NIIE_Thiet_Ke_Giao_Dien_GUI_Tkinter_Python"
+    ],
+    "gold_section_title": "• Button",
+    "gold_evidence": "## • Button\n\n• Clickable\n\n4. Window event loop\n\n5. Message box\n\n• Handle click: command = onClickFunc\n\nfrom tkinter import messagebox\n\n```python\ndef onClick():\n    messagebox.showinfo(message=\"Button 1 clicked\")\ntxt\ntk.Button(window, text = \"Button 1\", command = onClick)\n```",
+    "gold_key_facts": [
+      "Truyền callback qua tham số command=onClick vào tk.Button",
+      "Dùng tkinter.messagebox.showinfo hiển thị hộp thoại"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0638
+    }
+  },
+  {
+    "id": "nckh_q_054",
+    "query": "Các tiền tố nào dùng để biểu diễn số nguyên hệ nhị phân, bát phân và thập lục phân trong Python?",
+    "language": "vi",
+    "category": "table_or_comparison",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_017_28Tech_Ly_Thuyet_Kieu_Du_Lieu_Bien_Toan_Tu"
+    ],
+    "gold_section_title": "3.2 Kiểu dữ liệu:",
+    "gold_evidence": "## 3.2 Kiểu dữ liệu:\n\n**a) Số nguyên:**\n\nTrong Python thì các số nguyên thường được in ra dưới dạng cơ số 10 nhưng bạn cũng có thể in ra các số ở hệ 2, 8, 16.\n\n| Tiền tố (Prefix) | Ý nghĩa (Interpretation) | Cơ số (Base) |\n| --- | --- | --- |\n| '0b' hoặc '0B' | Hệ nhị phân (Binary) | 2 |\n| '0o' hoặc '0O' | Hệ bát phân (Octal) | 8 |\n| '0x' hoặc '0X' | Hệ 16 (Hexadecimal) | 16 |",
+    "gold_key_facts": [
+      "0b/0B đại diện cho hệ cơ số 2 (nhị phân)",
+      "0o/0O cho hệ cơ số 8 và 0x/0X cho hệ cơ số 16"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.2037
+    }
+  },
+  {
+    "id": "nckh_q_055",
+    "query": "Làm sao tạo vòng lặp chờ nhập đúng mật khẩu mới thoát ra bằng cấu trúc while True?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_019_28Tech_Ly_Thuyet_Vong_Lap_For_While_Break_Continue"
+    ],
+    "gold_section_title": "00 EXAMPLE",
+    "gold_evidence": "## 00 EXAMPLE\n\n```python\nVòng lặp sẽ lặp vĩnh viễn cho tới khi\nbạn nhập xấu là 28tech\nwhile True:\n    str = input('Enter your\npassword :')\n    if str == '28tech':\n        print('OK')\n        break\n    else:\n        print('NOT OK')\n```",
+    "gold_key_facts": [
+      "Dùng while True để lặp liên tục nhận input từ người dùng",
+      "Kiểm tra điều kiện khớp mật khẩu và gọi break để dừng vòng lặp"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.119
+    }
+  },
+  {
+    "id": "nckh_q_056",
+    "query": "Giải thuật Euclid tính GCD giữa hai số nguyên theo hướng đệ quy có điểm dừng cơ sở và biểu thức gọi lại nào?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_022_28Tech_Ly_Thuyet_Ky_Thuat_Lap_Trinh_De_Quy"
+    ],
+    "gold_section_title": "Tìm ước chung lớn nhất bằng đệ quy",
+    "gold_evidence": "## Tìm ước chung lớn nhất bằng đệ quy\n\n• Bài toán con nhỏ nhất gcd(a, b) = a khi b = 0\n\n• Công thức truy hồi : gcd(a, b) = gcd(b, a % b)\n\n```python\ndef gcd(a, b):\n    if b == 0 :\n        return a\n    return gcd(b, a % b)\n```",
+    "gold_key_facts": [
+      "Trường hợp cơ sở khi b == 0 thì trả về a",
+      "Bước đệ quy gọi gcd(b, a % b)"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0889
+    }
+  },
+  {
+    "id": "nckh_q_057",
+    "query": "Python quy ước đánh vị trí các ký tự trong một chuỗi bắt đầu từ số mấy và có hỗ trợ đếm ngược từ cuối không?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_027_28Tech_Ly_Thuyet_Xu_Ly_Chuoi_Ky_Tu_String"
+    ],
+    "gold_section_title": "3. Truy cập kí tự thông qua chỉ số và duyệt xâu:",
+    "gold_evidence": "## 3. Truy cập kí tự thông qua chỉ số và duyệt xâu:\n\nĐể truy cập vào các kí tự trong string, ta dùng chỉ số bắt đầu tử 0, ngoài ra Python còn hỗ trợ chỉ số âm (negative index).",
+    "gold_key_facts": [
+      "Chỉ số dương bắt đầu đánh từ 0",
+      "Hỗ trợ chỉ số âm (negative index) để truy cập ngược từ cuối chuỗi"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.2128
+    }
+  },
+  {
+    "id": "nckh_q_058",
+    "query": "Cách chuyển toàn bộ tập khóa, tập giá trị và các cặp key-value của dictionary thành list để duyệt là gì?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "VI_PDF_028_28Tech_Ly_Thuyet_Cau_Truc_Du_Lieu_Dictionary"
+    ],
+    "gold_section_title": "4.Duyệt dict():",
+    "gold_evidence": "```python\ninfor = {\n    'name' : '28tech',\n    'job' : 'dev',\n}\na = list(infor.keys())\nb = list(infor.values())\nc = list(infor.items())\nprint(a)\nprint(b)\nprint(c)\ntxt\n['name', 'job']\n['28tech', 'dev']\n[('name', '28tech'), ('job', 'dev')]\n```",
+    "gold_key_facts": [
+      "Gọi .keys() lấy khóa, .values() lấy giá trị, .items() lấy cặp tuple",
+      "Bọc bằng list(...) để ép kiểu sang danh sách"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0286
+    }
+  },
+  {
+    "id": "nckh_q_059",
+    "query": "Vì sao kiểu tập hợp set không cho phép chứa phần tử kiểu list nhưng lại chấp nhận tuple, str hay int?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_029_28Tech_Ly_Thuyet_Cau_Truc_Tap_Hop_Set"
+    ],
+    "gold_section_title": "CHÚ Ý",
+    "gold_evidence": "## CHÚ Ý\n\nSet không thể lưu được những phần tử có thể thay đổi được giá trị (mutable) ví dụ như list.\n\nCác object không thể thay đổi như tuple, str, int… thì có thể n giản để định nghĩa một hàm trong Python. Lambda thường được gọi dưới làm phần tử của list được vì chúng không thể thay đổi.",
+    "gold_key_facts": [
+      "Set yêu cầu phần tử bất biến (immutable)",
+      "List có thể thay đổi giá trị (mutable) nên không hợp lệ làm phần tử của set"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1636
+    }
+  },
+  {
+    "id": "nckh_q_060",
+    "query": "Cách viết tiêu chí key để hàm sort sắp thứ tự các phần tử dựa vào tổng từng chữ số ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_030_28Tech_Ly_Thuyet_Thuat_Toan_Sap_Xep_Sort"
+    ],
+    "gold_section_title": "Custom sort với tham số key",
+    "gold_evidence": "## Custom sort với tham số key\n\n**Ví dụ:** Sắp xếp theo tổng chữ số tăng dần.\n\ndef sumDigit(n):\n    res = 0\n    while n != 0 :\n        res += n % 10\n        n //= 10\n    return res",
+    "gold_key_facts": [
+      "Định nghĩa hàm sumDigit cộng dồn n % 10 rồi chia nguyên n //= 10",
+      "Truyền hàm làm tham số key cho cơ chế Custom sort"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1538
+    }
+  },
+  {
+    "id": "nckh_q_061",
+    "query": "Cú pháp khởi tạo ma trận 2 chiều n hàng m cột bằng list comprehension và nhập giá trị từng hàng ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_031_28Tech_Ly_Thuyet_Mang_Hai_Chieu_Ma_Tran"
+    ],
+    "gold_section_title": "Khai báo mảng 2 chiều có n hàng và m cột",
+    "gold_evidence": "## Khai báo mảng 2 chiều có n hàng và m cột\n\n```python\nn, m = 2, 3\na = [[0 for _ in range(m)] for _ in range(n)]\nfor i in range(n):\n    a[i] = list(map(int, input().split()))\nfor i in range(n):\n    for j in range(m):\n        print(a[i][j], end = ' ')\n    print()\n```",
+    "gold_key_facts": [
+      "Dùng [[0 for _ in range(m)] for _ in range(n)] tránh tham chiếu chung",
+      "Đọc từng dòng qua list(map(int, input().split())) và in theo 2 vòng lặp lồng nhau"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1905
+    }
+  },
+  {
+    "id": "nckh_q_062",
+    "query": "Vì sao kiểm tra số nguyên tố chỉ cần duyệt tới căn bậc hai math.isqrt(n) thay vì duyệt hết tới n-1?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_033_28Tech_Ly_Thuyet_Do_Phuc_Tap_Thuat_Toan_Big_O"
+    ],
+    "gold_section_title": "00 EXAMPLE",
+    "gold_evidence": "**Code sau có độ phức tạp là O(nlogn), trong đó độ phức tạp của hàm nguyên tố là O(sqrt(n))**\n\n```python\nimport math\n#0(n)\ndef ngto1(n):\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return n > 1\n\n#0(sqrt(n))\ndef ngto2(n):\n    for i in range(2, math.isqrt(n) + 1):\n        if n % i == 0:\n            return False\n    return n > 1\n```",
+    "gold_key_facts": [
+      "Vòng lặp 2..n có độ phức tạp tuyến tính O(n)",
+      "Rút gọn cận trên thành math.isqrt(n) + 1 giảm xuống O(sqrt(n))"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.125
+    }
+  },
+  {
+    "id": "nckh_q_063",
+    "query": "Khi giải bài toán tính tổng 1 đến n bằng đệ quy với giới hạn n <= 1000, cần lưu ý ràng buộc gì?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PDF_040_28Tech_Contest04_Ky_Thuat_De_Quy_Quay_Lui"
+    ],
+    "gold_section_title": "[Đệ Quy]. Bài 1. Tính tổng 1.",
+    "gold_evidence": "## [Đệ Quy]. Bài 1. Tính tổng 1.\n\n```txt\nProblem\tSubmissions\tLeaderboard\tDiscussions\n\nTính tổng hàm S(n) = 1 + 2 + 3 + 4 + .. + n bằng đệ quy. Nếu bạn chưa biết thì S(n) có thể tính nhanh bằng công thức S(n) = n * (n + 1) / 2\n\nInput Format\n\nSố nguyên dương n.\n\nConstraints\n\n0≤n≤1000; Chủ ý các bạn phải code bằng đệ quy nhé.\n\nOutput Format\n\nIn ra S(n).\n\nSample Input 0\n\n773\n\nSample Output 0\n\n299151\n```",
+    "gold_key_facts": [
+      "Yêu cầu cài đặt hàm đệ quy thay vì chỉ dùng công thức n*(n+1)/2",
+      "Kiểm tra miền giá trị đầu vào 0 <= n <= 1000"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1667
+    }
+  },
+  {
+    "id": "nckh_q_064",
+    "query": "Khi hàm nhận tham số mặc định số lần lặp là 1 và thực hiện phép nhân chuỗi, kết quả xuất ra cho lệnh gọi thiếu tham số là gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PDF_055_NIIE_Bai_Tap_Thuc_Hanh_Python_Lop_4"
+    ],
+    "gold_section_title": "General",
+    "gold_evidence": "| 7. Output cua chuong trinh duoi day la gi? |\n| --- |\n| def say(message, times = 1): print(message * times)say('Hello')say('World', 5) |\n| (a) Hello WorldWorldWorldWorld(b) Hello |\n| (c) Hello World,World,World,World,World(d) Hello HelloHelloHelloHello |",
+    "gold_key_facts": [
+      "Gọi say('Hello') dùng giá trị mặc định times=1 nên in 1 lần",
+      "Gọi say('World', 5) nhân chuỗi 5 lần liên tiếp không dấu cách"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0204
+    }
+  },
+  {
+    "id": "nckh_q_065",
+    "query": "So với các ngôn ngữ truyền thống như Pascal hay C, Python mang lại lợi thế gì về cú pháp cho người mới học?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_001_Cai_Dat_Moi_Truong_Python_Pycharm"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "## Nội dung Giáo trình & Kiến thức Chuyên môn\n\n1\nGiới thiệu\nPython là một ngôn ngữlập trình cấp cao và dễtiếp cận hơn đối với những người\nmới bắt đầu học ngôn ngữlập trình. Nếu so sánh Python với các ngôn ngữtruyền\nthống như Pascal hay C thì mức độphức tạp của Python là thấp hơn. Một sốưu\nđiểm của ngôn ngữlập trình Python có thểkểra như sau:\n• Python có cú pháp rất đơn giản. Nó dễđọc và viết hơn rất nhiều khi so sánh\nvới những ngôn ngữlập trình khác như Pascal hay C. Mặc dù đôi lúc sựđơn\ngiản này có thểgây ra một sốphiền phức trong việc quản lý chương trình.\nTuy nhiên Python làm cho việc lập trình trởđơn giản hơn, đặc biệt là các",
+    "gold_key_facts": [
+      "Ngôn ngữ bậc cao có mức độ phức tạp thấp hơn Pascal/C",
+      "Cú pháp gọn, dễ đọc viết dù đôi lúc gây phiền khi quản lý dự án lớn"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.172
+    }
+  },
+  {
+    "id": "nckh_q_066",
+    "query": "Trong IDE lập trình, cần vào mục nào của Settings để tăng kích thước phông chữ giúp dễ quan sát mã nguồn?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_002_Cu_Phap_Co_Ban_Khai_Bao_Bien_Toan_Tu"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "Trong trường hợp muốn thay đổi kích thước của trình soạn thảo, đểviệc lập trình\nđược dễnhìn, từgiao diện Settings ởHình 1.27, chúng ta chọn tiếp qua Editor, và\n\nchọn Font và thay đổi thông sốSize của nó, như minh họa ởHình 1.28 là 30.\nHình 1.28: Thay đổi kích thước chữkhi lập trình",
+    "gold_key_facts": [
+      "Mở giao diện Settings rồi chọn mục Editor -> Font",
+      "Điều chỉnh tham số Size (ví dụ lên 30)"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.125
+    }
+  },
+  {
+    "id": "nckh_q_067",
+    "query": "Khi cộng một biến int giá trị 5 với một biến float giá trị 5.0 thì kết quả thu được mang kiểu gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_003_Toan_Tu_So_Hoc_Logic_Bieu_Thuc"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "The Dariu Foundation\n\n7. Cho đoạn code như sau:\n1 a = 5\n2 b = 5.0\n3 c = a + b\nHãy cho biết kết quảvà kiểu dữliệu của biến c là gì:\nA. c = 10.0, kiểu float\nB. c = 10, kiểu int\nC. Báo lỗi do không thểcộng hai sốkhác kiểu\nĐáp án",
+    "gold_key_facts": [
+      "Python tự động ép kiểu mở rộng khi cộng int và float",
+      "Kết quả c = 10.0 thuộc kiểu số thực float"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.16
+    }
+  },
+  {
+    "id": "nckh_q_068",
+    "query": "Trong chuỗi câu lệnh rẽ nhánh if/elif kiểm tra phần tử dictionary, chương trình sẽ xử lý theo nhánh nào khi có điều kiện thỏa sớm?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_004_Cau_Truc_Dieu_Kien_If_Elif_Else"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "The Dariu Foundation\n\n5. Đoạn code sau có lỗi hay không?\n1 d = {’a’: 0, ’b’: 1, ’c’: 0}\n2 if d[’a’] > 0:\n3\nprint(’ok’)\n4 elif d[’b’] > 0:\n5\nprint(’ok’)\n6 elif d[’c’] > 0:\n7\nprint(’ok’)\n8 elif d[’d’] > 0:\n9\nprint(’ok’)\n10 else:\n11\nprint(’not ok’)\nA. Không có lỗi\nB. Có lỗi\n6. Đoạn lệnh nào dưới đây sẽthực thi thành công, giảsửx và y đã được khởi tạo\ntừtrước?\nA.",
+    "gold_key_facts": [
+      "Kiểm tra từ trên xuống: d['a'] > 0 sai nên xuống elif d['b'] > 0",
+      "Nhánh elif d['b'] > 0 đúng sẽ thực thi trước khi chạm tới khóa thiếu 'd'"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0725
+    }
+  },
+  {
+    "id": "nckh_q_069",
+    "query": "Cách lấy số hàng, số cột của mảng 2 chiều bằng len() để duyệt và đếm các số lẻ trong ma trận là gì?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_006_Vong_Lap_While_Va_Dieu_Khien_Lap"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "The Dariu Foundation\n\n9 print(\"So phan tu chan la: \", chan)\nChương trình 6.6: Đáp án gợi ý cho bài 2\n3. Viết chương trình đếm sốlượng sốlẻtrong mảng 2 chiều. Mảng được nhập cố\nđịnh ởđầu chương trình.\n1 a = [[1, 2, 3], [4, 5, 6]]\n2 ROW = len(a)\n3 COL = len(a[0])\n4 le = 0\n5 for i in range(0, ROW):",
+    "gold_key_facts": [
+      "ROW = len(a) lấy số hàng và COL = len(a[0]) lấy số cột",
+      "Dùng hai vòng lặp lồng nhau duyệt từng phần tử để đếm số lẻ"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.0806
+    }
+  },
+  {
+    "id": "nckh_q_070",
+    "query": "Khi điều kiện dừng là count <= 6 với khởi tạo bằng 0, vòng lặp chạy bao nhiêu lần và lệnh print sau vòng lặp in mấy lần?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_007_Chuoi_Ky_Tu_Va_Cac_Phuong_Thuc_String"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "1 Luot dem: 0\n2 Luot dem: 1\n3 Luot dem: 2\n4 Luot dem: 3\n5 Luot dem: 4\n6 Luot dem: 5\n7 Luot dem: 6\n8 Good bye!\nDòng Good bye! không bịlặp bởi vì nó nằm ngoài vòng lặp, còn lượt đếm sẽbịlặp\n7 lân biến count có giá trịban đầu là 0 (count = 0), sau mỗi vòng lặp nó tăng lên 1\nđơn vị(count = count + 1) và điều kiện dừng vòng lặp là count bé hơn hoặc bằng 6\n(count <= 6).",
+    "gold_key_facts": [
+      "Biến count tăng 1 mỗi vòng từ 0 đến 6 nên chạy đúng 7 lượt",
+      "Câu lệnh Good bye! nằm ngoài vòng lặp nên chỉ in đúng 1 lần"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1967
+    }
+  },
+  {
+    "id": "nckh_q_071",
+    "query": "Khi đọc dãy số từ tệp text bằng .readline().split(), lỗi phổ biến nào dễ xảy ra lúc ép int nếu tệp có dòng trống hoặc Enter?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_008_Danh_Sach_List_Va_Bo_Gia_Tri_Tuple"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "The Dariu Foundation\n\n1 file = open(\"test.txt\", \"r\")\n2 a = []\n3 data = file.readline ().split ()\n4 for i in data:\n5\ntemp = int(i)\n6\na.append(temp)\n7 print(a)\n8 file.close ()\nChương trình 8.5: Đọc mảng không có thông tin vềsốphần tử\nSau khi dùng toán tửsplit(), bản thân biến data đã là mảng 1 chiều. Tuy nhiên, các\nphần tửcủa nó đang là chuỗi ký tự. Vòng lặp for tiếp theo chỉđơn giản là chuyển\ntừkiểu ký tựsang kiểu sốnguyên, rồi nối vào mảng a của chúng ta. Một lỗi quan\ntrọng mà người dùng có thểgặp phải, là tựnhấn thêm ký tựEnter vào file text.\nĐiều này làm cho việc ép kiểu sang sốnguyên sẽxảy ra lỗi.\nThông qua ví dụnày, chúng tôi cũng muốn trình bày một cách khác đểdùng vòng",
+    "gold_key_facts": [
+      "split() tách dòng văn bản thành mảng các chuỗi ký tự",
+      "Ép kiểu int() từng phần tử dễ gặp lỗi khi người dùng nhấn thêm Enter trong file"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0902
+    }
+  },
+  {
+    "id": "nckh_q_072",
+    "query": "Tác dụng của câu lệnh return không kèm giá trị và từ khóa pass khi khai báo thân hàm trống là gì?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_009_Dinh_Nghia_Ham_Tham_So_Va_De_Quy"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "giá trị) thì Python sẽchấm dừng quá trình chạy hàm. Ví dụ:\n1 def hello ():\n2\nprint(\"Hello!\")\n3\nreturn\n4\nprint(\"Nice to meet you!\")\n5\n6 hello () # Hien thi: Hello!\nTrong đoạn code trên khi gọi hàm hello() thì chỉcó câu lệnh print(\"Hello!\") đầu\ntiên được chạy.\n3.3\nCâu lệnh pass\nHàm tựđịnh nghĩa không thểbịbỏtrống (tức là không thểkhông có hàm), tuy\nnhiên vì một sốlý do nào đó mà hàm tựđịnh nghĩa không có nội dung. Thì câu\nlệnh pass sẽgiúp cho việc định nghĩa hàm không bịlỗi. Ví dụ:",
+    "gold_key_facts": [
+      "return không giá trị lập tức kết thúc hàm và bỏ qua lệnh phía sau",
+      "pass giúp định nghĩa hàm chưa có nội dung mà không bị lỗi cú pháp"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1299
+    }
+  },
+  {
+    "id": "nckh_q_073",
+    "query": "Khi gõ pip install wheel để chuẩn bị môi trường cài gói nhị phân, cần điều kiện gì để lệnh tải gói thành công?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_011_Thao_Tac_Tep_Tin_Va_Xu_Ly_Ngoai_Le"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "Từđây, bạn gõ vào dòng lệnh pip install wheel rồi nhấn Enter. Bạn cũng cần phải\nkết nối mạng đểchương trình có thểtải thư viện vềtrước khi cài đặt. Trong trường",
+    "gold_key_facts": [
+      "Chạy pip install wheel từ dòng lệnh",
+      "Yêu cầu máy có kết nối mạng ổn định để tải gói về"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.2093
+    }
+  },
+  {
+    "id": "nckh_q_074",
+    "query": "Khi sử dụng thư viện nhận dạng giọng nói trong Python, tên gói lúc pip install khác gì với tên module lúc import?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_012_Lap_Trinh_Huong_Doi_Tuong_OOP_Co_Ban"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "The Dariu Foundation\n\n3\nHiện thực chương trình\nĐểhiện thực chức năng nhận diện giọng nói, chúng ta cần những dòng lệnh căn\n\nbản sau đây:\n1 import\nspeech_recognition\n2\n3 voice = speech_recognition.Recognizer ()\n4 with\nspeech_recognition.Microphone () as mic:\n5\nprint(\"I am listenning ...\")\n6\naudio = voice.listen(mic)\n7 input_text = voice.recognize_google(audio)\n8 print(input_text)\nChương trình 12.1: Chương trình chuyển từchữsang giọng nói\nỞdòng đầu tiên, chúng ta đang thêm thư viện vào chương trình. Bạn hãy lưu ý tên\nthư viện lúc import, có thêm dấu gạch dưới(import speech_recognition), khác với\ntên dính liền lúc cài đặt thư viện (pip install speechrecognition). Dòng tiếp theo",
+    "gold_key_facts": [
+      "Cài đặt qua pip install speechrecognition (viết liền) nhưng import speech_recognition (có gạch dưới)",
+      "Dùng Recognizer và Microphone làm context manager để thu audio và gọi recognize_google"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1348
+    }
+  },
+  {
+    "id": "nckh_q_075",
+    "query": "Làm sao lấy chuỗi ngày tháng hiện tại bằng strftime và thu âm từ micro qua thư viện speech_recognition?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_013_Xay_Dung_Ung_Dung_Tro_Ly_Ao"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "5 today = date.today ()\n6 strTextToday = today.strftime(\"%B %d, %Y\")\n7\n8 voice = speech_recognition.Recognizer ()\n9 with\nspeech_recognition.Microphone () as mic:\n10\nprint(\"I am listenning ...\")\n11\naudio = voice.listen(mic)",
+    "gold_key_facts": [
+      "Gọi date.today().strftime('%B %d, %Y') để định dạng ngày",
+      "Mở Microphone bằng khối with và gọi voice.listen(mic)"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0455
+    }
+  },
+  {
+    "id": "nckh_q_076",
+    "query": "Vì sao độ dài danh sách thay đổi khác nhau giữa việc append một list con bốn phần tử với phép ghép cộng hai mảng?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_016_Thao_Tac_Mang_Hai_Chieu_Ma_Tran"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "min1 = a[i]\n21\nif a[i] > max1:\n22\nmax1 = a[i]\n23\n24 print(tong , chan , le , max1 , min1)\nChương trình 5.11: Đáp án gợi ý cho Bài 6\n\nThe Dariu Foundation\n\n6\nCâu hỏi ôn tập\n1. Kết quảcủa đoạn lệnh sau là gì?\n1 numbers = [1, 2, 3, 4]\n2 numbers.append ([5 ,6 ,7 ,8])\n3 print(len(numbers))\nA. 4\nB. 5\nC. 8\nD. Báo lỗi\n2. Kết quảcủa đoạn lệnh sau là gì?\n1 list1 = [1, 2, 3, 4]\n2 list2 = [5, 6, 7, 8]\n3 print(len(list1 + list2))\nA. 2\nB. 4\nC. 8\nD. Báo lỗi\n3. Kết quảcủa đoạn lệnh sau là gì?\n1 list1 = [1, 2, 3, 4]\n2 print(list1 [4])\nA. 3\nB. 4\nC. 1\nD. Báo lỗi\n4. Kết quảcủa đoạn lệnh sau là gì?\n1 x = sum(range (5))\n2 print(x)\nA. 4\nB. 5\nC. 10\nD. 15\nHướng dẫn lập trình Python cơ bản",
+    "gold_key_facts": [
+      "append([5,6,7,8]) chèn cả list con làm 1 phần tử nên len tăng thêm 1 (thành 5)",
+      "Toán tử + ghép phẳng các phần tử (len=8), còn truy cập chỉ số bằng độ dài gây lỗi"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0112
+    }
+  },
+  {
+    "id": "nckh_q_077",
+    "query": "Vì sao sau khi dùng .readline().split() để đọc dãy số từ file văn bản, người dùng vẫn phải duyệt vòng lặp ép kiểu từng phần tử?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_017_Giai_Thuat_Sap_Xep_Co_Ban_Bubble_Sort"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "## Nội dung Giáo trình & Kiến thức Chuyên môn\n\n1 file = open(\"test.txt\", \"r\")\n2 a = []\n3 data = file.readline ().split ()\n4 for i in data:\n5\ntemp = int(i)\n6\na.append(temp)\n7 print(a)\n8 file.close ()\nChương trình 8.5: Đọc mảng không có thông tin vềsốphần tử\nSau khi dùng toán tửsplit(), bản thân biến data đã là mảng 1 chiều. Tuy nhiên, các\nphần tửcủa nó đang là chuỗi ký tự. Vòng lặp for tiếp theo chỉđơn giản là chuyển\ntừkiểu ký tựsang kiểu sốnguyên, rồi nối vào mảng a của chúng ta. Một lỗi quan\ntrọng mà người dùng có thểgặp phải, là tựnhấn thêm ký tựEnter vào file text.\nĐiều này làm cho việc ép kiểu sang sốnguyên sẽxảy ra lỗi.",
+    "gold_key_facts": [
+      "Kết quả từ split() mới chỉ là danh sách các chuỗi ký tự",
+      "Cần vòng for chuyển từng chuỗi sang int và cẩn thận ký tự Enter thừa gây lỗi ép kiểu"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.1441
+    }
+  },
+  {
+    "id": "nckh_q_078",
+    "query": "Hai phương thức .add() và .remove() thao tác lên tập hợp set có đặc điểm gì cần lưu ý?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_019_Ung_Dung_Tu_Dien_Dem_Tan_Suat_Tu"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "Python hỗtrợrất nhiều các phương thức đểthực hiện thao tác thay đổi tập hợp và\nchú ý là kết quảcó thểkhác đi do tập hợp không sắp xếp các phần tửtheo một trật\ntựnào cả.\n• add(): Phương thức sửdụng đểthêm một phần tửvào tập hợp.\n• remove(): Loại bỏmột phần tửtrong tập hợp và báo lỗi nếu phần tửđó không\ntồn tại.\nHướng dẫn lập trình Python cơ bản",
+    "gold_key_facts": [
+      "Set không đảm bảo thứ tự các phần tử sau khi biến đổi",
+      "add() thêm phần tử mới còn remove() xóa phần tử và báo lỗi nếu không tồn tại"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1639
+    }
+  },
+  {
+    "id": "nckh_q_079",
+    "query": "Các bước khởi tạo công cụ chuyển văn bản thành giọng nói ngoại tuyến pyttsx3 để đọc lại câu phản hồi là gì?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_020_Ky_Thuat_Dong_Goi_Va_Trien_Khai_Du_An"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "input_text = \"I do not understand\"\n13 print(input_text)\n14\n15 engine = pyttsx3.init ()\n16 engine.say(\"I hear \" + input_text)\n17 engine.runAndWait ()\nChương trình 12.2: Nhận diện giọng nói và phát âm lại\nTrong chương trình ởtrên, chúng ta sẽcho máy tính nói lại những gì mà chúng ta\nvừa nói. Đây là một cách rất hiệu quảđểkiểm tra quá trình xửlý đầu vào (input) và\nHướng dẫn lập trình Python cơ bản",
+    "gold_key_facts": [
+      "Khởi tạo engine qua pyttsx3.init()",
+      "Gọi engine.say(...) đưa văn bản vào hàng đợi rồi engine.runAndWait() để phát"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0933
+    }
+  },
+  {
+    "id": "nckh_q_080",
+    "query": "Làm sao phối hợp set, dictionary, tuple và list để xử lý văn bản và lưu trữ bảng điểm lớp học?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_044_Toan_Tu_Logic_Bang_Chan_Tri_Thu_Tu_Uu_Tien"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "## Nội dung Giáo trình & Kiến thức Chuyên môn\n\nCHƯƠNG 2. KIỂU DỮLIỆU TUẦN TỰ\nBài tập 8: Bài tập nâng cao\n1. Viết chương trình đọc một đoạn văn bản, tách các từvà sửdụng set đểđếm sốtừ\nkhác nhau.\n2. Sửdụng dictionary đểthống kê tần suất xuất hiện của từng ký tựtrong một chuỗi.\n3. Kết hợp tuple, list và dictionary đểxây dựng cấu trúc dữliệu lưu trữbảng điểm của\nmột lớp học.\n22",
+    "gold_key_facts": [
+      "Dùng set để đếm số từ phân biệt trong đoạn văn bản",
+      "Dùng dictionary đếm tần suất ký tự và kết hợp list/tuple lưu bảng điểm"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.169
+    }
+  },
+  {
+    "id": "nckh_q_081",
+    "query": "Python dùng quy tắc trình bày nào để phân biệt khối lệnh thuộc về một nhánh điều kiện?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_045_Dieu_Khien_Re_Nhanh_Long_Nhau_Ky_Thuat"
+    ],
+    "gold_section_title": "khối lệnh được thực thi nếu điều kiện đúng",
+    "gold_evidence": "# khối lệnh được thực thi nếu điều kiện đúng\nTrong Python, khối lệnh được xác định bằng thụt đầu dòng (indentation), thường là 4\ndấu cách. Đây là đặc điểm quan trọng và bắt buộc của ngôn ngữPython.\nb, Ví dụminh họa\nx = 10",
+    "gold_key_facts": [
+      "Xác định thân khối lệnh bằng mức thụt đầu dòng (indentation)",
+      "Thông thường thụt 4 khoảng trắng và là quy tắc cú pháp bắt buộc"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0943
+    }
+  },
+  {
+    "id": "nckh_q_082",
+    "query": "Cấu trúc kiểm tra điều kiện lồng nhau hoạt động thế nào khi xác thực tài khoản rồi mới kiểm tra mật khẩu?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_046_Vong_Lap_For_While_Va_Bay_Vo_Tan"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "## Nội dung Giáo trình & Kiến thức Chuyên môn\n\nCHƯƠNG 4. ĐIỀU KHIỂN LUỒNG VÀ CÂU LỆNH ĐIỀU KIỆN TRONG PYTHON\nchương trình khó đọc và dễgây lỗi logic.\nc, Ví dụkiểm tra quyền truy cập hệthống\nusername = \"admin\"\npassword = \"123456\"\nif username == \"admin\":\nif password == \"123456\":\nprint(\"Dang nhap thanh cong\")\nelse:\nprint(\"Sai mat khau\")\nelse:\nprint(\"Nguoi dung khong ton tai\")\nKết quảhiển thị:\nDang nhap thanh cong\nTrong ví dụnày, việc kiểm tra mật khẩu chỉđược thực hiện khi tên người dùng hợp lệ.\nĐiều này phản ánh đúng logic xửlý trong các hệthống thực tế.\nd, Ví dụphân loại tín hiệu đo\nsignal = 4.2\nif signal >= 0:\nif signal < 1:\nprint(\"Tin hieu rat yeu\")\nelif signal < 3:\nprint(\"Tin hieu yeu\")",
+    "gold_key_facts": [
+      "Chỉ kiểm tra mật khẩu ở if bên trong khi tên đăng nhập ở if ngoài hợp lệ",
+      "Dùng chuỗi if/elif phân tầng ngưỡng giá trị tín hiệu liên tiếp"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.0777
+    }
+  },
+  {
+    "id": "nckh_q_083",
+    "query": "Tại sao việc tách chương trình thành các hàm tự định nghĩa bằng từ khóa def lại quan trọng trong lập trình kỹ thuật?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_047_Cau_Truc_List_Tuple_Dict_Ky_Thuat"
+    ],
+    "gold_section_title": "đoạn mã xửlý khi lỗi xảy ra",
+    "gold_evidence": "trình thành các khối chức năng độc lập, dễhiểu và dễtái sửdụng.\n4.10.1\nKhái niệm vềhàm\nHàm (function) là một khối mã được thiết kếđểthực hiện một nhiệm vụcụthể. Một\nkhi đã được định nghĩa, hàm có thểđược gọi nhiều lần ởcác vịtrí khác nhau trong chương\ntrình. Việc sửdụng hàm giúp chương trình:\n• Tránh lặp lại mã nguồn\n• Dễbảo trì và mởrộng\n• Tăng tính rõ ràng vềmặt logic\nTrong lập trình kỹthuật, hàm thường được dùng đểmô tảcác phép tính, mô hình toán\nhọc, xửlý dữliệu đo hoặc các thao tác điều khiển.\n4.10.2\nĐịnh nghĩa và gọi hàm\na, Cú pháp định nghĩa hàm\nTrong Python, hàm được định nghĩa bằng từkhóa def.\ndef say_hello():\nprint(\"Xin chao Python\")\n60",
+    "gold_key_facts": [
+      "Giúp tái sử dụng khối mã, tránh lặp lại code và dễ bảo trì mở rộng",
+      "Dùng từ khóa def để đóng gói mô hình toán học hoặc thao tác xử lý dữ liệu"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 3,
+      "lexical_jaccard": 0.13
+    }
+  },
+  {
+    "id": "nckh_q_084",
+    "query": "Cách tính tích phân số bằng hàm np.trapz trên lưới điểm np.linspace và đánh giá sai số theo số điểm chia n là gì?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_053_NumPy_Cac_Phep_Toan_Ma_Tran_Dai_So"
+    ],
+    "gold_section_title": "So sánh với sốđiểm khác nhau",
+    "gold_evidence": "# So sánh với sốđiểm khác nhau\nfor n in [10, 100, 1000, 10000]:\nx = np.linspace(0, 1, n)\ny = f(x)\nresult = np.trapz(y, x)\nerror = abs(result - 1/3)\nprint(f\"n={n:5d}: {result:.10f}, sai so: {error:.2e}\")\n6.6.5\nXửlý ma trận hình ảnh\nMặc dù xửlý ảnh thường dùng OpenCV hoặc PIL, NumPy vẫn là nền tảng cho các\nthao tác cơ bản.",
+    "gold_key_facts": [
+      "Sinh n điểm chia đều trên [0, 1] bằng np.linspace rồi tính np.trapz(y, x)",
+      "So sánh trị tuyệt đối chênh lệch với nghiệm đúng 1/3 khi tăng n"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0845
+    }
+  },
+  {
+    "id": "nckh_q_085",
+    "query": "Vì sao lập trình viên tính toán khoa học cần nắm rõ cách biểu diễn bộ nhớ và miền giá trị của kiểu dữ liệu cơ bản?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_060_Kiem_Thu_Do_Chinh_Xac_So_Hoc_Dau_Phay_Dong"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "CHƯƠNG 1. BIẾN, CÁC KIỂU DỮLIỆU VÀ TOÁN TỬCƠ BẢN TRONG PYTHON\nvới từkhóa và tuân thủđầy đủcác quy tắc đặt tên.\nViệc hiểu rõ các cách đặt tên biến sai không chỉgiúp tránh lỗi cú pháp mà còn hình\nthành thói quen lập trình đúng đắn, đặc biệt quan trọng trong các dựán kỹthuật và nghiên\ncứu có quy mô lớn.\n1.3\nCác kiểu dữliệu cơ bản trong Python và đặc điểm bộnhớ\nTrong quá trình lập trình, ngoài việc hiểu ý nghĩa logic của dữliệu, người lập trình kỹ\nthuật cần quan tâm đến cách dữliệu được lưu trữtrong bộnhớvà phạm vi biểu diễn của\nchúng. Điều này đặc biệt quan trọng khi xửlý dữliệu lớn, tính toán khoa học hoặc các bài",
+    "gold_key_facts": [
+      "Ngoài logic, cần biết cách dữ liệu lưu trong bộ nhớ và phạm vi biểu diễn",
+      "Ảnh hưởng trực tiếp tới xử lý dữ liệu lớn và bài toán khoa học"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1633
+    }
+  },
+  {
+    "id": "nckh_q_086",
+    "query": "Phương thức list.index(obj) trả về kết quả thế nào khi tìm thấy hoặc vắng mặt phần tử, còn list.reverse() hoạt động ra sao?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_063_Cac_Thao_Tac_Xu_Ly_Chuoi_Co_Ban"
+    ],
+    "gold_section_title": "handle this",
+    "gold_evidence": "mảng, có thể dùng phương thức list.index(obj) . Nếu\ntìm thấy sẽ trả về index của phần tử đầu tiên tìm thấy. Nếu\nkhông tìm thấy sẽ quăng Exception. Ví dụ:\naList = [123, 'xyz', 'zara', 'abc'];\nprint \"Index for xyz : \", aList.index('xyz')\nprint \"Index for zara : \", aList.index('zara')\nKhi chạy sẽ hiển thị kết quả:\nIndex for xyz :  1\nIndex for zara :  2\n2.7.8. Đảo ngược giá trị của mảng\nĐể đảo ngược thứ tự các giá trị của một mảng, sử dụng\nphương thức list.reverse() . Phương thức này không trả\nvề kết quả mà thay đổi trực tiếp mảng list . Ví dụ:",
+    "gold_key_facts": [
+      "index(obj) trả về vị trí xuất hiện đầu tiên hoặc ném Exception nếu không có",
+      "reverse() đảo thứ tự trực tiếp trên list gốc và không trả về giá trị"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 5,
+      "lexical_jaccard": 0.2143
+    }
+  },
+  {
+    "id": "nckh_q_087",
+    "query": "Làm thế nào đóng gói các hàm tính toán cộng trừ nhân thành module riêng và gọi sử dụng ở file Python khác?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "code",
+    "expected_doc_ids": [
+      "VI_PY_064_Danh_Sach_List_Them_Sua_Xoa"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "```python\ndef cong(a, b):\nreturn a + b\n\n    def tru(a, b):\nreturn a - b\n\n    def nhan(a, b):\nreturn a * b\n```\n\nSau đó, tạo một file có tên myexample.py , trong cùng thư\nmục với file mymath.py vừa tạo ở trên, có nội dung như\nsau:\nimport mymath",
+    "gold_key_facts": [
+      "Lưu các hàm cong, tru, nhan vào file mymath.py",
+      "Đặt file myexample.py cùng thư mục và dùng lệnh import mymath"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.06
+    }
+  },
+  {
+    "id": "nckh_q_088",
+    "query": "Làm sao để lớp con dog kế thừa từ lớp cha animal và ghi đè lại hành vi phương thức run()?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_065_Re_Nhanh_Dieu_Kien_If_Else_Co_Ban"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "## Nội dung Giáo trình & Kiến thức Chuyên môn\n\nname = ''\n    age = 0\n\n```python\ndef __init__(self, name = '', age = 0):\n    self.name = name\n    self.age = age\ndef show(self):\n    print 'My name is ', self.name\ndef run(self):\n    print 'Animal is running...'\ndef go(self):\n    print 'Animal is going...'\n\n    class dog(animal):\ndef run(self):\n    print 'Dog is running...'\n\n```",
+    "gold_key_facts": [
+      "Khai báo class dog(animal) để kế thừa phương thức lớp cha",
+      "Định nghĩa lại phương thức run(self) trong dog để ghi đè hành vi"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0952
+    }
+  },
+  {
+    "id": "nckh_q_089",
+    "query": "Thư viện nào cần cài đặt qua pip để kết nối tới cơ sở dữ liệu MySQL trong Python?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_067_Tu_Dien_Dictionary_Key_Value_Co_Ban"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "Chương 9. Kết nối MySQL\nMySQL là một hệ cơ sở dữ liệu quan hệ phổ biến nhất hiện\nnay. Rất nhiều ngôn ngữ có thể kết nối đến MySQL và\nPython cũng không ngoại lệ.\nMặc định Python không có thư viện để kết nối đến MySQL\nserver. Trong phần này, để kết nối đến MySQL Server từ\nPython, chúng ta sẽ sử dụng module MySQLdb\n9.1. Cài đặt MySQLdb\nCài đặt thông qua pip như sau:\n$ sudo pip install MySQL-python\nTham khảo thêm tại: https://pypi.python.org/pypi/MySQL-\npython/1.2.5\nKhai báo module MySQLdb là có thể sử dụng.",
+    "gold_key_facts": [
+      "Python không tích hợp sẵn driver MySQL nên cần module MySQLdb",
+      "Cài đặt thông qua lệnh pip install MySQL-python rồi import MySQLdb"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.2222
+    }
+  },
+  {
+    "id": "nckh_q_090",
+    "query": "Mục đích của hệ thống Redis trong ứng dụng Python và cách cài thư viện giao tiếp redis-py là gì?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_068_Viet_Ham_Tai_Su_Dung_Ma_Nguon"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "## Nội dung Giáo trình & Kiến thức Chuyên môn\n\nChương 10. Kết nối Redis\nRedis là một memory cache server hỗ trợ persistant data\nthông dụng nhất hiện nay. Nội dung chương này sẽ hướng\ndẫn bạn kết nối đến một Redis server (đã được cài đặt\nsẵn) thông qua thư viện redis-py.\n10.1. Cài đặt\nCó thể xem thêm về hướng dẫn cài đặt thư viện này tại\nhttps://github.com/andymccurdy/redis-py\nĐơn giản cài thông qua pip là:\n\\$ sudo pip install redis\n10.2 Kết nối đến Redis\nĐể kết nối đến Redis server thì bạn có thể xem ví dụ sau:",
+    "gold_key_facts": [
+      "Redis là memory cache server có hỗ trợ lưu bền vững dữ liệu (persistent)",
+      "Cài client thông qua lệnh pip install redis để kết nối từ Python"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0909
+    }
+  },
+  {
+    "id": "nckh_q_091",
+    "query": "Trong lớp Diem biểu diễn tọa độ 2D, công thức tính khoảng cách tới gốc O và tới một điểm khác được cài đặt thế nào?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_06_Python_Lap_Trinh_Huong_Doi_Tuong_OOP"
+    ],
+    "gold_section_title": "diem.py",
+    "gold_evidence": "## diem.py\n\n```python\nfrom math import *\n\nclass Diem:\n    x = 0\n    y = 0\n\n    def dat_vi_tri(self, x, y):\n        self.x = x\n        self.y = y\n\n    def khoang_cach_tu_tam_o(self):\n        return sqrt(self.x * self.x + self.y * self.y)\n\n    def khoang_cach(self, other):\n        dx = self.x - other.x\n        dy = self.y - other.y\n        return sqrt(dx * dx + dy * dy)\n```",
+    "gold_key_facts": [
+      "Hàm dat_vi_tri(self, x, y) cập nhật tọa độ self.x và self.y",
+      "Dùng sqrt(dx*dx + dy*dy) trong khoang_cach(self, other)"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0227
+    }
+  },
+  {
+    "id": "nckh_q_092",
+    "query": "Hai hàm nào trong module json thực hiện chuyển đổi qua lại giữa chuỗi JSON và dictionary Python?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_07_Python_Thao_Tac_Xu_Ly_Tep_Tin_JSON"
+    ],
+    "gold_section_title": "Python and JSON",
+    "gold_evidence": "## Python and JSON\n\n• import json\n\n```python\n• JSON to Python\njsonData = '{\"name\": \"Hien Luong\", \"age\": 18}\"\njsonToPython = json.loads(jsonData)\n\n• Python to JSON\npythonDictionary = {\n    'name':'Hien', 'age':40, 'isEmployed':True\n}\ndictionaryToJson =\njson.dumps(pythonDictionary)\n```",
+    "gold_key_facts": [
+      "json.loads(jsonData) giải mã chuỗi JSON thành đối tượng Python",
+      "json.dumps(pythonDictionary) tuần tự hóa dict ngược lại thành chuỗi JSON"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0588
+    }
+  },
+  {
+    "id": "nckh_q_093",
+    "query": "Vòng lặp huấn luyện Perceptron trong phương thức fit(self, X, y) cập nhật trọng số và dừng sớm theo điều kiện nào?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_083_Chuan_Hoa_Du_Lieu_Feature_Scaling"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "def fit(self, X, y):\n8\nself.w = np.zeros(X.shape[1]); self.b = 0.0\n9\nfor _ in range(self.epochs):\n10\nerrors = 0\n11\nfor xi, yi in zip(X, y):\n12\nupdate = self.lr * (yi - self.predict(xi))\n13\nself.w += update * xi\n14\nself.b += update\n15\nerrors += int(update != 0)\n16\nif errors == 0:",
+    "gold_key_facts": [
+      "Khởi tạo w bằng vector 0, lặp qua từng mẫu tính update = lr * (yi - predict(xi))",
+      "Cộng dồn cập nhật vào w, b và kiểm tra errors == 0 sau mỗi epoch"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.0741
+    }
+  },
+  {
+    "id": "nckh_q_094",
+    "query": "Bốn kỹ thuật phổ biến giúp hạn chế hiện tượng quá khớp (overfitting) khi huấn luyện mạng nơ-ron là gì?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_084_Danh_Gia_Do_Chinh_Xac_Mo_Hinh_Phan_Loai"
+    ],
+    "gold_section_title": "[0.5196 0.622 ]",
+    "gold_evidence": "Chống quá khớp\n• Điều chuẩn L2 (weight decay): tham sốalpha trong MLPClassifier.\n• Dropout (Srivastava và cộng sự, 2014): mỗi bước huấn luyện tắt ngẫu nhiên một tỉlệ\nnơ-ron.\n• Dừng sớm (early stopping): theo dõi lỗi validation, dừng khi không còn cải thiện.\n• Tăng cường dữliệu (data augmentation) với ảnh, âm thanh.\n[Chỗchèn hình]\nimages/ch-nn-loss-curve.png\nHình 12.4: Đường cong mất mát huấn luyện và kiểm định theo epoch; điểm dừng sớm tại nơi\nlỗi kiểm định nhỏnhất.",
+    "gold_key_facts": [
+      "Sử dụng điều chuẩn L2 (alpha) và Dropout tắt ngẫu nhiên nơ-ron",
+      "Áp dụng dừng sớm (early stopping) theo validation loss và tăng cường dữ liệu"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.0814
+    }
+  },
+  {
+    "id": "nckh_q_095",
+    "query": "Những thành phần sklearn nào thường ghép trong pipeline nhận dạng chữ số viết tay bằng MLPClassifier?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_085_Truc_Quan_Hoa_Ma_Tran_Nham_Lan_Confusion_Matrix"
+    ],
+    "gold_section_title": "[0 1 1 0] -- mot lop an du de hoc XOR",
+    "gold_evidence": "# [0 1 1 0] -- mot lop an du de hoc XOR\nListing 12.4: Phân lớp chữsốviết tay với MLPClassifier\n1\nfrom sklearn.datasets import load_digits\n2\nfrom sklearn.model_selection import train_test_split , GridSearchCV\n3\nfrom sklearn.pipeline import make_pipeline\n4\nfrom sklearn.preprocessing import StandardScaler\n5\nfrom sklearn.metrics import classification_report\n6\nimport matplotlib.pyplot as plt",
+    "gold_key_facts": [
+      "Tải dữ liệu load_digits và tách tập bằng train_test_split",
+      "Ghép make_pipeline(StandardScaler(), ...) kết hợp GridSearchCV và classification_report"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0755
+    }
+  },
+  {
+    "id": "nckh_q_096",
+    "query": "Trong Python, cần dùng hàm và thư viện nào để lưu DataFrame ra file CSV hoặc thao tác đọc ghi file Excel?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_089_Chuyen_De_JSON_Serialize_Deserialize"
+    ],
+    "gold_section_title": "Write new file",
+    "gold_evidence": "# Write new file\ndf.to_csv('hrdata_modified.csv')\n\nExcel file\n\n26\nWorking excel file with openpyxl\n• There\nare\nmany\nlibraries\nfor\nworking\n(read/write) with Excel file\n• Openpyxl library:\n– pip install openpyxl\n– https://openpyxl.readthedocs.io/en/stable",
+    "gold_key_facts": [
+      "Gọi df.to_csv(...) để ghi dữ liệu dạng CSV",
+      "Cài đặt và sử dụng thư viện openpyxl để xử lý file Excel"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0682
+    }
+  },
+  {
+    "id": "nckh_q_097",
+    "query": "Câu lệnh SQLite nào dùng để bật kiểm tra khóa ngoại và truy vấn danh sách bảng trong cơ sở dữ liệu?",
+    "language": "vi",
+    "category": "code_example",
+    "expected_modality": "hybrid",
+    "expected_doc_ids": [
+      "VI_PY_08_Python_Co_So_Du_Lieu_SQLite"
+    ],
+    "gold_section_title": "SQLite Browser",
+    "gold_evidence": "1 - 2 of 12 >\n\nGo to:\n\n×\n\nSQL Log\n\nShow SQL submitted by\n\nApplication\n\nClear\n\n```sql\nPRAGMA foreign_keys = \"1\";\nPRAGMA encoding\nSELECT type, name, sql, tbl_name FROM sqlite_master;\nSELECT COUNT(*) FROM (SELECT rowid,* FROM `total_members` ORDER BY `rowid` ASC);\nSELECT rowid,* FROM `total_members` ORDER BY `rowid` ASC LIMIT 0, 50000;\n```",
+    "gold_key_facts": [
+      "Chạy PRAGMA foreign_keys = '1' để kích hoạt ràng buộc khóa ngoại",
+      "Truy vấn bảng hệ thống sqlite_master để xem type, name và mã SQL tạo bảng"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 0,
+      "lexical_jaccard": 0.0
+    }
+  },
+  {
+    "id": "nckh_q_098",
+    "query": "Khi cài các thư viện âm thanh khó build trên Windows, trình tự cài gói công cụ trung gian được khuyến nghị là gì?",
+    "language": "vi",
+    "category": "debugging",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_095_Phan_Tich_Loi_TypeError_Va_Cach_Khac_Phuc"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "Từđây, bạn gõ vào dòng lệnh pip install wheel rồi nhấn Enter. Bạn cũng cần phải\nkết nối mạng đểchương trình có thểtải thư viện vềtrước khi cài đặt. Trong trường\nhợp mạng quá kém, quá thời gian cho phép, hệthống cũng sẽtựđộng dừng việc\ncài đặt và bạn cần phải làm lại, cho đến khi nào thấy được dòng chữSuccessfully\ninstalled wheel, như minh họa ởHình 12.1. Ởđây, pip là một công cụđểcài đặt\nthư viện wheel.\nHình 11.5: Cài đặt thành công thư viện wheel.\nBước 2: Tương tự, chúng ta sẽcài đặt tiếp thư viện pipwin bằng công cụpip, với\ncâu lệnh pip install pipwin.\nBước 3: Đểcài đặt thư viện pyaudio, chúng ta không thểcài đặt bằng công cụpip",
+    "gold_key_facts": [
+      "Cài wheel bằng pip install wheel và kiểm tra chữ Successfully installed",
+      "Tiếp tục cài pip install pipwin trước khi cài pyaudio"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 2,
+      "lexical_jaccard": 0.1042
+    }
+  },
+  {
+    "id": "nckh_q_099",
+    "query": "Làm sao khai báo một lớp Student trống chưa có thuộc tính hay phương thức mà Python không báo lỗi cú pháp?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_098_Phan_Tich_Loi_NameError_Va_UnboundLocalError"
+    ],
+    "gold_section_title": "Các thuộc tính và phương thức",
+    "gold_evidence": "# Các thuộc tính và phương thức\npass\nb, Ví dụđịnh nghĩa lớp đơn giản\nHãy bắt đầu với một ví dụđơn giản vềlớp Student đại diện cho sinh viên:\nclass Student:\npass\nLớp Student này chưa có bất kỳthuộc tính hay phương thức nào, nhưng đã là một\nlớp hợp lệtrong Python. Từkhóa pass được sửdụng khi chúng ta muốn định nghĩa một",
+    "gold_key_facts": [
+      "Dùng từ khóa pass làm phần thân giữ chỗ bên trong class Student",
+      "Trình thông dịch coi đó là định nghĩa lớp hợp lệ"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 4,
+      "lexical_jaccard": 0.1864
+    }
+  },
+  {
+    "id": "nckh_q_100",
+    "query": "Những quy tắc nào áp dụng cho khóa (key) và giá trị (value) khi khởi tạo một từ điển dictionary?",
+    "language": "vi",
+    "category": "concept",
+    "expected_modality": "text",
+    "expected_doc_ids": [
+      "VI_PY_100_Phuong_Phap_Su_Pham_Socratic_Dat_Cau_Hoi_Goi_Mo"
+    ],
+    "gold_section_title": "Nội dung Giáo trình & Kiến thức Chuyên môn",
+    "gold_evidence": "Chương trình 10.15: Cách đểkhởi tạo từđiển\nLưu ý:\n• Khóa của từđiển có thểlà chuỗi hoặc số, khóa này là duy nhất ởtừng cấp.\n• Giá trịcủa từđiển có thểsố, chuỗi hoặc các cấu trúc list, tuple, tập hợp hoặc\nthậm chí là một từđiển khác.\nChúng ta có thểtruy xuất đến các phần tửtrong từđiển thông qua các khóa, cụthể\nnhư sau:\nHướng dẫn lập trình Python cơ bản",
+    "gold_key_facts": [
+      "Khóa có thể là chuỗi hoặc số và phải duy nhất ở từng cấp",
+      "Giá trị có thể là số, chuỗi, list, tuple, set hoặc dictionary lồng nhau"
+    ],
+    "anti_leakage_stats": {
+      "max_consecutive_overlap_words": 1,
+      "lexical_jaccard": 0.0563
+    }
+  }
+]

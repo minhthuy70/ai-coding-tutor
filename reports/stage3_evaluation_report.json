@@ -1,0 +1,637 @@
+{
+  "generated_at": "2026-12-04T20:09:21",
+  "dqi_s3": {
+    "overall_dqi_s3": 65.5,
+    "pillars": {
+      "index_completeness_parity_20pct": 100.0,
+      "numerical_health_l2_20pct": 100.0,
+      "hnsw_self_query_isotropy_20pct": 99.85,
+      "runtime_offline_alignment_25pct": 0.1,
+      "multimodal_images_contracts_15pct": 36.67
+    }
+  },
+  "remediation_projection": {
+    "before_dqi_s3": 65.5,
+    "after_dqi_s3": 99.97,
+    "dqi_gain": 34.47
+  },
+  "stage_3_1_collections": {
+    "qwen3_text": {
+      "collection_name": "qwen3_text",
+      "count": 47291,
+      "expected_count": 47291,
+      "count_matches_expected": true,
+      "expected_dim": 1024,
+      "hnsw_space": "cosine",
+      "dim_mismatch_count": 0,
+      "nan_vectors_count": 0,
+      "inf_vectors_count": 0,
+      "zero_norm_vectors_count": 0,
+      "unnormalized_vectors_count": 0,
+      "l2_norm_stats": {
+        "min": 1.0,
+        "p5": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "max": 1.0
+      },
+      "isotropy_sample_size": 400,
+      "isotropy_mean_pairwise_cos": 0.24308,
+      "isotropy_mean_abs_pairwise_cos": 0.2431,
+      "spectral_participation_ratio": 93.4,
+      "spectral_top1_pca_variance_pct": 4.29,
+      "spectral_dims_for_90pct_var": 170,
+      "self_query_checked": 20,
+      "self_query_rank1_exact_rate_pct": 95.0,
+      "self_query_rank1_zero_dist_rate_pct": 100.0,
+      "self_query_top5_or_tie_rate_pct": 100.0,
+      "self_query_latency_p50_ms": 0.81,
+      "self_query_latency_p95_ms": 1.52,
+      "self_query_non_rank1_ties_sample": [
+        {
+          "chunk_id": "EN_PDF_092_Python_3.11_using_c19287",
+          "returned_top1_id": "EN_PDF_068_Python_3.11_c-api_c8558",
+          "top1_dist": -1e-06,
+          "exact_in_top5": true
+        }
+      ],
+      "ann_queries_evaluated": 36,
+      "hnsw_ann_recall_at_5_pct": 100.0,
+      "hnsw_ann_recall_at_10_pct": 99.72,
+      "hnsw_mean_top1_dist_error": 0.0,
+      "roc_auc_signal_vs_null": 1.0,
+      "cohens_d_signal_vs_null": 12.566,
+      "optimal_cos_threshold_f1": 0.3258,
+      "optimal_cos_f1_score": 1.0,
+      "signal_top1_cos_stats": {
+        "min": 0.5101,
+        "p10": 0.6666,
+        "median": 0.7626,
+        "max": 0.856
+      },
+      "null_top1_cos_stats": {
+        "mean": 0.1089,
+        "p95": 0.135,
+        "p99": 0.1412,
+        "max": 0.1414
+      }
+    },
+    "jina_code": {
+      "collection_name": "jina_code",
+      "count": 21654,
+      "expected_count": 21654,
+      "count_matches_expected": true,
+      "expected_dim": 768,
+      "hnsw_space": "cosine",
+      "dim_mismatch_count": 0,
+      "nan_vectors_count": 0,
+      "inf_vectors_count": 0,
+      "zero_norm_vectors_count": 0,
+      "unnormalized_vectors_count": 0,
+      "l2_norm_stats": {
+        "min": 0.999639,
+        "p5": 0.999726,
+        "median": 1.000005,
+        "mean": 1.000001,
+        "max": 1.000372
+      },
+      "isotropy_sample_size": 400,
+      "isotropy_mean_pairwise_cos": 0.18104,
+      "isotropy_mean_abs_pairwise_cos": 0.1827,
+      "spectral_participation_ratio": 64.19,
+      "spectral_top1_pca_variance_pct": 4.3,
+      "spectral_dims_for_90pct_var": 98,
+      "self_query_checked": 20,
+      "self_query_rank1_exact_rate_pct": 75.0,
+      "self_query_rank1_zero_dist_rate_pct": 100.0,
+      "self_query_top5_or_tie_rate_pct": 100.0,
+      "self_query_latency_p50_ms": 0.74,
+      "self_query_latency_p95_ms": 1.13,
+      "self_query_non_rank1_ties_sample": [
+        {
+          "chunk_id": "EN_PDF_154_Python_3.8_howto-instrumentation_c34736",
+          "returned_top1_id": "EN_PDF_078_Python_3.11_howto-instrumentation_c9570",
+          "top1_dist": 1e-06,
+          "exact_in_top5": true
+        },
+        {
+          "chunk_id": "EN_PDF_104_Python_3.10_howto-instrumentation_c21348",
+          "returned_top1_id": "EN_PDF_078_Python_3.11_howto-instrumentation_c9582",
+          "top1_dist": 1e-06,
+          "exact_in_top5": true
+        },
+        {
+          "chunk_id": "EN_PDF_191_Python_3.7_library_c43740",
+          "returned_top1_id": "EN_PDF_140_Python_3.9_library_c31259",
+          "top1_dist": 0.0,
+          "exact_in_top5": true
+        },
+        {
+          "chunk_id": "EN_PDF_123_Python_3.9_faq_c27976",
+          "returned_top1_id": "EN_PDF_120_Python_3.9_c-api_c27432",
+          "top1_dist": 1e-06,
+          "exact_in_top5": false
+        },
+        {
+          "chunk_id": "EN_PDF_193_Python_3.7_tutorial_c41647",
+          "returned_top1_id": "EN_PDF_091_Python_3.11_tutorial_c18759",
+          "top1_dist": 1e-06,
+          "exact_in_top5": true
+        }
+      ],
+      "ann_queries_evaluated": 36,
+      "hnsw_ann_recall_at_5_pct": 97.78,
+      "hnsw_ann_recall_at_10_pct": 97.5,
+      "hnsw_mean_top1_dist_error": 0.00059,
+      "roc_auc_signal_vs_null": 1.0,
+      "cohens_d_signal_vs_null": 11.0,
+      "optimal_cos_threshold_f1": 0.3347,
+      "optimal_cos_f1_score": 1.0,
+      "signal_top1_cos_stats": {
+        "min": 0.5219,
+        "p10": 0.5709,
+        "median": 0.6829,
+        "max": 0.8205
+      },
+      "null_top1_cos_stats": {
+        "mean": 0.1243,
+        "p95": 0.1453,
+        "p99": 0.1472,
+        "max": 0.1475
+      }
+    },
+    "book_images": {
+      "collection_name": "book_images",
+      "count": 1955,
+      "expected_count": 1955,
+      "count_matches_expected": true,
+      "expected_dim": 1024,
+      "hnsw_space": "cosine",
+      "dim_mismatch_count": 0,
+      "nan_vectors_count": 0,
+      "inf_vectors_count": 0,
+      "zero_norm_vectors_count": 0,
+      "unnormalized_vectors_count": 0,
+      "l2_norm_stats": {
+        "min": 1.0,
+        "p5": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "max": 1.0
+      },
+      "isotropy_sample_size": 400,
+      "isotropy_mean_pairwise_cos": 0.28849,
+      "isotropy_mean_abs_pairwise_cos": 0.28849,
+      "spectral_participation_ratio": 72.12,
+      "spectral_top1_pca_variance_pct": 5.43,
+      "spectral_dims_for_90pct_var": 152,
+      "self_query_checked": 20,
+      "self_query_rank1_exact_rate_pct": 100.0,
+      "self_query_rank1_zero_dist_rate_pct": 100.0,
+      "self_query_top5_or_tie_rate_pct": 100.0,
+      "self_query_latency_p50_ms": 0.7,
+      "self_query_latency_p95_ms": 1.07,
+      "self_query_non_rank1_ties_sample": [],
+      "ann_queries_evaluated": 36,
+      "hnsw_ann_recall_at_5_pct": 100.0,
+      "hnsw_ann_recall_at_10_pct": 99.72,
+      "hnsw_mean_top1_dist_error": 0.0,
+      "roc_auc_signal_vs_null": 1.0,
+      "cohens_d_signal_vs_null": 6.282,
+      "optimal_cos_threshold_f1": 0.2531,
+      "optimal_cos_f1_score": 1.0,
+      "signal_top1_cos_stats": {
+        "min": 0.39,
+        "p10": 0.4563,
+        "median": 0.558,
+        "max": 0.7962
+      },
+      "null_top1_cos_stats": {
+        "mean": 0.0786,
+        "p95": 0.1034,
+        "p99": 0.1119,
+        "max": 0.1162
+      }
+    }
+  },
+  "stage_3_1_parity": {
+    "total_chromadb_vectors": 70900,
+    "text_code_overlap_ids": 0,
+    "json_text_missing_in_chroma": 21995,
+    "chroma_text_orphan_vs_json": 21995,
+    "images_vs_json_missing": 0,
+    "images_vs_json_orphan": 0
+  },
+  "stage_3_1_metadata_geometry": {
+    "json_missing_top_prefixes": {
+      "EN_PDF": 13351,
+      "VI_PDF": 3891,
+      "VI_PY": 2858,
+      "EN_PY": 457,
+      "PY_05": 371
+    },
+    "chroma_orphan_top_prefixes": {
+      "EN_PDF": 13351,
+      "VI_PDF": 3891,
+      "VI_PY": 2858,
+      "EN_PY": 457,
+      "PY_05": 371
+    },
+    "book_images_total_audited": 1955,
+    "book_images_empty_caption_count": 433,
+    "book_images_empty_caption_pct": 22.15,
+    "book_images_empty_doc_count": 0,
+    "text_sampled_docs_checked": 360,
+    "text_sampled_empty_docs_count": 0,
+    "language_sample_counts": {
+      "python": 120,
+      "general": 120,
+      "math_cs": 120
+    },
+    "centroid_cos_vi_en": null,
+    "centroid_cos_vi_python": null,
+    "centroid_cos_en_math_cs": null,
+    "inter_to_intra_language_separability": 1.1449
+  },
+  "stage_3_2_runtime_embedding_gap": {
+    "queries_evaluated": 36,
+    "top_k": 5,
+    "qwen3_real_vs_hash_mean_cos": -0.0033,
+    "qwen3_real_vs_hash_max_abs_cos": 0.07794,
+    "jina_real_vs_hash_mean_cos": 0.00835,
+    "jina_real_vs_hash_max_abs_cos": 0.05427,
+    "top_k_mean_jaccard": 0.0,
+    "top_k_mean_overlap_recall_pct": 0.0,
+    "zero_overlap_queries_count": 36,
+    "zero_overlap_queries_pct": 100.0,
+    "lexical_top5_mean_overlap_recall_pct": 0.0,
+    "lexical_top5_overlap_bootstrap_ci_95": [
+      0.0,
+      0.0
+    ],
+    "lexical_zero_overlap_queries_count": 36,
+    "real_max_top5_hub_occurrence": 2,
+    "hash_max_top5_hub_occurrence": 2,
+    "hash_hub_top_chunk": "EN_PDF_081_Python_3.11_howto-logging-cookbook_c9644",
+    "real_top1_similarity_mean": 0.8754,
+    "hash_top1_similarity_mean": 0.5609,
+    "hash_queries_silently_passing_040_gate": 36,
+    "hash_queries_silently_passing_040_pct": 100.0,
+    "real_query_latency_p50_ms": 38.97,
+    "hash_query_latency_p50_ms": 45.71,
+    "drift_samples": [
+      {
+        "query_id": "Q01",
+        "query": "Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì?",
+        "cos_real_vs_hash_qwen3": 0.0095,
+        "cos_real_vs_hash_jina": 0.0305,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "PY_04_PEP8_Clean_Code_Specification_c58096",
+        "real_top1_sim": 0.882,
+        "hash_top1_id": "EN_PDF_089_Python_3.11_library_c13258",
+        "hash_top1_sim": 0.5614
+      },
+      {
+        "query_id": "Q02",
+        "query": "Bản chất của kỹ thuật lập trình hướng đối tượng (OOP) là gì?",
+        "cos_real_vs_hash_qwen3": -0.0293,
+        "cos_real_vs_hash_jina": -0.0014,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "VI_PY_02_Ebook_Python_Danh_Cho_Ky_Thuat_c63380",
+        "real_top1_sim": 0.8777,
+        "hash_top1_id": "EN_PDF_165_Python_3.8_library_c38467",
+        "hash_top1_sim": 0.591
+      },
+      {
+        "query_id": "Q03",
+        "query": "Định nghĩa và nguyên lý của phương pháp quy nạp cấu trúc (Structural Induction)?",
+        "cos_real_vs_hash_qwen3": 0.0308,
+        "cos_real_vs_hash_jina": -0.0107,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0363",
+        "real_top1_sim": 0.888,
+        "hash_top1_id": "EN_PDF_115_Python_3.10_library_c23344",
+        "hash_top1_sim": 0.556
+      },
+      {
+        "query_id": "Q04",
+        "query": "Sự khác biệt giữa mutable và immutable object trong mô hình dữ liệu Python?",
+        "cos_real_vs_hash_qwen3": -0.0206,
+        "cos_real_vs_hash_jina": 0.0438,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "EN_PY_061_Data_Model_Objects_Values_and_Types_c57194",
+        "real_top1_sim": 0.8861,
+        "hash_top1_id": "EN_PDF_084_Python_3.11_howto-sockets_c9795",
+        "hash_top1_sim": 0.548
+      },
+      {
+        "query_id": "Q05",
+        "query": "Độ phức tạp Big-O trường hợp xấu nhất của thuật toán QuickSort là bao nhiêu?",
+        "cos_real_vs_hash_qwen3": 0.009,
+        "cos_real_vs_hash_jina": 0.022,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "EN_PDF_018_MIT_6001_Lec11_Lec11_Understanding_Program_Efficiency_and_Big_c5337",
+        "real_top1_sim": 0.852,
+        "hash_top1_id": "VI_PDF_006_KGC_UIT_Python_May_Hoc_Bai05_Pandas_Dataframe_c59177",
+        "hash_top1_sim": 0.5528
+      },
+      {
+        "query_id": "Q06",
+        "query": "Tính đóng gói (Encapsulation) và che giấu thông tin được thể hiện như thế nào tr",
+        "cos_real_vs_hash_qwen3": -0.0292,
+        "cos_real_vs_hash_jina": 0.0327,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "VI_PY_050_Xu_Ly_Ngoai_Le_Try_Except_Finally_XD_c64079",
+        "real_top1_sim": 0.885,
+        "hash_top1_id": "EN_PDF_006_Programming_Computer_Vision_with_Python_Jan_Erik_Solem_c4576",
+        "hash_top1_sim": 0.5729
+      },
+      {
+        "query_id": "Q07",
+        "query": "Nguyên lý Generalized Product Rule trong bài toán đếm và tổ hợp là gì?",
+        "cos_real_vs_hash_qwen3": -0.0355,
+        "cos_real_vs_hash_jina": -0.0264,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c1071",
+        "real_top1_sim": 0.8661,
+        "hash_top1_id": "EN_PDF_243_Python_2.7.18_library_c52474",
+        "hash_top1_sim": 0.5564
+      },
+      {
+        "query_id": "Q08",
+        "query": "Quy tắc định danh biến (Identifier rules) trong Python không được phép chứa ký t",
+        "cos_real_vs_hash_qwen3": 0.0183,
+        "cos_real_vs_hash_jina": 0.0165,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "EN_PDF_141_Python_3.9_reference_c32226",
+        "real_top1_sim": 0.8626,
+        "hash_top1_id": "EN_PDF_089_Python_3.11_library_c16070",
+        "hash_top1_sim": 0.5485
+      }
+    ]
+  },
+  "stage_3_2_runtime_contracts": {
+    "orthogonal_cos0_similarity_score": 0.5,
+    "min_similarity_040_passes_orthogonal_noise": true,
+    "cache_hijack_probe_tokens_tested": 6,
+    "cache_hijacked_short_tokens": [
+      "oop",
+      "python",
+      "def",
+      "for",
+      "list"
+    ],
+    "coll_code_applies_language_where_filter": false,
+    "unaccented_vi_expansion_probes": 5,
+    "unaccented_vi_expansion_miss_count": 5,
+    "math_cs_chunks_blindly_excluded_by_default_filter": 125,
+    "instructor_log_entries_count": 19,
+    "ghost_instructor_upload_missing_from_db": 19,
+    "md5_avalanche_pairs_tested": 5,
+    "md5_avalanche_mean_abs_cos": 0.10845,
+    "md5_avalanche_max_abs_cos": 0.26201,
+    "knowledge_contract_checked": true,
+    "knowledge_split_ignores_overlap": true,
+    "knowledge_upload_uses_md5_hash": true,
+    "knowledge_logs_instructor_upload": true,
+    "live_cpp_query_leaks_python_from_jina": true,
+    "live_chitchat_search_returns_results_count": 2
+  },
+  "stage_3_2_book_images_audit": {
+    "evaluated": true,
+    "queries_evaluated": 36,
+    "top_k": 2,
+    "keyword_hit_queries_pct": 91.67,
+    "dense_hit_queries_pct": 100.0,
+    "keyword_total_results": 66,
+    "dense_total_results": 72,
+    "keyword_empty_caption_hits": 7,
+    "dense_empty_caption_hits": 17,
+    "dense_top1_similarity_mean": 0.7595,
+    "keyword_vs_dense_overlap_queries": 0,
+    "live_search_images_sample_ms": 653.96,
+    "comparisons_sample": [
+      {
+        "query_id": "Q01",
+        "query": "Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì?",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_008_KGC_UIT_Python_May_Hoc_Bai08_Huan_Luyen_Hoi_Quy__img_page_4_chart_4",
+        "dense_top1": "EN_PDF_245_GreenTeaPress_Think_Python_2nd_Edition_Allen_Downey__img_page_116_image_2",
+        "dense_top1_sim": 0.7517
+      },
+      {
+        "query_id": "Q02",
+        "query": "Bản chất của kỹ thuật lập trình hướng đối tượng (OOP) là gì?",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_004_KGC_UIT_Python_May_Hoc_Bai03_Ham_Dieu_Khien__img_page_17_image_0",
+        "dense_top1": "EN_PDF_016_MIT_6001_Lec09_Lec9_Python_Classes_and_Inheritance__img_page_4_image_10",
+        "dense_top1_sim": 0.805
+      },
+      {
+        "query_id": "Q03",
+        "query": "Định nghĩa và nguyên lý của phương pháp quy nạp cấu trúc (Structural I",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_008_KGC_UIT_Python_May_Hoc_Bai08_Huan_Luyen_Hoi_Quy__img_page_4_chart_4",
+        "dense_top1": "COMMON_01_MIT_Mathematics_for_CS_and_DSA__img_page_144_image_5",
+        "dense_top1_sim": 0.7431
+      },
+      {
+        "query_id": "Q04",
+        "query": "Sự khác biệt giữa mutable và immutable object trong mô hình dữ liệu Py",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_028_28Tech_Ly_Thuyet_Cau_Truc_Du_Lieu_Dictionary__img_page_6_image_4",
+        "dense_top1": "EN_PDF_245_GreenTeaPress_Think_Python_2nd_Edition_Allen_Downey__img_page_130_image_2",
+        "dense_top1_sim": 0.7756
+      },
+      {
+        "query_id": "Q05",
+        "query": "Độ phức tạp Big-O trường hợp xấu nhất của thuật toán QuickSort là bao ",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_053_28Tech_Tai_Lieu_Chuyen_Sau_Thu_Vien_Re_Python__img_page_248_image_6",
+        "dense_top1": "EN_PDF_019_MIT_6001_Lec12_Lec12_Searching_and_Sorting_Algorithms_in_Pyth__img_page_13_image_6",
+        "dense_top1_sim": 0.7985
+      },
+      {
+        "query_id": "Q06",
+        "query": "Tính đóng gói (Encapsulation) và che giấu thông tin được thể hiện như ",
+        "kw_count": 2,
+        "kw_top1": "VI_PY_04_Giao_Trinh_Python_Co_Ban_Dai_Hoc__img_page_110_image_2",
+        "dense_top1": "VI_PDF_057_NIIE_Giao_Trinh_Kham_Pha_Xu_Ly_Du_Lieu_PythonLearn__img_page_191_image_2",
+        "dense_top1_sim": 0.7376
+      },
+      {
+        "query_id": "Q07",
+        "query": "Nguyên lý Generalized Product Rule trong bài toán đếm và tổ hợp là gì?",
+        "kw_count": 2,
+        "kw_top1": "EN_PDF_003_How_to_Think_Like_a_Computer_Scientist_Learning_with_Python_3__img_page_367_image_1",
+        "dense_top1": "COMMON_01_MIT_Mathematics_for_CS_and_DSA__img_page_566_chart_3",
+        "dense_top1_sim": 0.7987
+      },
+      {
+        "query_id": "Q08",
+        "query": "Quy tắc định danh biến (Identifier rules) trong Python không được phép",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_050_KGC_Ung_Dung_Hoc_May_Giao_Dich_Chung_Khoan_Python__img_page_3_image_4",
+        "dense_top1": "EN_PDF_001_DigitalOcean_How_to_Code_in_Python_3_Lisa_Tagliaferri__img_page_147_image_6",
+        "dense_top1_sim": 0.7105
+      }
+    ]
+  },
+  "spotcheck_samples": {
+    "self_query_ties": [
+      {
+        "collection": "qwen3_text",
+        "chunk_id": "EN_PDF_092_Python_3.11_using_c19287",
+        "returned_top1_id": "EN_PDF_068_Python_3.11_c-api_c8558",
+        "top1_dist": -1e-06,
+        "exact_in_top5": true
+      },
+      {
+        "collection": "jina_code",
+        "chunk_id": "EN_PDF_154_Python_3.8_howto-instrumentation_c34736",
+        "returned_top1_id": "EN_PDF_078_Python_3.11_howto-instrumentation_c9570",
+        "top1_dist": 1e-06,
+        "exact_in_top5": true
+      },
+      {
+        "collection": "jina_code",
+        "chunk_id": "EN_PDF_104_Python_3.10_howto-instrumentation_c21348",
+        "returned_top1_id": "EN_PDF_078_Python_3.11_howto-instrumentation_c9582",
+        "top1_dist": 1e-06,
+        "exact_in_top5": true
+      }
+    ],
+    "runtime_vs_real_drift": [
+      {
+        "query_id": "Q01",
+        "query": "Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì?",
+        "cos_real_vs_hash_qwen3": 0.0095,
+        "cos_real_vs_hash_jina": 0.0305,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "PY_04_PEP8_Clean_Code_Specification_c58096",
+        "real_top1_sim": 0.882,
+        "hash_top1_id": "EN_PDF_089_Python_3.11_library_c13258",
+        "hash_top1_sim": 0.5614
+      },
+      {
+        "query_id": "Q02",
+        "query": "Bản chất của kỹ thuật lập trình hướng đối tượng (OOP) là gì?",
+        "cos_real_vs_hash_qwen3": -0.0293,
+        "cos_real_vs_hash_jina": -0.0014,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "VI_PY_02_Ebook_Python_Danh_Cho_Ky_Thuat_c63380",
+        "real_top1_sim": 0.8777,
+        "hash_top1_id": "EN_PDF_165_Python_3.8_library_c38467",
+        "hash_top1_sim": 0.591
+      },
+      {
+        "query_id": "Q03",
+        "query": "Định nghĩa và nguyên lý của phương pháp quy nạp cấu trúc (Structural Induction)?",
+        "cos_real_vs_hash_qwen3": 0.0308,
+        "cos_real_vs_hash_jina": -0.0107,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "COMMON_01_MIT_Mathematics_for_CS_and_DSA_c0363",
+        "real_top1_sim": 0.888,
+        "hash_top1_id": "EN_PDF_115_Python_3.10_library_c23344",
+        "hash_top1_sim": 0.556
+      },
+      {
+        "query_id": "Q04",
+        "query": "Sự khác biệt giữa mutable và immutable object trong mô hình dữ liệu Python?",
+        "cos_real_vs_hash_qwen3": -0.0206,
+        "cos_real_vs_hash_jina": 0.0438,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "EN_PY_061_Data_Model_Objects_Values_and_Types_c57194",
+        "real_top1_sim": 0.8861,
+        "hash_top1_id": "EN_PDF_084_Python_3.11_howto-sockets_c9795",
+        "hash_top1_sim": 0.548
+      },
+      {
+        "query_id": "Q05",
+        "query": "Độ phức tạp Big-O trường hợp xấu nhất của thuật toán QuickSort là bao nhiêu?",
+        "cos_real_vs_hash_qwen3": 0.009,
+        "cos_real_vs_hash_jina": 0.022,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "EN_PDF_018_MIT_6001_Lec11_Lec11_Understanding_Program_Efficiency_and_Big_c5337",
+        "real_top1_sim": 0.852,
+        "hash_top1_id": "VI_PDF_006_KGC_UIT_Python_May_Hoc_Bai05_Pandas_Dataframe_c59177",
+        "hash_top1_sim": 0.5528
+      },
+      {
+        "query_id": "Q06",
+        "query": "Tính đóng gói (Encapsulation) và che giấu thông tin được thể hiện như thế nào tr",
+        "cos_real_vs_hash_qwen3": -0.0292,
+        "cos_real_vs_hash_jina": 0.0327,
+        "top5_overlap_count": 0,
+        "lexical_top5_overlap_count": 0,
+        "real_top1_id": "VI_PY_050_Xu_Ly_Ngoai_Le_Try_Except_Finally_XD_c64079",
+        "real_top1_sim": 0.885,
+        "hash_top1_id": "EN_PDF_006_Programming_Computer_Vision_with_Python_Jan_Erik_Solem_c4576",
+        "hash_top1_sim": 0.5729
+      }
+    ],
+    "book_images_kw_vs_dense": [
+      {
+        "query_id": "Q01",
+        "query": "Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì?",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_008_KGC_UIT_Python_May_Hoc_Bai08_Huan_Luyen_Hoi_Quy__img_page_4_chart_4",
+        "dense_top1": "EN_PDF_245_GreenTeaPress_Think_Python_2nd_Edition_Allen_Downey__img_page_116_image_2",
+        "dense_top1_sim": 0.7517
+      },
+      {
+        "query_id": "Q02",
+        "query": "Bản chất của kỹ thuật lập trình hướng đối tượng (OOP) là gì?",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_004_KGC_UIT_Python_May_Hoc_Bai03_Ham_Dieu_Khien__img_page_17_image_0",
+        "dense_top1": "EN_PDF_016_MIT_6001_Lec09_Lec9_Python_Classes_and_Inheritance__img_page_4_image_10",
+        "dense_top1_sim": 0.805
+      },
+      {
+        "query_id": "Q03",
+        "query": "Định nghĩa và nguyên lý của phương pháp quy nạp cấu trúc (Structural I",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_008_KGC_UIT_Python_May_Hoc_Bai08_Huan_Luyen_Hoi_Quy__img_page_4_chart_4",
+        "dense_top1": "COMMON_01_MIT_Mathematics_for_CS_and_DSA__img_page_144_image_5",
+        "dense_top1_sim": 0.7431
+      },
+      {
+        "query_id": "Q04",
+        "query": "Sự khác biệt giữa mutable và immutable object trong mô hình dữ liệu Py",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_028_28Tech_Ly_Thuyet_Cau_Truc_Du_Lieu_Dictionary__img_page_6_image_4",
+        "dense_top1": "EN_PDF_245_GreenTeaPress_Think_Python_2nd_Edition_Allen_Downey__img_page_130_image_2",
+        "dense_top1_sim": 0.7756
+      },
+      {
+        "query_id": "Q05",
+        "query": "Độ phức tạp Big-O trường hợp xấu nhất của thuật toán QuickSort là bao ",
+        "kw_count": 2,
+        "kw_top1": "VI_PDF_053_28Tech_Tai_Lieu_Chuyen_Sau_Thu_Vien_Re_Python__img_page_248_image_6",
+        "dense_top1": "EN_PDF_019_MIT_6001_Lec12_Lec12_Searching_and_Sorting_Algorithms_in_Pyth__img_page_13_image_6",
+        "dense_top1_sim": 0.7985
+      },
+      {
+        "query_id": "Q06",
+        "query": "Tính đóng gói (Encapsulation) và che giấu thông tin được thể hiện như ",
+        "kw_count": 2,
+        "kw_top1": "VI_PY_04_Giao_Trinh_Python_Co_Ban_Dai_Hoc__img_page_110_image_2",
+        "dense_top1": "VI_PDF_057_NIIE_Giao_Trinh_Kham_Pha_Xu_Ly_Du_Lieu_PythonLearn__img_page_191_image_2",
+        "dense_top1_sim": 0.7376
+      }
+    ]
+  }
+}
