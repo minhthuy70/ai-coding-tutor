@@ -15,7 +15,7 @@ from pathlib import Path
 from datetime import datetime
 import chromadb
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 CHROMA_DIR = BASE_DIR / "data" / "09_chromadb"
 JSONL_LOG = CHROMA_DIR / "instructor_uploaded_log.jsonl"
 MD_LOG = CHROMA_DIR / "instructor_uploaded_log.md"

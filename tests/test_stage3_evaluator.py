@@ -2,7 +2,7 @@
 """
 Meta-Evaluation Tests for Stage 3 Evaluator (Vector Space, ChromaDB & Runtime Consistency)
 ========================================================================================
-Verifies that scripts/rag/evaluate_stage3.py accurately audits:
+Verifies that scripts/evaluation/evaluate_stage3.py accurately audits:
   1. Fault Injection (Recall):
      - Unnormalized L2 norms, zero-norm vectors, dimension mismatches, NaN/Inf corruption
      - Collapsed isotropic vector spaces & failed HNSW Self-Query Rank-1 lookup
@@ -28,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from scripts.rag.evaluate_stage3 import (
+from scripts.evaluation.evaluate_stage3 import (
     RAGService,
     audit_book_images_multimodal_retrieval,
     audit_chroma_metadata_and_cross_lingual_geometry,

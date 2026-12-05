@@ -44,7 +44,7 @@ if str(BASE_DIR) not in sys.path:
 # Import production chunker when available locally so 4/5 match production 100%.
 PROD_CHUNKER = None
 try:
-    from scripts.rag import chunking_engine as PROD_CHUNKER  # type: ignore
+    from scripts.chunking import chunking_engine as PROD_CHUNKER  # type: ignore
 except Exception:
     PROD_CHUNKER = None
 

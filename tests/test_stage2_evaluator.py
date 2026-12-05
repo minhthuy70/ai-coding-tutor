@@ -2,7 +2,7 @@
 """
 Meta-Evaluation Tests for Stage 2 Evaluator (Chunk, AST & Routing Audit)
 ========================================================================
-Verifies that scripts/rag/evaluate_stage2.py is accurate and free of legacy blind spots:
+Verifies that scripts/evaluation/evaluate_stage2.py is accurate and free of legacy blind spots:
   1. Synthetic Fault Injection (Recall):
      - Duplicate chunk IDs, missing metadata, empty text, >800 token violation
      - Severed function hidden behind '> [Ngữ cảnh: ...]' Context Header (fixes deep_audit_chunks.py bug)
@@ -28,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from scripts.rag.evaluate_stage2 import (
+from scripts.evaluation.evaluate_stage2 import (
     classify_code_block,
     classify_python_syntax_err_cause,
     compute_dqi_stage2,
