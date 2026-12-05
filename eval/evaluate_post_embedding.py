@@ -28,7 +28,7 @@ import re
 import time
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 
@@ -114,27 +114,41 @@ def merge_intervals_len(intervals: List[Tuple[int, int]]) -> int:
     return total
 
 
-def find_vector_file(emb_dir: Path, subdir: str, filename: str) -> Optional[Path]:
-    for cand in (
-        emb_dir / subdir / filename,
-        emb_dir / filename,
-        emb_dir / "embeddings" / subdir / filename,
-        emb_dir / "embeddings" / filename,
+def find_vector_files(emb_dir: Path, subdir: str, filename: str) -> List[Path]:
+    """Tìm file JSONL đơn hoặc các file shard `*_part*.jsonl` (tránh giới hạn 2 GiB GitHub LFS)."""
+    stem = Path(filename).stem
+    suffix = Path(filename).suffix
+    for parent in (
+        emb_dir / subdir,
+        emb_dir,
+        emb_dir / "embeddings" / subdir,
+        emb_dir / "embeddings",
     ):
-        if cand.exists() and cand.is_file():
-            return cand
-    return None
+        single = parent / filename
+        if single.exists() and single.is_file():
+            return [single]
+        parts = sorted(parent.glob(f"{stem}_part*{suffix}"))
+        if parts:
+            return parts
+    return []
+
+
+def find_vector_file(emb_dir: Path, subdir: str, filename: str) -> Optional[Path]:
+    files = find_vector_files(emb_dir, subdir, filename)
+    return files[0] if files else None
 
 
 def stream_load_jsonl_vectors(
-    jsonl_path: Optional[Path],
+    jsonl_path: Optional[Union[Path, List[Path]]],
     expected_dim: int,
 ) -> Tuple[List[str], List[str], np.ndarray, Dict[str, Any]]:
     """
-    Đọc streaming file JSONL vector để tiết kiệm RAM (lưu vector ở float16).
+    Đọc streaming file JSONL vector (hỗ trợ cả file đơn lẫn shard `*_part*.jsonl`) để tiết kiệm RAM.
     Trả về (chunk_ids, doc_ids, matrix_fp16, quality_stats).
     """
-    if jsonl_path is None or not jsonl_path.exists():
+    raw_paths = [jsonl_path] if isinstance(jsonl_path, Path) else list(jsonl_path or [])
+    paths = [p for p in raw_paths if p is not None and p.exists()]
+    if not paths:
         return [], [], np.zeros((0, expected_dim), dtype=np.float16), {"present": False, "count": 0}
 
     t0 = time.perf_counter()
@@ -150,53 +164,54 @@ def stream_load_jsonl_vectors(
     seen_ids = set()
     duplicate_ids = 0
 
-    with open(jsonl_path, "r", encoding="utf-8") as fh:
-        for line in fh:
-            if not line.strip():
-                continue
-            rec = json.loads(line)
-            cid = str(rec.get("chunk_id") or rec.get("id") or "")
-            if cid in seen_ids:
-                duplicate_ids += 1
-            seen_ids.add(cid)
+    for p in paths:
+        with open(p, "r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                cid = str(rec.get("chunk_id") or rec.get("id") or "")
+                if cid in seen_ids:
+                    duplicate_ids += 1
+                seen_ids.add(cid)
 
-            meta = rec.get("metadata", {})
-            raw_src = (
-                rec.get("source_file")
-                or meta.get("source_file")
-                or meta.get("doc_name")
-                or meta.get("source_doc")
-                or rec.get("doc_id")
-                or ""
-            )
-            did = norm_doc_id(raw_src)
+                meta = rec.get("metadata", {})
+                raw_src = (
+                    rec.get("source_file")
+                    or meta.get("source_file")
+                    or meta.get("doc_name")
+                    or meta.get("source_doc")
+                    or rec.get("doc_id")
+                    or ""
+                )
+                did = norm_doc_id(raw_src)
 
-            vec = rec.get("vector") or []
-            if len(vec) != expected_dim:
-                dim_errors += 1
-                continue
+                vec = rec.get("vector") or []
+                if len(vec) != expected_dim:
+                    dim_errors += 1
+                    continue
 
-            arr = np.asarray(vec, dtype=np.float32)
-            if not np.all(np.isfinite(arr)):
-                nan_inf_errors += 1
-                continue
+                arr = np.asarray(vec, dtype=np.float32)
+                if not np.all(np.isfinite(arr)):
+                    nan_inf_errors += 1
+                    continue
 
-            norm = float(np.linalg.norm(arr))
-            if abs(norm - 1.0) > 5e-3:
-                l2_outliers += 1
-            if len(norms_sample) < 5000:
-                norms_sample.append(norm)
+                norm = float(np.linalg.norm(arr))
+                if abs(norm - 1.0) > 5e-3:
+                    l2_outliers += 1
+                if len(norms_sample) < 5000:
+                    norms_sample.append(norm)
 
-            if norm > 1e-9:
-                arr = arr / norm
+                if norm > 1e-9:
+                    arr = arr / norm
 
-            cids.append(cid)
-            dids.append(did)
-            buf.append(arr.astype(np.float16))
+                cids.append(cid)
+                dids.append(did)
+                buf.append(arr.astype(np.float16))
 
-            if len(buf) >= 2048:
-                vecs_chunks.append(np.vstack(buf))
-                buf.clear()
+                if len(buf) >= 2048:
+                    vecs_chunks.append(np.vstack(buf))
+                    buf.clear()
 
     if buf:
         vecs_chunks.append(np.vstack(buf))
@@ -215,7 +230,7 @@ def stream_load_jsonl_vectors(
 
     stats = {
         "present": True,
-        "path": str(jsonl_path),
+        "path": str(paths[0]) if len(paths) == 1 else ", ".join(str(p) for p in paths),
         "count": len(cids),
         "unique_docs": len({d for d in dids if d}),
         "expected_dim": expected_dim,
@@ -379,13 +394,13 @@ def evaluate_single_embedding_dir(
     rrf_k0: int = 60,
     top_n: int = 50,
 ) -> Dict[str, Any]:
-    qwen_path = find_vector_file(emb_dir, "qwen3_text", "qwen3_text_vectors.jsonl")
-    jina_path = find_vector_file(emb_dir, "jina_code", "jina_code_vectors.jsonl")
-    img_path = find_vector_file(emb_dir, "book_images", "book_images_vectors.jsonl")
+    qwen_paths = find_vector_files(emb_dir, "qwen3_text", "qwen3_text_vectors.jsonl")
+    jina_paths = find_vector_files(emb_dir, "jina_code", "jina_code_vectors.jsonl")
+    img_paths = find_vector_files(emb_dir, "book_images", "book_images_vectors.jsonl")
 
-    q_cids, q_dids, q_mat, q_stats = stream_load_jsonl_vectors(qwen_path, 1024)
-    j_cids, j_dids, j_mat, j_stats = stream_load_jsonl_vectors(jina_path, 768)
-    i_cids, _, _, i_stats = stream_load_jsonl_vectors(img_path, 1024)
+    q_cids, q_dids, q_mat, q_stats = stream_load_jsonl_vectors(qwen_paths, 1024)
+    j_cids, j_dids, j_mat, j_stats = stream_load_jsonl_vectors(jina_paths, 768)
+    i_cids, _, _, i_stats = stream_load_jsonl_vectors(img_paths, 1024)
 
     overlap_tc = len(set(q_cids) & set(j_cids))
 
@@ -589,7 +604,7 @@ def main():
         compare_root = BASE_DIR
     if compare_root is not None:
         for sub in sorted(compare_root.iterdir()):
-            if sub.is_dir() and (find_vector_file(sub, "qwen3_text", "qwen3_text_vectors.jsonl") or find_vector_file(sub, "jina_code", "jina_code_vectors.jsonl")):
+            if sub.is_dir() and (find_vector_files(sub, "qwen3_text", "qwen3_text_vectors.jsonl") or find_vector_files(sub, "jina_code", "jina_code_vectors.jsonl")):
                 targets.append((sub.name, sub))
         assert targets, f"Không tìm thấy bộ vectors nào trong {compare_root}"
     else:
