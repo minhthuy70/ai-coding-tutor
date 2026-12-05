@@ -1,0 +1,90 @@
+QUY TRINH EMBEDDING, DANH GIA 7 PHUONG PHAP CHUNKING VA TICH HOP VAO HE THONG
+==============================================================================
+
+Nhanh lam viec so sanh: chunking-comparison
+Nhanh he thong chinh : main
+
+Cau truc nhanh chunking-comparison hien tai:
+- 01_fixed_size/               (01_fixed_size.json + embeddings/)
+- 02_recursive_markdown/       (02_recursive_markdown.json + embeddings/)
+- 03_semantic/                 (03_semantic.json + embeddings/)
+- 04_parent_child/             (04_parent_child.json + embeddings/)
+- 05_adaptive_child/           (05_adaptive_child.json + embeddings/)
+- 06_ast_aware_contextual/     (06_ast_aware_contextual.json + embeddings/)
+- 07_json_structured/          (07_json_structured.json + embeddings/)
+- COMPARISON_SUMMARY.md/.json  (Thong ke cau truc 7 phuong phap)
+- kaggle/Kaggle_Embedding_Pipeline_GPU.ipynb
+- benchmark/eval_queries_100_331docs.json (+ eval_queries_100_331docs_audit.json)
+- eval/evaluate_post_embedding.py
+
+------------------------------------------------------------------------------
+BUOC 1: HOAN TAT EMBEDDING TREN KAGGLE (NHANH chunking-comparison)
+------------------------------------------------------------------------------
+1. Mo notebook `kaggle/Kaggle_Embedding_Pipeline_GPU.ipynb` tren Kaggle
+   (bat Accelerator: GPU T4 x2 hoac P100, Internet: On).
+2. Chia nhau chay lan luot cho tung file chunk:
+   - `01_fixed_size.json`
+   - `02_recursive_markdown.json`
+   - `03_semantic.json`
+   - `04_parent_child.json`
+   - `05_adaptive_child.json`
+   - `06_ast_aware_contextual.json`
+   - `07_json_structured.json`
+   Luu y: `image_chunks.json` (collection `book_images`) chi can chay 1 lan duy nhat.
+3. Tai ket qua vector tu Kaggle ve va dat vao dung thu muc `embeddings/` cua tung
+   phuong phap:
+     <ten_phuong_phap>/embeddings/
+     ├── qwen3_text/qwen3_text_vectors.jsonl
+     └── jina_code/jina_code_vectors.jsonl
+
+------------------------------------------------------------------------------
+BUOC 2: KIEM TOAN VECTOR & DANH GIA RETRIEVAL 7 PHUONG PHAP
+------------------------------------------------------------------------------
+1. Kiem tra nhanh tinh toan ven cua cac file vector (khong can tai model GPU):
+     python eval/evaluate_post_embedding.py --audit-only
+   -> Dam bao `Dim/NaN/L2 Errors = 0` o tat ca cac bo da co trong `embeddings/`.
+
+2. Cham diem Retrieval 5 chi so (Hit@5, Recall@5, MRR@10, nDCG@10,
+   Evidence_Coverage@5) tren 100 cau hoi `benchmark/eval_queries_100_331docs.json`:
+   - Lan chay dau tien (tao cache vector cho 100 cau hoi):
+       python eval/evaluate_post_embedding.py --encode-queries
+     (Cache tu dong luu tai `benchmark/eval_queries_100_331docs_embeddings.json`)
+   - Cac lan chay sau (khi them phuong phap moi tai ve):
+       python eval/evaluate_post_embedding.py
+
+   Neu muon danh gia rieng 1 phuong phap cu the (vi du `06_ast_aware_contextual`):
+       python eval/evaluate_post_embedding.py --embeddings-dir 06_ast_aware_contextual --chunks-file 06_ast_aware_contextual/06_ast_aware_contextual.json
+
+3. Xem ket qua tong hop tai:
+   - `reports/post_embedding_eval/SUMMARY.md`
+   - `reports/post_embedding_eval/summary_comparison.csv`
+   - `reports/post_embedding_eval/eval_<ten_phuong_phap>.json`
+   - `reports/post_embedding_eval/per_query_<ten_phuong_phap>.json`
+
+------------------------------------------------------------------------------
+BUOC 3: CHOT PHUONG PHAP TOT NHAT & LUU BANG CHUNG THUC NGHIEM
+------------------------------------------------------------------------------
+1. Doi chieu cac chi so trong `reports/post_embedding_eval/SUMMARY.md`
+   (nDCG@10, Evidence_Coverage@5, MRR@10, Hit@5, Recall@5) ket hop thong ke cau truc
+   trong `COMPARISON_SUMMARY.md` de chot 1 phuong phap chunking toi uu nhat.
+2. Commit & push bao cao `reports/post_embedding_eval/` len nhanh `chunking-comparison`
+   de luu ket qua thuc nghiem phuc vu bao cao do an (`DOANMAINV1.docx`).
+
+------------------------------------------------------------------------------
+BUOC 4: CHUYEN VE NHANH main, NAP CHROMADB & TEST WEB
+------------------------------------------------------------------------------
+1. Chuyen ve nhanh chinh:
+     git checkout main
+2. Copy cap vector cua phuong phap thang cuoc (`qwen3_text_vectors.jsonl`,
+   `jina_code_vectors.jsonl`) va `book_images_vectors.jsonl` vao:
+     `data/08_rag_dataset/embeddings/`
+   Va copy file chunk JSON tuong ung vao:
+     `data/06_rag_dataset/chunks/all_chunks.json`
+   (Luu y: kiem tra field `id` / `chunk_id` va `metadata.source_file` khop voi
+    `scripts/ingestion/ingest_to_chromadb.py`).
+3. Nap du lieu vao ChromaDB (`data/09_chromadb/`):
+     python scripts/ingestion/ingest_to_chromadb.py
+     python scripts/ingestion/ingest_images_to_chromadb.py
+4. Khoi dong web (`start_dev.ps1` hoac `start_dev.bat`) de test thuc te voi
+   API key Gemini: kiem tra chat RAG Socratic, code debugging, image citation.
+5. Cap nhat bang so lieu va ket qua danh gia moi nhat vao `DOANMAINV1.docx`.
