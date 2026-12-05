@@ -8,8 +8,13 @@ Advantages over Markdown Regex chunking:
 """
 
 import json
+import sys
 from pathlib import Path
 import tiktoken
+
+PREPROC_DIR = Path(__file__).resolve().parent.parent / "preprocessing"
+sys.path.insert(0, str(PREPROC_DIR))
+from clean_markdown import clean_markdown_text
 
 MINERU_DIR = Path(r"d:\GITHUB\ai-coding-tutor\data\03_parser_outputs\mineru")
 OUT_PATH = Path(r"d:\GITHUB\ai-coding-tutor\data\06_rag_dataset\chunks\all_chunks_json.json")
@@ -53,12 +58,18 @@ def chunk_structured_json(json_path: Path) -> list[dict]:
 
     def flush():
         nonlocal buf_texts, buf_pages, buf_has_code
-        body = "\n\n".join(buf_texts).strip()
+        raw_body = "\n\n".join(buf_texts).strip()
+        if not raw_body:
+            buf_texts, buf_pages, buf_has_code = [], [], False
+            return
+        body, _ = clean_markdown_text(raw_body)
+        body = body.strip()
         if not body:
             buf_texts, buf_pages, buf_has_code = [], [], False
             return
         ctx = " > ".join(heading_stack) if heading_stack else doc_name
-        full_text = f"> [Ngữ cảnh: {ctx}]\n\n{body}"
+        ctx, _ = clean_markdown_text(ctx)
+        full_text = f"> [Ngữ cảnh: {ctx.strip()}]\n\n{body}"
         p_start = min(buf_pages) + 1 if buf_pages else 1
         p_end = max(buf_pages) + 1 if buf_pages else 1
         cid = f"{doc_name}_json_{len(chunks):04d}"
