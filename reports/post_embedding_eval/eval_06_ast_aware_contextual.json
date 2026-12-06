@@ -1,0 +1,40 @@
+{
+  "label": "06_ast_aware_contextual",
+  "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\06_ast_aware_contextual",
+  "vector_audit": {
+    "qwen3_text": {
+      "present": true,
+      "path": "D:\\GITHUB\\ai-coding-tutor\\06_ast_aware_contextual\\embeddings\\qwen3_text\\qwen3_text_vectors.jsonl",
+      "count": 59596,
+      "unique_docs": 329,
+      "expected_dim": 1024,
+      "dim_errors": 0,
+      "nan_inf_errors": 0,
+      "l2_norm_outliers_gt5e3": 0,
+      "duplicate_ids": 0,
+      "mean_l2_norm": 1.0,
+      "isotropy_mean_cosine": 0.2365,
+      "load_sec": 28.73
+    },
+    "jina_code": {
+      "present": true,
+      "path": "D:\\GITHUB\\ai-coding-tutor\\06_ast_aware_contextual\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+      "count": 12079,
+      "unique_docs": 277,
+      "expected_dim": 768,
+      "dim_errors": 0,
+      "nan_inf_errors": 0,
+      "l2_norm_outliers_gt5e3": 0,
+      "duplicate_ids": 0,
+      "mean_l2_norm": 1.000001,
+      "isotropy_mean_cosine": 0.1699,
+      "load_sec": 4.9
+    },
+    "book_images": {
+      "present": false,
+      "count": 0
+    },
+    "total_vectors": 71675,
+    "text_code_id_overlap": 0
+  }
+}
