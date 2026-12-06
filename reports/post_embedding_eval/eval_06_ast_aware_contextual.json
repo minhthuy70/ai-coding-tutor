@@ -14,7 +14,7 @@
       "duplicate_ids": 0,
       "mean_l2_norm": 1.0,
       "isotropy_mean_cosine": 0.2365,
-      "load_sec": 28.73
+      "load_sec": 26.68
     },
     "jina_code": {
       "present": true,
@@ -28,7 +28,7 @@
       "duplicate_ids": 0,
       "mean_l2_norm": 1.000001,
       "isotropy_mean_cosine": 0.1699,
-      "load_sec": 4.9
+      "load_sec": 4.1
     },
     "book_images": {
       "present": false,
@@ -36,5 +36,119 @@
     },
     "total_vectors": 71675,
     "text_code_id_overlap": 0
+  },
+  "retrieval_metrics": {
+    "num_queries": 100,
+    "rrf_k0": 60,
+    "search_sec": 1.267,
+    "overall": {
+      "count": 100,
+      "Hit@5": 48.0,
+      "Recall@5": 31.29,
+      "MRR@10": 0.2963,
+      "nDCG@10": 0.2686,
+      "Evidence_Coverage@5": 40.76,
+      "Doc_Hit@1": 22.0,
+      "Doc_Hit@3": 49.0,
+      "Doc_Hit@5": 59.0,
+      "Doc_Recall@5": 59.0,
+      "Doc_Recall@10": 78.0,
+      "Doc_MRR@10": 0.3793,
+      "Doc_nDCG@10": 0.4739
+    },
+    "by_language": {
+      "en": {
+        "count": 70,
+        "Hit@5": 45.71,
+        "Recall@5": 32.54,
+        "MRR@10": 0.2554,
+        "nDCG@10": 0.2553,
+        "Evidence_Coverage@5": 41.63,
+        "Doc_Hit@1": 15.71,
+        "Doc_Hit@3": 44.29,
+        "Doc_Hit@5": 55.71,
+        "Doc_Recall@5": 55.71,
+        "Doc_Recall@10": 80.0,
+        "Doc_MRR@10": 0.3328,
+        "Doc_nDCG@10": 0.4426
+      },
+      "vi": {
+        "count": 30,
+        "Hit@5": 53.33,
+        "Recall@5": 28.36,
+        "MRR@10": 0.3917,
+        "nDCG@10": 0.2995,
+        "Evidence_Coverage@5": 38.75,
+        "Doc_Hit@1": 36.67,
+        "Doc_Hit@3": 60.0,
+        "Doc_Hit@5": 66.67,
+        "Doc_Recall@5": 66.67,
+        "Doc_Recall@10": 73.33,
+        "Doc_MRR@10": 0.4879,
+        "Doc_nDCG@10": 0.5471
+      }
+    },
+    "by_category": {
+      "code_example": {
+        "count": 43,
+        "Hit@5": 51.16,
+        "Recall@5": 29.79,
+        "MRR@10": 0.373,
+        "nDCG@10": 0.3069,
+        "Evidence_Coverage@5": 39.94,
+        "Doc_Hit@1": 27.91,
+        "Doc_Hit@3": 53.49,
+        "Doc_Hit@5": 60.47,
+        "Doc_Recall@5": 60.47,
+        "Doc_Recall@10": 86.05,
+        "Doc_MRR@10": 0.4333,
+        "Doc_nDCG@10": 0.5332
+      },
+      "concept": {
+        "count": 36,
+        "Hit@5": 55.56,
+        "Recall@5": 43.38,
+        "MRR@10": 0.2633,
+        "nDCG@10": 0.2924,
+        "Evidence_Coverage@5": 52.97,
+        "Doc_Hit@1": 16.67,
+        "Doc_Hit@3": 55.56,
+        "Doc_Hit@5": 63.89,
+        "Doc_Recall@5": 63.89,
+        "Doc_Recall@10": 75.0,
+        "Doc_MRR@10": 0.3603,
+        "Doc_nDCG@10": 0.4547
+      },
+      "debugging": {
+        "count": 18,
+        "Hit@5": 27.78,
+        "Recall@5": 10.34,
+        "MRR@10": 0.1728,
+        "nDCG@10": 0.1185,
+        "Evidence_Coverage@5": 19.55,
+        "Doc_Hit@1": 16.67,
+        "Doc_Hit@3": 27.78,
+        "Doc_Hit@5": 50.0,
+        "Doc_Recall@5": 50.0,
+        "Doc_Recall@10": 72.22,
+        "Doc_MRR@10": 0.296,
+        "Doc_nDCG@10": 0.3944
+      },
+      "table_or_comparison": {
+        "count": 3,
+        "Hit@5": 33.33,
+        "Recall@5": 33.33,
+        "MRR@10": 0.3333,
+        "nDCG@10": 0.3333,
+        "Evidence_Coverage@5": 33.33,
+        "Doc_Hit@1": 33.33,
+        "Doc_Hit@3": 33.33,
+        "Doc_Hit@5": 33.33,
+        "Doc_Recall@5": 33.33,
+        "Doc_Recall@10": 33.33,
+        "Doc_MRR@10": 0.3333,
+        "Doc_nDCG@10": 0.3333
+      }
+    }
   }
 }
