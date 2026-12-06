@@ -50,13 +50,16 @@ def main():
     start_total_time = time.time()
 
     # 1. Đường dẫn dữ liệu
-    qwen_vector_file = Path("data/08_rag_dataset/embeddings/qwen3_text/qwen3_text_vectors.jsonl")
+    qwen_dir = Path("data/08_rag_dataset/embeddings/qwen3_text")
+    qwen_vector_file = qwen_dir / "qwen3_text_vectors.jsonl"
+    qwen_part_files = sorted(qwen_dir.glob("qwen3_text_vectors_part*.jsonl"))
+    qwen_input_files = [qwen_vector_file] if qwen_vector_file.exists() else qwen_part_files
     jina_vector_file = Path("data/08_rag_dataset/embeddings/jina_code/jina_code_vectors.jsonl")
     all_chunks_file = Path("data/06_rag_dataset/chunks/all_chunks.json")
     db_path = Path("data/09_chromadb")
     db_path.mkdir(parents=True, exist_ok=True)
 
-    assert qwen_vector_file.exists(), f"Không tìm thấy file: {qwen_vector_file}"
+    assert qwen_input_files, f"Không tìm thấy vector Qwen3 tại {qwen_dir}"
     assert jina_vector_file.exists(), f"Không tìm thấy file: {jina_vector_file}"
     assert all_chunks_file.exists(), f"Không tìm thấy file: {all_chunks_file}"
 
@@ -94,10 +97,11 @@ def main():
     print(f"  • Collection '{coll_qwen_name}' đã sẵn sàng.")
 
     qwen_records = []
-    with open(qwen_vector_file, "r", encoding="utf-8") as f:
-        for line in f:
-            if line.strip():
-                qwen_records.append(json.loads(line))
+    for qvf in qwen_input_files:
+        with open(qvf, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    qwen_records.append(json.loads(line))
     coll_qwen_expected = len(qwen_records)
     print(f"  • Đã đọc {len(qwen_records):,} records từ vector Qwen3.")
     assert len(qwen_records) == coll_qwen_expected, f"Kỳ vọng {coll_qwen_expected}, có {len(qwen_records)}"
