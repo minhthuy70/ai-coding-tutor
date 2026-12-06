@@ -138,6 +138,92 @@ def find_vector_file(emb_dir: Path, subdir: str, filename: str) -> Optional[Path
     return files[0] if files else None
 
 
+def find_compact_pair(emb_dir: Path, subdir: str) -> Optional[Tuple[Path, Path]]:
+    for base in (emb_dir / subdir, emb_dir / "embeddings" / subdir, emb_dir, emb_dir / "embeddings"):
+        nf, mf = base / "vectors.fp16.npy", base / "meta.jsonl"
+        if nf.exists() and mf.exists():
+            return nf, mf
+    return None
+
+
+def _compute_matrix_audit_stats(
+    source_path: str,
+    cids: List[str],
+    dids: List[str],
+    mat: np.ndarray,
+    expected_dim: int,
+    load_sec: float,
+    dim_errors: int = 0,
+    nan_inf_errors: int = 0,
+    l2_outliers: int = 0,
+    duplicate_ids: int = 0,
+    mean_l2_norm: Optional[float] = None,
+) -> Dict[str, Any]:
+    mean_pair_cos = None
+    if len(mat) >= 10:
+        sample_n = min(1000, len(mat))
+        rng = np.random.default_rng(42)
+        s_idx = rng.choice(len(mat), size=sample_n, replace=False)
+        s_mat = mat[s_idx].astype(np.float32)
+        mean_vec = s_mat.mean(axis=0)
+        mean_pair_cos = round(float(np.dot(mean_vec, mean_vec)), 4)
+
+    if mean_l2_norm is None and len(mat) > 0:
+        norms = np.linalg.norm(mat[: min(5000, len(mat))].astype(np.float32), axis=1)
+        mean_l2_norm = round(float(np.mean(norms)), 6)
+
+    return {
+        "present": True,
+        "path": source_path,
+        "count": len(cids),
+        "unique_docs": len({d for d in dids if d}),
+        "expected_dim": expected_dim,
+        "dim_errors": dim_errors,
+        "nan_inf_errors": nan_inf_errors,
+        "l2_norm_outliers_gt5e3": l2_outliers,
+        "duplicate_ids": duplicate_ids,
+        "mean_l2_norm": mean_l2_norm or 0.0,
+        "isotropy_mean_cosine": mean_pair_cos,
+        "load_sec": round(load_sec, 2),
+    }
+
+
+def load_compact_fp16_vectors(npy_path: Path, meta_path: Path, expected_dim: int) -> Tuple[List[str], List[str], np.ndarray, Dict[str, Any]]:
+    t0 = time.perf_counter()
+    mat = np.load(npy_path).astype(np.float16, copy=False)
+    metas = [json.loads(l) for l in meta_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    cids = [str(m.get("chunk_id") or m.get("id") or "") for m in metas]
+    dids = [norm_doc_id(m.get("source_file") or m.get("doc_id") or "") for m in metas]
+
+    dim_errors = 0 if (len(mat) == 0 or (mat.ndim == 2 and mat.shape[1] == expected_dim)) else len(mat)
+    nan_inf_errors = int(np.sum(~np.all(np.isfinite(mat), axis=1))) if len(mat) > 0 else 0
+    norms = np.linalg.norm(mat.astype(np.float32), axis=1) if len(mat) > 0 else np.array([], dtype=np.float32)
+    l2_outliers = int(np.sum(np.abs(norms - 1.0) > 5e-3)) if len(norms) > 0 else 0
+    duplicate_ids = len(cids) - len(set(cids))
+
+    stats = _compute_matrix_audit_stats(
+        source_path=str(npy_path),
+        cids=cids,
+        dids=dids,
+        mat=mat,
+        expected_dim=expected_dim,
+        load_sec=time.perf_counter() - t0,
+        dim_errors=dim_errors,
+        nan_inf_errors=nan_inf_errors,
+        l2_outliers=l2_outliers,
+        duplicate_ids=duplicate_ids,
+        mean_l2_norm=round(float(np.mean(norms)), 6) if len(norms) > 0 else 0.0,
+    )
+    return cids, dids, mat, stats
+
+
+def load_collection_vectors(emb_dir: Path, subdir: str, jsonl_filename: str, expected_dim: int) -> Tuple[List[str], List[str], np.ndarray, Dict[str, Any]]:
+    pair = find_compact_pair(emb_dir, subdir)
+    if pair is not None:
+        return load_compact_fp16_vectors(pair[0], pair[1], expected_dim)
+    return stream_load_jsonl_vectors(find_vector_files(emb_dir, subdir, jsonl_filename), expected_dim)
+
+
 def stream_load_jsonl_vectors(
     jsonl_path: Optional[Union[Path, List[Path]]],
     expected_dim: int,
@@ -394,13 +480,9 @@ def evaluate_single_embedding_dir(
     rrf_k0: int = 60,
     top_n: int = 50,
 ) -> Dict[str, Any]:
-    qwen_paths = find_vector_files(emb_dir, "qwen3_text", "qwen3_text_vectors.jsonl")
-    jina_paths = find_vector_files(emb_dir, "jina_code", "jina_code_vectors.jsonl")
-    img_paths = find_vector_files(emb_dir, "book_images", "book_images_vectors.jsonl")
-
-    q_cids, q_dids, q_mat, q_stats = stream_load_jsonl_vectors(qwen_paths, 1024)
-    j_cids, j_dids, j_mat, j_stats = stream_load_jsonl_vectors(jina_paths, 768)
-    i_cids, _, _, i_stats = stream_load_jsonl_vectors(img_paths, 1024)
+    q_cids, q_dids, q_mat, q_stats = load_collection_vectors(emb_dir, "qwen3_text", "qwen3_text_vectors.jsonl", 1024)
+    j_cids, j_dids, j_mat, j_stats = load_collection_vectors(emb_dir, "jina_code", "jina_code_vectors.jsonl", 768)
+    i_cids, _, _, i_stats = load_collection_vectors(emb_dir, "book_images", "book_images_vectors.jsonl", 1024)
 
     overlap_tc = len(set(q_cids) & set(j_cids))
 
@@ -572,6 +654,47 @@ def evaluate_single_embedding_dir(
     return report
 
 
+def export_compact_to_jsonl(emb_dir: Path, out_jsonl_dir: Path, max_records_per_shard: int = 60000) -> None:
+    """Chuyển đổi định dạng compact_fp16 (.npy + meta.jsonl) sang *_vectors.jsonl (tự cắt shard <= ~1.5GB cho GitHub LFS)."""
+    specs = [
+        ("qwen3_text", "qwen3_text_vectors.jsonl", "Qwen/Qwen3-Embedding-0.6B", 1024),
+        ("jina_code", "jina_code_vectors.jsonl", "jinaai/jina-embeddings-v2-base-code", 768),
+        ("book_images", "book_images_vectors.jsonl", "Qwen/Qwen3-Embedding-0.6B", 1024),
+    ]
+    for subdir, filename, default_model, dim in specs:
+        pair = find_compact_pair(emb_dir, subdir)
+        if pair is None:
+            continue
+        nf, mf = pair
+        mat = np.load(nf).astype(np.float32)
+        metas = [json.loads(l) for l in mf.read_text(encoding="utf-8").splitlines() if l.strip()]
+        out_sub = out_jsonl_dir / subdir
+        out_sub.mkdir(parents=True, exist_ok=True)
+        stem, suffix = Path(filename).stem, Path(filename).suffix
+        if len(metas) <= max_records_per_shard:
+            shards = [(out_sub / filename, 0, len(metas))]
+        else:
+            shards = [
+                (out_sub / f"{stem}_part{p_idx:02d}{suffix}", s, min(len(metas), s + max_records_per_shard))
+                for p_idx, s in enumerate(range(0, len(metas), max_records_per_shard), start=1)
+            ]
+        for target, s, e in shards:
+            with open(target, "w", encoding="utf-8") as fh:
+                for m, vec in zip(metas[s:e], mat[s:e].tolist()):
+                    rec = {**m, "model_name": m.get("model") or default_model, "embedding_dimension": dim, "vector": vec}
+                    fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            print(f"Exported {e - s:,} vectors -> {target}")
+
+
+def has_any_vectors(emb_dir: Path) -> bool:
+    return any([
+        find_compact_pair(emb_dir, "qwen3_text"),
+        find_compact_pair(emb_dir, "jina_code"),
+        find_vector_files(emb_dir, "qwen3_text", "qwen3_text_vectors.jsonl"),
+        find_vector_files(emb_dir, "jina_code", "jina_code_vectors.jsonl"),
+    ])
+
+
 def main():
     parser = argparse.ArgumentParser(description="Đánh giá chất lượng & retrieval sau khi hoàn tất Embedding.")
     parser.add_argument("--embeddings-dir", type=Path, default=DEFAULT_EMBEDDINGS_DIR, help="Thư mục chứa qwen3_text/ và jina_code/")
@@ -580,11 +703,16 @@ def main():
     parser.add_argument("--query-embeddings", type=Path, default=DEFAULT_QUERY_EMB_CACHE, help="Cache JSON vector câu hỏi")
     parser.add_argument("--chunks-file", type=Path, default=None, help="File JSON chunks để chấm thêm Span_Hit@K")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Thư mục lưu báo cáo đầu ra")
+    parser.add_argument("--export-jsonl", type=Path, default=None, help="Xuất compact_fp16 ở --embeddings-dir sang JSONL tại thư mục này")
     parser.add_argument("--encode-queries", action="store_true", help="Tự mã hóa câu hỏi bằng Qwen3/Jina nếu chưa có cache")
     parser.add_argument("--audit-only", action="store_true", help="Chỉ kiểm toán chất lượng vector JSONL (không cần query embeddings)")
     parser.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
     parser.add_argument("--rrf-k0", type=int, default=60)
     args = parser.parse_args()
+
+    if args.export_jsonl is not None:
+        export_compact_to_jsonl(args.embeddings_dir, args.export_jsonl)
+        return
 
     chunks_text_map: Dict[str, str] = {}
     chunks_candidate = args.chunks_file or (DEFAULT_CHUNKS_FILE if DEFAULT_CHUNKS_FILE.exists() else None)
@@ -604,7 +732,7 @@ def main():
         compare_root = BASE_DIR
     if compare_root is not None:
         for sub in sorted(compare_root.iterdir()):
-            if sub.is_dir() and (find_vector_files(sub, "qwen3_text", "qwen3_text_vectors.jsonl") or find_vector_files(sub, "jina_code", "jina_code_vectors.jsonl")):
+            if sub.is_dir() and has_any_vectors(sub):
                 targets.append((sub.name, sub))
         assert targets, f"Không tìm thấy bộ vectors nào trong {compare_root}"
     else:

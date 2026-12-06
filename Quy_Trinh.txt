@@ -13,14 +13,14 @@ Cau truc nhanh chunking-comparison hien tai:
 - 06_ast_aware_contextual/     (06_ast_aware_contextual.json + embeddings/)
 - 07_json_structured/          (07_json_structured.json + embeddings/)
 - COMPARISON_SUMMARY.md/.json  (Thong ke cau truc 7 phuong phap)
-- kaggle/Kaggle_Embedding_Pipeline_GPU.ipynb
+- kaggle/embedding_7_chunking.ipynb
 - benchmark/eval_queries_100_331docs.json (+ eval_queries_100_331docs_audit.json)
 - eval/evaluate_post_embedding.py
 
 ------------------------------------------------------------------------------
 BUOC 1: HOAN TAT EMBEDDING TREN KAGGLE (NHANH chunking-comparison)
 ------------------------------------------------------------------------------
-1. Mo notebook `kaggle/Kaggle_Embedding_Pipeline_GPU.ipynb` tren Kaggle
+1. Mo notebook `kaggle/embedding_7_chunking.ipynb` tren Kaggle
    (bat Accelerator: GPU T4 x2 hoac P100, Internet: On).
 2. Chia nhau chay lan luot cho tung file chunk:
    - `01_fixed_size.json`
@@ -32,10 +32,11 @@ BUOC 1: HOAN TAT EMBEDDING TREN KAGGLE (NHANH chunking-comparison)
    - `07_json_structured.json`
    Luu y: `image_chunks.json` (collection `book_images`) chi can chay 1 lan duy nhat.
 3. Tai ket qua vector tu Kaggle ve va dat vao dung thu muc `embeddings/` cua tung
-   phuong phap:
+   phuong phap (ho tro ca dinh dang compact `vectors.fp16.npy` + `meta.jsonl`
+   lan `*_vectors.jsonl` truyen thong):
      <ten_phuong_phap>/embeddings/
-     ├── qwen3_text/qwen3_text_vectors.jsonl
-     └── jina_code/jina_code_vectors.jsonl
+     ├── qwen3_text/ (vectors.fp16.npy + meta.jsonl hoac qwen3_text_vectors.jsonl)
+     └── jina_code/  (vectors.fp16.npy + meta.jsonl hoac jina_code_vectors.jsonl)
 
 ------------------------------------------------------------------------------
 BUOC 2: KIEM TOAN VECTOR & DANH GIA RETRIEVAL 7 PHUONG PHAP
@@ -75,13 +76,9 @@ BUOC 4: CHUYEN VE NHANH main, NAP CHROMADB & TEST WEB
 ------------------------------------------------------------------------------
 1. Chuyen ve nhanh chinh:
      git checkout main
-2. Copy cap vector cua phuong phap thang cuoc (`qwen3_text_vectors.jsonl`,
-   `jina_code_vectors.jsonl`) va `book_images_vectors.jsonl` vao:
-     `data/08_rag_dataset/embeddings/`
-   Va copy file chunk JSON tuong ung vao:
-     `data/06_rag_dataset/chunks/all_chunks.json`
-   (Luu y: kiem tra field `id` / `chunk_id` va `metadata.source_file` khop voi
-    `scripts/ingestion/ingest_to_chromadb.py`).
+2. Copy cap vector cua phuong phap thang cuoc (neu dang o dang `compact_fp16`,
+   chay `python eval/evaluate_post_embedding.py --embeddings-dir <phuong_phap_thang> --export-jsonl data/08_rag_dataset/embeddings`
+   de xuat ra `*_vectors.jsonl`) va file chunk JSON tuong ung vao `main`.
 3. Nap du lieu vao ChromaDB (`data/09_chromadb/`):
      python scripts/ingestion/ingest_to_chromadb.py
      python scripts/ingestion/ingest_images_to_chromadb.py
