@@ -34,8 +34,19 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3-flash-preview"
     CHROMA_DB_DIR: str = "data/09_chromadb"
-    RAG_TOP_K: int = 4
-    RAG_RRF_K0: int = 60
+    RAG_TOP_K: int = 5
+    RAG_DENSE_TOP_K: int = 100
+    RAG_LEXICAL_TOP_K: int = 100
+    RAG_RRF_K0: int = 40
+    RAG_DENSE_WEIGHT: float = 1.0
+    RAG_LEXICAL_WEIGHT: float = 0.8
+    RAG_RRF_CANDIDATE_TOP_K: int = 25
+    RAG_ENABLE_RERANKER: bool = True
+    RAG_RERANKER_MODEL: str = "BAAI/bge-reranker-v2-m3"
+    RAG_TOP_K_RERANK: int = 15
+    RAG_RERANKER_WEIGHT: float = 0.85
+    RAG_RRF_BLEND_WEIGHT: float = 0.15
+    RAG_CHUNKS_PATH: str = "data/06_rag_dataset/chunks/all_chunks.json"
     RAG_BENCHMARK_EMBEDDINGS_PATH: str = "data/04_benchmark/benchmark_36q_query_embeddings.json"
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")

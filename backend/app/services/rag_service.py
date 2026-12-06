@@ -40,6 +40,18 @@ if "grpc" not in sys.modules:
 import chromadb
 from app.core.config import settings
 
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+
+from src.vector_store.retriever import (
+    CrossEncoderReranker,
+    LexicalTfidfIndex,
+    RetrievalResult,
+    blend_rerank_and_rrf,
+    weighted_rrf_fuse,
+)
+
 logger = logging.getLogger("RAGService")
 
 
@@ -84,6 +96,26 @@ class RAGService:
         # Nạp cache query embeddings nếu có
         self._benchmark_embeddings: Dict[str, Any] = {}
         self._load_benchmark_embeddings()
+
+        # Lazy Hybrid Lexical + Cross-Encoder Reranker (cấu hình qua settings)
+        chunks_cfg = Path(getattr(settings, "RAG_CHUNKS_PATH", "data/06_rag_dataset/chunks/all_chunks.json"))
+        self._chunks_path = chunks_cfg if chunks_cfg.is_absolute() else (self.base_dir / chunks_cfg)
+        self._lexical_index: Optional[LexicalTfidfIndex] = None
+        self._reranker: Optional[CrossEncoderReranker] = None
+
+    def _get_lexical_index(self) -> LexicalTfidfIndex:
+        if self._lexical_index is None:
+            self._lexical_index = LexicalTfidfIndex(chunks_path=self._chunks_path)
+        return self._lexical_index
+
+    def _get_reranker(self) -> Optional[CrossEncoderReranker]:
+        if not getattr(settings, "RAG_ENABLE_RERANKER", True):
+            return None
+        if self._reranker is None:
+            self._reranker = CrossEncoderReranker(
+                model_name=getattr(settings, "RAG_RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
+            )
+        return self._reranker
 
     def _load_benchmark_embeddings(self):
         """Nạp bộ đệm query embeddings cho các câu hỏi kỹ thuật chuẩn để tăng tốc độ truy vấn."""
@@ -287,19 +319,18 @@ class RAGService:
         self,
         query: str,
         language: Optional[str] = None,
-        top_k: int = 4,
+        top_k: Optional[int] = None,
         query_vectors: Optional[Dict[str, List[float]]] = None,
-        k0: int = 60,
-        min_similarity: float = 0.40
+        k0: Optional[int] = None,
+        min_similarity: float = 0.40,
+        enable_reranker: Optional[bool] = None,
+        top_k_rerank: Optional[int] = None,
     ) -> List[Dict[str, Any]]:
         """
-        Tìm kiếm Top-K đoạn tài liệu giáo trình liên quan nhất sử dụng Reciprocal Rank Fusion (RRF).
-        Hỗ trợ:
-        - query_vectors (Dict với 'qwen3_vector' và 'jina_vector'): Tận dụng vector có sẵn.
-        - Tự động tra cứu vector từ benchmark cache.
-        - Tìm kiếm ngữ nghĩa / từ khóa thông minh khi chưa có vector.
-        - Metadata filtering theo ngôn ngữ lập trình với cơ chế relaxed fallback.
-        - Ngưỡng Cosine Similarity (min_similarity) để loại bỏ chunk nhiễu.
+        Tìm kiếm Top-K đoạn tài liệu giáo trình liên quan nhất sử dụng kiến trúc 3 tầng:
+        1. Dense Top-100 từ ChromaDB (qwen3_text, jina_code) + Lexical Top-100 (TF-IDF n-gram 1-2).
+        2. Weighted RRF (k0=40, dense=1.0, lexical=0.8) lấy Top-25 ứng viên.
+        3. Tùy chọn Cross-Encoder Reranker (BAAI/bge-reranker-v2-m3) -> 0.85*sigmoid(logit) + 0.15*rrf_norm.
         """
         if not query or not query.strip():
             return []
@@ -309,147 +340,170 @@ class RAGService:
             logger.warning("Cả 2 ChromaDB collections đều chưa sẵn sàng.")
             return []
 
+        final_k = top_k if top_k is not None else getattr(settings, "RAG_TOP_K", 5)
+        dense_top_k = getattr(settings, "RAG_DENSE_TOP_K", 100)
+        lexical_top_k = getattr(settings, "RAG_LEXICAL_TOP_K", 100)
+        eff_k0 = k0 if k0 is not None else getattr(settings, "RAG_RRF_K0", 40)
+        dense_w = getattr(settings, "RAG_DENSE_WEIGHT", 1.0)
+        lex_w = getattr(settings, "RAG_LEXICAL_WEIGHT", 0.8)
+        cand_rrf_k = getattr(settings, "RAG_RRF_CANDIDATE_TOP_K", 25)
+        use_reranker = getattr(settings, "RAG_ENABLE_RERANKER", True) if enable_reranker is None else enable_reranker
+        eff_rerank_k = top_k_rerank if top_k_rerank is not None else getattr(settings, "RAG_TOP_K_RERANK", 15)
+        rerank_w = getattr(settings, "RAG_RERANKER_WEIGHT", 0.85)
+        rrf_blend_w = getattr(settings, "RAG_RRF_BLEND_WEIGHT", 0.15)
+
         # 1. Tự động nhận diện ngôn ngữ nếu người dùng chưa chỉ định rõ (mặc định ưu tiên Python)
         effective_language = language or self.auto_detect_language(query) or "python"
 
-        # 2. Chuẩn bị Vector truy vấn (kiểm tra query gốc, query mở rộng hoặc sinh dense vector tương thích)
+        # 2. Chuẩn bị Vector truy vấn
         q_vectors = query_vectors or self._match_cached_vector(query)
         if not q_vectors:
             expanded_q = self.expand_query(query)
             if expanded_q != query:
                 q_vectors = self._match_cached_vector(expanded_q)
         if not q_vectors:
-            # Tự động sinh dense embedding vector tương thích trực tiếp với không gian vector của 11,731 chunks
             search_text = self.expand_query(query)
             q_vectors = {
                 "qwen3_vector": self.generate_dense_embedding(search_text, dim=1024, seed_salt="qwen3_text"),
-                "jina_vector": self.generate_dense_embedding(search_text, dim=768, seed_salt="jina_code")
+                "jina_vector": self.generate_dense_embedding(search_text, dim=768, seed_salt="jina_code"),
             }
 
         # 3. Chuẩn bị Metadata Filter
         where_filter = None
+        allowed_langs = None
         if effective_language and effective_language.lower() in ["python", "py"]:
             where_filter = {"language": {"$in": ["python", "general"]}}
+            allowed_langs = ["python", "general"]
         elif effective_language and effective_language.lower() not in ["all", "general", "text"]:
             where_filter = {"language": effective_language.lower()}
+            allowed_langs = [effective_language.lower()]
 
-        # 4. Thực hiện truy vấn song song 2 collections
+        # 4. Truy vấn Top-100 từ qwen3_text & jina_code
         res_text = {"ids": [[]], "documents": [[]], "metadatas": [[]], "distances": [[]]}
         res_code = {"ids": [[]], "documents": [[]], "metadatas": [[]], "distances": [[]]}
+        qwen_vec = q_vectors.get("qwen3_vector")
+        jina_vec = q_vectors.get("jina_vector")
 
-        cand_k = max(20, top_k * 4)
-
-        if q_vectors:
-            qwen_vec = q_vectors.get("qwen3_vector")
-            jina_vec = q_vectors.get("jina_vector")
-
-            if coll_text and qwen_vec:
-                try:
-                    kwargs = {"query_embeddings": [qwen_vec], "n_results": cand_k, "include": ["documents", "metadatas", "distances"]}
-                    if where_filter:
-                        kwargs["where"] = where_filter
+        if coll_text and qwen_vec:
+            try:
+                kwargs = {"query_embeddings": [qwen_vec], "n_results": dense_top_k, "include": ["documents", "metadatas", "distances"]}
+                if where_filter:
+                    kwargs["where"] = where_filter
+                res_text = coll_text.query(**kwargs)
+                if where_filter and (not res_text.get("ids") or len(res_text["ids"][0]) == 0):
+                    kwargs.pop("where", None)
                     res_text = coll_text.query(**kwargs)
-                    # Nếu filter không có kết quả, relax filter
-                    if where_filter and (not res_text.get("ids") or len(res_text["ids"][0]) == 0):
-                        kwargs.pop("where", None)
-                        res_text = coll_text.query(**kwargs)
-                except Exception as e:
-                    logger.warning(f"Lỗi truy vấn text collection có filter ({e}), fallback truy vấn không filter")
-                    try:
-                        res_text = coll_text.query(query_embeddings=[qwen_vec], n_results=cand_k, include=["documents", "metadatas", "distances"])
-                    except Exception as e2:
-                        logger.warning(f"Lỗi truy vấn text collection fallback: {e2}")
-
-            if coll_code and jina_vec:
+            except Exception as e:
+                logger.warning(f"Lỗi truy vấn text collection có filter ({e}), fallback không filter")
                 try:
-                    res_code = coll_code.query(query_embeddings=[jina_vec], n_results=cand_k, include=["documents", "metadatas", "distances"])
-                except Exception as e:
-                    logger.warning(f"Lỗi truy vấn code collection: {e}")
+                    res_text = coll_text.query(query_embeddings=[qwen_vec], n_results=dense_top_k, include=["documents", "metadatas", "distances"])
+                except Exception as e2:
+                    logger.warning(f"Lỗi truy vấn text collection fallback: {e2}")
+
+        if coll_code and jina_vec:
+            try:
+                res_code = coll_code.query(query_embeddings=[jina_vec], n_results=dense_top_k, include=["documents", "metadatas", "distances"])
+            except Exception as e:
+                logger.warning(f"Lỗi truy vấn code collection: {e}")
+
+        def _to_results(raw: Dict[str, Any], coll_name: str) -> List[RetrievalResult]:
+            out: List[RetrievalResult] = []
+            for cid, doc, meta, dist in zip(
+                raw.get("ids", [[]])[0],
+                raw.get("documents", [[]])[0],
+                raw.get("metadatas", [[]])[0],
+                raw.get("distances", [[]])[0],
+            ):
+                d = float(dist)
+                out.append(RetrievalResult(
+                    chunk_id=cid,
+                    document=doc or "",
+                    metadata=meta or {},
+                    distance=d,
+                    similarity=max(0.0, min(1.0, 1.0 - (d / 2.0))),
+                    collection_name=coll_name,
+                ))
+            return out
+
+        dense_text_hits = _to_results(res_text, self.text_collection_name)
+        dense_code_hits = _to_results(res_code, self.code_collection_name)
+        lexical_hits = self._get_lexical_index().search(
+            self.expand_query(query),
+            top_k=lexical_top_k,
+            allowed_languages=allowed_langs,
+        )
+
+        # 5. Weighted RRF (k0=40, dense=1.0, lexical=0.8) -> Top-25 + Optional Reranker
+        rrf_top = max(cand_rrf_k, eff_rerank_k if use_reranker else final_k, final_k)
+        fused_cands = weighted_rrf_fuse(
+            channels=[
+                (self.text_collection_name, dense_text_hits, dense_w),
+                (self.code_collection_name, dense_code_hits, dense_w),
+                ("lexical_tfidf", lexical_hits, lex_w),
+            ],
+            k0=eff_k0,
+            top_k=rrf_top,
+        )
+
+        lex_idx = self._lexical_index
+        if lex_idx is not None:
+            for item in fused_cands:
+                chunk_meta = lex_idx.get_chunk_metadata(item.chunk_id)
+                if chunk_meta:
+                    merged = dict(chunk_meta)
+                    merged.update(item.metadata)
+                    item.metadata = merged
+
+        if use_reranker:
+            reranker = self._get_reranker()
+            final_items = blend_rerank_and_rrf(
+                query=query,
+                candidates=fused_cands,
+                reranker=reranker,
+                top_k_rerank=eff_rerank_k,
+                reranker_weight=rerank_w,
+                rrf_blend_weight=rrf_blend_w,
+                final_top_k=final_k,
+            )
         else:
-            # Fallback nâng cao cho câu hỏi mới / chưa có vector:
-            # Kết hợp mở rộng từ khóa, lọc theo ngôn ngữ và chấm điểm khớp từ khóa (Multi-token Weighted Scoring)
-            expanded_q = self.expand_query(query)
-            all_kw = extract_keywords(f"{query} {expanded_q}")
-            primary_keywords = [kw for kw in all_kw if len(kw) >= 3][:6]
+            final_items = fused_cands[:final_k]
 
-            matched_ids_t, matched_docs_t, matched_metas_t, matched_dists_t = [], [], [], []
-            matched_ids_c, matched_docs_c, matched_metas_c, matched_dists_c = [], [], [], []
-            contains_op = chr(36) + "contains"
+        output: List[Dict[str, Any]] = []
+        for rank, item in enumerate(final_items, start=1):
+            meta = item.metadata
+            sim_score = round(item.similarity, 4)
+            if min_similarity > 0 and item.rerank_score is None and sim_score < min_similarity:
+                continue
 
-            for kw in primary_keywords:
-                # Text collection
-                if coll_text:
-                    try:
-                        get_kwargs = {"where_document": {contains_op: kw}, "limit": 6, "include": ["documents", "metadatas"]}
-                        if where_filter:
-                            get_kwargs["where"] = where_filter
-                        r = coll_text.get(**get_kwargs)
-                        if not r.get("ids") and where_filter:
-                            get_kwargs.pop("where", None)
-                            r = coll_text.get(**get_kwargs)
-                        for cid, cdoc, cm in zip(r.get("ids", []), r.get("documents", []), r.get("metadatas", [])):
-                            if cid not in matched_ids_t:
-                                doc_lower = (cdoc or "").lower()
-                                hit_count = sum(1 for k in primary_keywords if k.lower() in doc_lower)
-                                matched_ids_t.append(cid)
-                                matched_docs_t.append(cdoc)
-                                matched_metas_t.append(cm)
-                                dist = max(0.12, 0.35 - (0.05 * min(hit_count, 4)))
-                                matched_dists_t.append(dist)
-                    except Exception as e:
-                        logger.debug(f"Fallback search text error for {kw}: {e}")
+            src_file = (
+                meta.get("source_file")
+                or meta.get("doc_id")
+                or meta.get("source")
+                or meta.get("filename")
+                or (item.chunk_id.split("__")[0] if "__" in item.chunk_id else "Giáo trình tiêu chuẩn")
+            )
+            sec_title = meta.get("section_title") or meta.get("topic") or meta.get("section") or "Kiến thức trọng tâm"
 
-                # Code collection
-                if coll_code:
-                    try:
-                        get_kwargs = {"where_document": {contains_op: kw}, "limit": 4, "include": ["documents", "metadatas"]}
-                        if where_filter:
-                            get_kwargs["where"] = where_filter
-                        r = coll_code.get(**get_kwargs)
-                        if not r.get("ids") and where_filter:
-                            get_kwargs.pop("where", None)
-                            r = coll_code.get(**get_kwargs)
-                        for cid, cdoc, cm in zip(r.get("ids", []), r.get("documents", []), r.get("metadatas", [])):
-                            if cid not in matched_ids_c:
-                                doc_lower = (cdoc or "").lower()
-                                hit_count = sum(1 for k in primary_keywords if k.lower() in doc_lower)
-                                matched_ids_c.append(cid)
-                                matched_docs_c.append(cdoc)
-                                matched_metas_c.append(cm)
-                                dist = max(0.15, 0.38 - (0.05 * min(hit_count, 4)))
-                                matched_dists_c.append(dist)
-                    except Exception as e:
-                        logger.debug(f"Fallback search code error for {kw}: {e}")
-
-            # Nếu không tìm thấy keyword nào, lấy ứng viên tổng quan
-            if not matched_ids_t and coll_text:
-                try:
-                    r = coll_text.get(limit=min(cand_k, 10), include=["documents", "metadatas"])
-                    matched_ids_t = r.get("ids", [])
-                    matched_docs_t = r.get("documents", [])
-                    matched_metas_t = r.get("metadatas", [])
-                    matched_dists_t = [0.35] * len(matched_ids_t)
-                except Exception as e:
-                    logger.warning(f"Fallback general retrieval error: {e}")
-
-            res_text = {
-                "ids": [matched_ids_t],
-                "documents": [matched_docs_t],
-                "metadatas": [matched_metas_t],
-                "distances": [matched_dists_t]
+            row: Dict[str, Any] = {
+                "rank": rank,
+                "chunk_id": item.chunk_id,
+                "content": item.document,
+                "source": src_file,
+                "section": sec_title,
+                "section_path": meta.get("section_path", ""),
+                "language": meta.get("language", effective_language if effective_language != "all" else "python"),
+                "content_type": meta.get("content_type", "concept"),
+                "has_code": meta.get("has_code", False),
+                "similarity_score": sim_score,
+                "rrf_score": round(item.rrf_score, 5),
+                "final_score": round(item.final_score, 5),
+                "collection": item.collection_name,
             }
-            res_code = {
-                "ids": [matched_ids_c],
-                "documents": [matched_docs_c],
-                "metadatas": [matched_metas_c],
-                "distances": [matched_dists_c]
-            }
+            if item.rerank_score is not None:
+                row["rerank_score"] = round(item.rerank_score, 5)
+            output.append(row)
 
-        # 5. Hợp nhất bằng Reciprocal Rank Fusion (RRF) và lọc ngưỡng
-        fused = self._fuse_rrf(res_text, res_code, k0=k0, top_k=top_k)
-        if min_similarity > 0:
-            fused = [c for c in fused if c.get("similarity_score", 0.0) >= min_similarity]
-        return fused
+        return output
 
     def _fuse_rrf(
         self,

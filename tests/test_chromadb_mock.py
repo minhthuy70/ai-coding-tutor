@@ -269,3 +269,79 @@ def test_batch_ingestion_and_resume_mock():
     finally:
         if temp_path.exists():
             temp_path.unlink()
+
+
+def test_hybrid_search_lexical_rrf_and_reranker_mock():
+    """Verify 3-stage Hybrid Dense + Lexical TF-IDF RRF + CrossEncoder reranker blend."""
+    from src.vector_store.retriever import CrossEncoderReranker, LexicalTfidfIndex
+
+    mock_client = MockChromaClient()
+    cfg = VectorStoreConfig(
+        dense_top_k=100,
+        lexical_top_k=100,
+        rrf_k0=40,
+        dense_weight=1.0,
+        lexical_weight=0.8,
+        rrf_candidate_top_k=25,
+        enable_reranker=True,
+        top_k_rerank=4,
+        reranker_weight=0.85,
+        rrf_blend_weight=0.15,
+        final_top_k=2,
+    )
+    manager = ChromaManager(config=cfg, client=mock_client)
+    qwen_coll = manager.get_or_create_collection(cfg.qwen3.name)
+    jina_coll = manager.get_or_create_collection(cfg.jina.name)
+
+    qwen_coll.upsert(
+        ids=["c_dense_only", "c_both"],
+        embeddings=[[1.0, 0.0], [0.5, 0.5]],
+        documents=["Generic explanation of sorting arrays", "Python quicksort partition pivot recursion guide"],
+        metadatas=[{"language": "python"}, {"language": "python"}],
+    )
+    jina_coll.upsert(
+        ids=["c_code_miss"],
+        embeddings=[[0.9, 0.1]],
+        documents=["def bubblesort(arr): return arr"],
+        metadatas=[{"language": "python"}],
+    )
+
+    lex_index = LexicalTfidfIndex(chunks=[
+        {"chunk_id": "c_dense_only", "doc_id": "doc1", "language": "python", "text": "Generic explanation of sorting arrays"},
+        {"chunk_id": "c_both", "doc_id": "doc2", "language": "python", "text": "Python quicksort partition pivot recursion guide"},
+        {"chunk_id": "c_lex_win", "doc_id": "doc3", "language": "python", "text": "quicksort pivot hoare partition exact implementation"},
+    ])
+    mock_reranker = CrossEncoderReranker(
+        score_fn=lambda q, docs: [4.0 if "hoare" in d else (-1.0 if "arrays" in d else 1.5) for d in docs]
+    )
+    retriever = ChromaRetriever(
+        chroma_manager=manager,
+        config=cfg,
+        lexical_index=lex_index,
+        reranker=mock_reranker,
+    )
+
+    # Without reranker: RRF fusion promotes dense+lexical candidate
+    rrf_only = retriever.hybrid_search(
+        query_text="quicksort pivot hoare partition",
+        qwen3_vector=[1.0, 0.0],
+        jina_vector=[1.0, 0.0],
+        enable_reranker=False,
+        top_k=3,
+    )
+    assert len(rrf_only) == 3
+    assert all(r.rrf_score > 0 for r in rrf_only)
+    assert all(r.rerank_score is None for r in rrf_only)
+
+    # With reranker (top_k_rerank=3 -> final_top_k=2): exact hoare match wins
+    reranked = retriever.hybrid_search(
+        query_text="quicksort pivot hoare partition",
+        qwen3_vector=[1.0, 0.0],
+        jina_vector=[1.0, 0.0],
+        enable_reranker=True,
+        top_k=2,
+    )
+    assert len(reranked) == 2
+    assert reranked[0].chunk_id == "c_lex_win"
+    assert reranked[0].rerank_score is not None and reranked[0].rerank_score > 0.9
+    assert reranked[0].final_score > reranked[1].final_score

@@ -64,7 +64,7 @@ def main():
     print(f"\n📂 Đang nạp all_chunks.json ({all_chunks_file})...")
     with open(all_chunks_file, "r", encoding="utf-8") as f:
         all_chunks_data = json.load(f)
-    chunks_map = {c["id"]: c for c in all_chunks_data}
+    chunks_map = {str(c.get("chunk_id") or c["id"]): c for c in all_chunks_data}
     print(f"✅ Đã nạp thành công {len(chunks_map):,} document chunks vào bộ nhớ.")
     assert len(chunks_map) > 0, f"File all_chunks.json rỗng!"
 

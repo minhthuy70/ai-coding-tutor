@@ -36,7 +36,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_EMBEDDINGS_DIR = BASE_DIR / "data" / "08_rag_dataset" / "embeddings"
 DEFAULT_QUERIES_FILE = BASE_DIR / "data" / "04_benchmark" / "eval_queries_100_331docs.json"
 DEFAULT_QUERY_EMB_CACHE = BASE_DIR / "data" / "04_benchmark" / "eval_queries_100_331docs_embeddings.json"
-DEFAULT_CHUNKS_FILE = BASE_DIR / "data" / "06_rag_dataset" / "chunks" / "all_chunks_json.json"
+DEFAULT_CHUNKS_FILE = BASE_DIR / "data" / "06_rag_dataset" / "chunks" / "all_chunks.json"
 DEFAULT_OUT_DIR = BASE_DIR / "reports" / "post_embedding_eval"
 
 QWEN_MODEL = "Qwen/Qwen3-Embedding-0.6B"
