@@ -1,0 +1,1504 @@
+{
+  "benchmark_queries_audit": {
+    "total_queries": 100,
+    "corpus_size": 331,
+    "cached_api_queries": 58,
+    "offline_generated_queries": 42,
+    "vi_count": 30,
+    "en_count": 70,
+    "modality_distribution": {
+      "text": 61,
+      "code": 12,
+      "hybrid": 27
+    },
+    "category_distribution": {
+      "code_example": 43,
+      "concept": 36,
+      "debugging": 18,
+      "table_or_comparison": 3
+    },
+    "max_consecutive_overlap_words_max": 6,
+    "max_consecutive_overlap_words_mean": 2.25,
+    "lexical_jaccard_mean": 0.1141,
+    "lexical_jaccard_max": 0.2333
+  },
+  "methods": {
+    "01_fixed_size": {
+      "chunk_structure": {
+        "file": "01_fixed_size.json",
+        "total_chunks": 38345,
+        "code_chunks": 21577,
+        "code_pct": 56.27,
+        "mean_tokens": 498.08,
+        "median_tokens": 500.0,
+        "p95_tokens": 500,
+        "max_tokens": 503,
+        "unclosed_code_blocks": 8208,
+        "unclosed_code_pct": 21.41,
+        "short_chunks_lt30_pct": 0.0,
+        "over_750_tokens": 0,
+        "size_mb": 86.68,
+        "label": "Fixed-size (500 tok, 50 overlap)"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-05T18:38:17.340846+00:00",
+        "chunk_input_file": "01_fixed_size.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 35965,
+            "completed_vectors": 35965,
+            "failures_count": 0,
+            "inference_time_sec": 2130.56,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 2380,
+            "completed_vectors": 2380,
+            "failures_count": 0,
+            "inference_time_sec": 41.0,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 38345,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "01_fixed_size",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\01_fixed_size",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\01_fixed_size\\embeddings\\qwen3_text\\qwen3_text_vectors.jsonl",
+            "count": 35965,
+            "unique_docs": 331,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.2198,
+            "load_sec": 19.96
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\01_fixed_size\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 2380,
+            "unique_docs": 216,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.000003,
+            "isotropy_mean_cosine": 0.1388,
+            "load_sec": 0.69
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 38345,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 1.101,
+          "overall": {
+            "count": 100,
+            "Hit@5": 36.0,
+            "Recall@5": 23.57,
+            "MRR@10": 0.2519,
+            "nDCG@10": 0.2202,
+            "Evidence_Coverage@5": 33.19,
+            "Doc_Hit@1": 20.0,
+            "Doc_Hit@3": 39.0,
+            "Doc_Hit@5": 53.0,
+            "Doc_Recall@5": 53.0,
+            "Doc_Recall@10": 67.0,
+            "Doc_MRR@10": 0.3325,
+            "Doc_nDCG@10": 0.4123
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 32.86,
+              "Recall@5": 22.43,
+              "MRR@10": 0.216,
+              "nDCG@10": 0.1982,
+              "Evidence_Coverage@5": 29.95,
+              "Doc_Hit@1": 17.14,
+              "Doc_Hit@3": 37.14,
+              "Doc_Hit@5": 48.57,
+              "Doc_Recall@5": 48.57,
+              "Doc_Recall@10": 65.71,
+              "Doc_MRR@10": 0.3036,
+              "Doc_nDCG@10": 0.3866
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 43.33,
+              "Recall@5": 26.25,
+              "MRR@10": 0.3356,
+              "nDCG@10": 0.2715,
+              "Evidence_Coverage@5": 40.76,
+              "Doc_Hit@1": 26.67,
+              "Doc_Hit@3": 43.33,
+              "Doc_Hit@5": 63.33,
+              "Doc_Recall@5": 63.33,
+              "Doc_Recall@10": 70.0,
+              "Doc_MRR@10": 0.4,
+              "Doc_nDCG@10": 0.4723
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 44.19,
+              "Recall@5": 23.74,
+              "MRR@10": 0.3235,
+              "nDCG@10": 0.2438,
+              "Evidence_Coverage@5": 39.44,
+              "Doc_Hit@1": 25.58,
+              "Doc_Hit@3": 41.86,
+              "Doc_Hit@5": 62.79,
+              "Doc_Recall@5": 62.79,
+              "Doc_Recall@10": 72.09,
+              "Doc_MRR@10": 0.3874,
+              "Doc_nDCG@10": 0.4666
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 36.11,
+              "Recall@5": 26.02,
+              "MRR@10": 0.237,
+              "nDCG@10": 0.2286,
+              "Evidence_Coverage@5": 33.99,
+              "Doc_Hit@1": 19.44,
+              "Doc_Hit@3": 44.44,
+              "Doc_Hit@5": 47.22,
+              "Doc_Recall@5": 47.22,
+              "Doc_Recall@10": 63.89,
+              "Doc_MRR@10": 0.3272,
+              "Doc_nDCG@10": 0.4008
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 11.11,
+              "Recall@5": 11.11,
+              "MRR@10": 0.0832,
+              "nDCG@10": 0.1041,
+              "Evidence_Coverage@5": 11.11,
+              "Doc_Hit@1": 5.56,
+              "Doc_Hit@3": 22.22,
+              "Doc_Hit@5": 38.89,
+              "Doc_Recall@5": 38.89,
+              "Doc_Recall@10": 61.11,
+              "Doc_MRR@10": 0.1981,
+              "Doc_nDCG@10": 0.295
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 66.67,
+              "Recall@5": 66.67,
+              "MRR@10": 0.4167,
+              "nDCG@10": 0.4769,
+              "Evidence_Coverage@5": 66.67,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.4167,
+              "Doc_nDCG@10": 0.4769
+            }
+          }
+        }
+      }
+    },
+    "02_recursive_markdown": {
+      "chunk_structure": {
+        "file": "02_recursive_markdown.json",
+        "total_chunks": 98910,
+        "code_chunks": 25650,
+        "code_pct": 25.93,
+        "mean_tokens": 173.62,
+        "median_tokens": 92.0,
+        "p95_tokens": 609,
+        "max_tokens": 640,
+        "unclosed_code_blocks": 5448,
+        "unclosed_code_pct": 5.51,
+        "short_chunks_lt30_pct": 19.42,
+        "over_750_tokens": 0,
+        "size_mb": 93.02,
+        "label": "Recursive / Markdown Header"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-05T21:32:34.526742+00:00",
+        "chunk_input_file": "02_recursive_markdown.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 93216,
+            "completed_vectors": 93216,
+            "failures_count": 0,
+            "inference_time_sec": 4972.13,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 5694,
+            "completed_vectors": 5694,
+            "failures_count": 0,
+            "inference_time_sec": 97.8,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 98910,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "02_recursive_markdown",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\02_recursive_markdown",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\02_recursive_markdown\\embeddings\\qwen3_text\\qwen3_text_vectors_part01.jsonl, D:\\GITHUB\\ai-coding-tutor\\02_recursive_markdown\\embeddings\\qwen3_text\\qwen3_text_vectors_part02.jsonl",
+            "count": 93216,
+            "unique_docs": 329,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.2197,
+            "load_sec": 50.3
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\02_recursive_markdown\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 5694,
+            "unique_docs": 260,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 0.999997,
+            "isotropy_mean_cosine": 0.1347,
+            "load_sec": 1.65
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 98910,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 0.812,
+          "overall": {
+            "count": 100,
+            "Hit@5": 48.0,
+            "Recall@5": 31.36,
+            "MRR@10": 0.3336,
+            "nDCG@10": 0.2904,
+            "Evidence_Coverage@5": 42.61,
+            "Doc_Hit@1": 28.0,
+            "Doc_Hit@3": 48.0,
+            "Doc_Hit@5": 58.0,
+            "Doc_Recall@5": 58.0,
+            "Doc_Recall@10": 74.0,
+            "Doc_MRR@10": 0.4093,
+            "Doc_nDCG@10": 0.4871
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 44.29,
+              "Recall@5": 30.75,
+              "MRR@10": 0.2976,
+              "nDCG@10": 0.2795,
+              "Evidence_Coverage@5": 41.0,
+              "Doc_Hit@1": 22.86,
+              "Doc_Hit@3": 42.86,
+              "Doc_Hit@5": 50.0,
+              "Doc_Recall@5": 50.0,
+              "Doc_Recall@10": 68.57,
+              "Doc_MRR@10": 0.3481,
+              "Doc_nDCG@10": 0.4268
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 56.67,
+              "Recall@5": 32.8,
+              "MRR@10": 0.4178,
+              "nDCG@10": 0.3161,
+              "Evidence_Coverage@5": 46.38,
+              "Doc_Hit@1": 40.0,
+              "Doc_Hit@3": 60.0,
+              "Doc_Hit@5": 76.67,
+              "Doc_Recall@5": 76.67,
+              "Doc_Recall@10": 86.67,
+              "Doc_MRR@10": 0.5523,
+              "Doc_nDCG@10": 0.6278
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 53.49,
+              "Recall@5": 29.83,
+              "MRR@10": 0.4142,
+              "nDCG@10": 0.3184,
+              "Evidence_Coverage@5": 43.13,
+              "Doc_Hit@1": 34.88,
+              "Doc_Hit@3": 48.84,
+              "Doc_Hit@5": 62.79,
+              "Doc_Recall@5": 62.79,
+              "Doc_Recall@10": 79.07,
+              "Doc_MRR@10": 0.4629,
+              "Doc_nDCG@10": 0.5394
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 55.56,
+              "Recall@5": 41.06,
+              "MRR@10": 0.3228,
+              "nDCG@10": 0.3165,
+              "Evidence_Coverage@5": 52.97,
+              "Doc_Hit@1": 27.78,
+              "Doc_Hit@3": 61.11,
+              "Doc_Hit@5": 69.44,
+              "Doc_Recall@5": 69.44,
+              "Doc_Recall@10": 77.78,
+              "Doc_MRR@10": 0.4505,
+              "Doc_nDCG@10": 0.5301
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 16.67,
+              "Recall@5": 9.72,
+              "MRR@10": 0.1489,
+              "nDCG@10": 0.1405,
+              "Evidence_Coverage@5": 16.67,
+              "Doc_Hit@1": 11.11,
+              "Doc_Hit@3": 22.22,
+              "Doc_Hit@5": 22.22,
+              "Doc_Recall@5": 22.22,
+              "Doc_Recall@10": 55.56,
+              "Doc_MRR@10": 0.1978,
+              "Doc_nDCG@10": 0.2776
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 66.67,
+              "Recall@5": 66.67,
+              "MRR@10": 0.4167,
+              "nDCG@10": 0.4769,
+              "Evidence_Coverage@5": 66.67,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.4167,
+              "Doc_nDCG@10": 0.4769
+            }
+          }
+        }
+      }
+    },
+    "03_semantic": {
+      "chunk_structure": {
+        "file": "03_semantic.json",
+        "total_chunks": 68953,
+        "code_chunks": 34229,
+        "code_pct": 49.64,
+        "mean_tokens": 248.97,
+        "median_tokens": 183.0,
+        "p95_tokens": 618,
+        "max_tokens": 640,
+        "unclosed_code_blocks": 3426,
+        "unclosed_code_pct": 4.97,
+        "short_chunks_lt30_pct": 0.94,
+        "over_750_tokens": 0,
+        "size_mb": 85.58,
+        "label": "Semantic (TF-cosine breakpoint)"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-05T23:03:56.997549+00:00",
+        "chunk_input_file": "03_semantic.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 54382,
+            "completed_vectors": 54382,
+            "failures_count": 0,
+            "inference_time_sec": 3130.04,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 14571,
+            "completed_vectors": 14571,
+            "failures_count": 0,
+            "inference_time_sec": 244.73,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 68953,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "03_semantic",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\03_semantic",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\03_semantic\\embeddings\\qwen3_text\\qwen3_text_vectors.jsonl",
+            "count": 54382,
+            "unique_docs": 329,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.2105,
+            "load_sec": 32.09
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\03_semantic\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 14571,
+            "unique_docs": 276,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 0.999998,
+            "isotropy_mean_cosine": 0.1042,
+            "load_sec": 4.51
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 68953,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 1.301,
+          "overall": {
+            "count": 100,
+            "Hit@5": 40.0,
+            "Recall@5": 28.9,
+            "MRR@10": 0.3037,
+            "nDCG@10": 0.2729,
+            "Evidence_Coverage@5": 34.72,
+            "Doc_Hit@1": 26.0,
+            "Doc_Hit@3": 42.0,
+            "Doc_Hit@5": 53.0,
+            "Doc_Recall@5": 53.0,
+            "Doc_Recall@10": 68.0,
+            "Doc_MRR@10": 0.3691,
+            "Doc_nDCG@10": 0.4422
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 34.29,
+              "Recall@5": 26.29,
+              "MRR@10": 0.2439,
+              "nDCG@10": 0.2467,
+              "Evidence_Coverage@5": 28.94,
+              "Doc_Hit@1": 20.0,
+              "Doc_Hit@3": 35.71,
+              "Doc_Hit@5": 47.14,
+              "Doc_Recall@5": 47.14,
+              "Doc_Recall@10": 64.29,
+              "Doc_MRR@10": 0.3116,
+              "Doc_nDCG@10": 0.3891
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 53.33,
+              "Recall@5": 34.99,
+              "MRR@10": 0.4434,
+              "nDCG@10": 0.3341,
+              "Evidence_Coverage@5": 48.2,
+              "Doc_Hit@1": 40.0,
+              "Doc_Hit@3": 56.67,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 76.67,
+              "Doc_MRR@10": 0.5031,
+              "Doc_nDCG@10": 0.566
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 41.86,
+              "Recall@5": 27.02,
+              "MRR@10": 0.3238,
+              "nDCG@10": 0.2769,
+              "Evidence_Coverage@5": 36.5,
+              "Doc_Hit@1": 25.58,
+              "Doc_Hit@3": 46.51,
+              "Doc_Hit@5": 51.16,
+              "Doc_Recall@5": 51.16,
+              "Doc_Recall@10": 67.44,
+              "Doc_MRR@10": 0.3661,
+              "Doc_nDCG@10": 0.4389
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 41.67,
+              "Recall@5": 35.28,
+              "MRR@10": 0.3084,
+              "nDCG@10": 0.2901,
+              "Evidence_Coverage@5": 35.89,
+              "Doc_Hit@1": 25.0,
+              "Doc_Hit@3": 38.89,
+              "Doc_Hit@5": 52.78,
+              "Doc_Recall@5": 52.78,
+              "Doc_Recall@10": 61.11,
+              "Doc_MRR@10": 0.3545,
+              "Doc_nDCG@10": 0.4155
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 27.78,
+              "Recall@5": 14.35,
+              "MRR@10": 0.2275,
+              "nDCG@10": 0.1951,
+              "Evidence_Coverage@5": 22.8,
+              "Doc_Hit@1": 27.78,
+              "Doc_Hit@3": 38.89,
+              "Doc_Hit@5": 55.56,
+              "Doc_Recall@5": 55.56,
+              "Doc_Recall@10": 83.33,
+              "Doc_MRR@10": 0.3974,
+              "Doc_nDCG@10": 0.4976
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 66.67,
+              "Recall@5": 66.67,
+              "MRR@10": 0.4167,
+              "nDCG@10": 0.4769,
+              "Evidence_Coverage@5": 66.67,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.4167,
+              "Doc_nDCG@10": 0.4769
+            }
+          }
+        }
+      }
+    },
+    "04_parent_child": {
+      "chunk_structure": {
+        "file": "04_parent_child.json",
+        "total_chunks": 136598,
+        "code_chunks": 36486,
+        "code_pct": 26.71,
+        "mean_tokens": 125.63,
+        "median_tokens": 115.0,
+        "p95_tokens": 249,
+        "max_tokens": 252,
+        "unclosed_code_blocks": 12896,
+        "unclosed_code_pct": 9.44,
+        "short_chunks_lt30_pct": 15.99,
+        "over_750_tokens": 0,
+        "size_mb": 111.97,
+        "label": "Parent-Child (1200 -> 250 tok)"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-06T01:54:22.114206+00:00",
+        "chunk_input_file": "04_parent_child.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 129429,
+            "completed_vectors": 129429,
+            "failures_count": 0,
+            "inference_time_sec": 3239.84,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 7169,
+            "completed_vectors": 7169,
+            "failures_count": 0,
+            "inference_time_sec": 49.09,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 136598,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "04_parent_child",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\04_parent_child",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\04_parent_child\\embeddings\\qwen3_text\\qwen3_text_vectors_part01.jsonl, D:\\GITHUB\\ai-coding-tutor\\04_parent_child\\embeddings\\qwen3_text\\qwen3_text_vectors_part02.jsonl, D:\\GITHUB\\ai-coding-tutor\\04_parent_child\\embeddings\\qwen3_text\\qwen3_text_vectors_part03.jsonl",
+            "count": 129429,
+            "unique_docs": 331,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.2189,
+            "load_sec": 73.38
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\04_parent_child\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 7169,
+            "unique_docs": 267,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 0.999997,
+            "isotropy_mean_cosine": 0.1112,
+            "load_sec": 2.02
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 136598,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 1.603,
+          "overall": {
+            "count": 100,
+            "Hit@5": 42.0,
+            "Recall@5": 27.49,
+            "MRR@10": 0.2838,
+            "nDCG@10": 0.2628,
+            "Evidence_Coverage@5": 36.48,
+            "Doc_Hit@1": 23.0,
+            "Doc_Hit@3": 48.0,
+            "Doc_Hit@5": 57.0,
+            "Doc_Recall@5": 57.0,
+            "Doc_Recall@10": 70.0,
+            "Doc_MRR@10": 0.3712,
+            "Doc_nDCG@10": 0.4496
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 40.0,
+              "Recall@5": 28.96,
+              "MRR@10": 0.267,
+              "nDCG@10": 0.2635,
+              "Evidence_Coverage@5": 35.87,
+              "Doc_Hit@1": 18.57,
+              "Doc_Hit@3": 44.29,
+              "Doc_Hit@5": 52.86,
+              "Doc_Recall@5": 52.86,
+              "Doc_Recall@10": 70.0,
+              "Doc_MRR@10": 0.3275,
+              "Doc_nDCG@10": 0.4153
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 46.67,
+              "Recall@5": 24.08,
+              "MRR@10": 0.3231,
+              "nDCG@10": 0.2613,
+              "Evidence_Coverage@5": 37.92,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 56.67,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 70.0,
+              "Doc_MRR@10": 0.4733,
+              "Doc_nDCG@10": 0.5297
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 51.16,
+              "Recall@5": 30.14,
+              "MRR@10": 0.3504,
+              "nDCG@10": 0.2914,
+              "Evidence_Coverage@5": 43.09,
+              "Doc_Hit@1": 27.91,
+              "Doc_Hit@3": 51.16,
+              "Doc_Hit@5": 58.14,
+              "Doc_Recall@5": 58.14,
+              "Doc_Recall@10": 72.09,
+              "Doc_MRR@10": 0.4204,
+              "Doc_nDCG@10": 0.4919
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 41.67,
+              "Recall@5": 29.72,
+              "MRR@10": 0.2616,
+              "nDCG@10": 0.2742,
+              "Evidence_Coverage@5": 36.53,
+              "Doc_Hit@1": 22.22,
+              "Doc_Hit@3": 52.78,
+              "Doc_Hit@5": 69.44,
+              "Doc_Recall@5": 69.44,
+              "Doc_Recall@10": 80.56,
+              "Doc_MRR@10": 0.3975,
+              "Doc_nDCG@10": 0.4954
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 22.22,
+              "Recall@5": 15.74,
+              "MRR@10": 0.1543,
+              "nDCG@10": 0.1427,
+              "Evidence_Coverage@5": 21.13,
+              "Doc_Hit@1": 11.11,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 33.33,
+              "Doc_Recall@5": 33.33,
+              "Doc_Recall@10": 44.44,
+              "Doc_MRR@10": 0.1983,
+              "Doc_nDCG@10": 0.2565
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 33.33,
+              "Recall@5": 33.33,
+              "MRR@10": 0.375,
+              "nDCG@10": 0.4385,
+              "Evidence_Coverage@5": 33.33,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 33.33,
+              "Doc_Recall@5": 33.33,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.3889,
+              "Doc_nDCG@10": 0.4521
+            }
+          }
+        }
+      }
+    },
+    "05_adaptive_child": {
+      "chunk_structure": {
+        "file": "05_adaptive_child.json",
+        "total_chunks": 112538,
+        "code_chunks": 28868,
+        "code_pct": 25.65,
+        "mean_tokens": 152.62,
+        "median_tokens": 106.0,
+        "p95_tokens": 463,
+        "max_tokens": 1200,
+        "unclosed_code_blocks": 4406,
+        "unclosed_code_pct": 3.92,
+        "short_chunks_lt30_pct": 17.8,
+        "over_750_tokens": 43,
+        "size_mb": 105.11,
+        "label": "Adaptive Child (density-aware)"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-06T09:11:06.533151+00:00",
+        "chunk_input_file": "05_adaptive_child.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 105025,
+            "completed_vectors": 105025,
+            "failures_count": 0,
+            "inference_time_sec": 5161.7,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 7513,
+            "completed_vectors": 7513,
+            "failures_count": 0,
+            "inference_time_sec": 144.16,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 112538,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "05_adaptive_child",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\05_adaptive_child",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\05_adaptive_child\\embeddings\\qwen3_text\\qwen3_text_vectors_part01.jsonl, D:\\GITHUB\\ai-coding-tutor\\05_adaptive_child\\embeddings\\qwen3_text\\qwen3_text_vectors_part02.jsonl",
+            "count": 105025,
+            "unique_docs": 329,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.218,
+            "load_sec": 57.32
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\05_adaptive_child\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 7513,
+            "unique_docs": 273,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 0.999997,
+            "isotropy_mean_cosine": 0.1209,
+            "load_sec": 2.1
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 112538,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 1.309,
+          "overall": {
+            "count": 100,
+            "Hit@5": 45.0,
+            "Recall@5": 31.51,
+            "MRR@10": 0.3101,
+            "nDCG@10": 0.2745,
+            "Evidence_Coverage@5": 41.12,
+            "Doc_Hit@1": 28.0,
+            "Doc_Hit@3": 46.0,
+            "Doc_Hit@5": 57.0,
+            "Doc_Recall@5": 57.0,
+            "Doc_Recall@10": 73.0,
+            "Doc_MRR@10": 0.3965,
+            "Doc_nDCG@10": 0.4744
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 42.86,
+              "Recall@5": 32.91,
+              "MRR@10": 0.2765,
+              "nDCG@10": 0.2678,
+              "Evidence_Coverage@5": 40.38,
+              "Doc_Hit@1": 22.86,
+              "Doc_Hit@3": 42.86,
+              "Doc_Hit@5": 50.0,
+              "Doc_Recall@5": 50.0,
+              "Doc_Recall@10": 67.14,
+              "Doc_MRR@10": 0.341,
+              "Doc_nDCG@10": 0.4179
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 50.0,
+              "Recall@5": 28.24,
+              "MRR@10": 0.3883,
+              "nDCG@10": 0.2902,
+              "Evidence_Coverage@5": 42.86,
+              "Doc_Hit@1": 40.0,
+              "Doc_Hit@3": 53.33,
+              "Doc_Hit@5": 73.33,
+              "Doc_Recall@5": 73.33,
+              "Doc_Recall@10": 86.67,
+              "Doc_MRR@10": 0.5258,
+              "Doc_nDCG@10": 0.6061
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 48.84,
+              "Recall@5": 28.83,
+              "MRR@10": 0.3731,
+              "nDCG@10": 0.2894,
+              "Evidence_Coverage@5": 41.98,
+              "Doc_Hit@1": 32.56,
+              "Doc_Hit@3": 46.51,
+              "Doc_Hit@5": 55.81,
+              "Doc_Recall@5": 55.81,
+              "Doc_Recall@10": 72.09,
+              "Doc_MRR@10": 0.4217,
+              "Doc_nDCG@10": 0.4912
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 47.22,
+              "Recall@5": 37.13,
+              "MRR@10": 0.2716,
+              "nDCG@10": 0.2712,
+              "Evidence_Coverage@5": 44.63,
+              "Doc_Hit@1": 25.0,
+              "Doc_Hit@3": 55.56,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 77.78,
+              "Doc_MRR@10": 0.4089,
+              "Doc_nDCG@10": 0.4971
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 27.78,
+              "Recall@5": 20.83,
+              "MRR@10": 0.2187,
+              "nDCG@10": 0.2116,
+              "Evidence_Coverage@5": 27.78,
+              "Doc_Hit@1": 22.22,
+              "Doc_Hit@3": 27.78,
+              "Doc_Hit@5": 38.89,
+              "Doc_Recall@5": 38.89,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.3079,
+              "Doc_nDCG@10": 0.3884
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 66.67,
+              "Recall@5": 66.67,
+              "MRR@10": 0.4167,
+              "nDCG@10": 0.4769,
+              "Evidence_Coverage@5": 66.67,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.4167,
+              "Doc_nDCG@10": 0.4769
+            }
+          }
+        }
+      }
+    },
+    "06_ast_aware_contextual": {
+      "chunk_structure": {
+        "file": "06_ast_aware_contextual.json",
+        "total_chunks": 71675,
+        "code_chunks": 25458,
+        "code_pct": 35.52,
+        "mean_tokens": 263.43,
+        "median_tokens": 162.0,
+        "p95_tokens": 718,
+        "max_tokens": 2070,
+        "unclosed_code_blocks": 2,
+        "unclosed_code_pct": 0.0,
+        "short_chunks_lt30_pct": 4.31,
+        "over_750_tokens": 884,
+        "size_mb": 97.58,
+        "label": "AST-Aware & Contextual"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-06T04:22:36.566096+00:00",
+        "chunk_input_file": "06_ast_aware_contextual.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 59596,
+            "completed_vectors": 59596,
+            "failures_count": 0,
+            "inference_time_sec": 889.51,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 12079,
+            "completed_vectors": 12079,
+            "failures_count": 0,
+            "inference_time_sec": 809.11,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 71675,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "06_ast_aware_contextual",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\06_ast_aware_contextual",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\06_ast_aware_contextual\\embeddings\\qwen3_text\\qwen3_text_vectors.jsonl",
+            "count": 59596,
+            "unique_docs": 329,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.2365,
+            "load_sec": 26.68
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\06_ast_aware_contextual\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 12079,
+            "unique_docs": 277,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.000001,
+            "isotropy_mean_cosine": 0.1699,
+            "load_sec": 4.1
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 71675,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 1.267,
+          "overall": {
+            "count": 100,
+            "Hit@5": 48.0,
+            "Recall@5": 31.29,
+            "MRR@10": 0.2963,
+            "nDCG@10": 0.2686,
+            "Evidence_Coverage@5": 40.76,
+            "Doc_Hit@1": 22.0,
+            "Doc_Hit@3": 49.0,
+            "Doc_Hit@5": 59.0,
+            "Doc_Recall@5": 59.0,
+            "Doc_Recall@10": 78.0,
+            "Doc_MRR@10": 0.3793,
+            "Doc_nDCG@10": 0.4739
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 45.71,
+              "Recall@5": 32.54,
+              "MRR@10": 0.2554,
+              "nDCG@10": 0.2553,
+              "Evidence_Coverage@5": 41.63,
+              "Doc_Hit@1": 15.71,
+              "Doc_Hit@3": 44.29,
+              "Doc_Hit@5": 55.71,
+              "Doc_Recall@5": 55.71,
+              "Doc_Recall@10": 80.0,
+              "Doc_MRR@10": 0.3328,
+              "Doc_nDCG@10": 0.4426
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 53.33,
+              "Recall@5": 28.36,
+              "MRR@10": 0.3917,
+              "nDCG@10": 0.2995,
+              "Evidence_Coverage@5": 38.75,
+              "Doc_Hit@1": 36.67,
+              "Doc_Hit@3": 60.0,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 73.33,
+              "Doc_MRR@10": 0.4879,
+              "Doc_nDCG@10": 0.5471
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 51.16,
+              "Recall@5": 29.79,
+              "MRR@10": 0.373,
+              "nDCG@10": 0.3069,
+              "Evidence_Coverage@5": 39.94,
+              "Doc_Hit@1": 27.91,
+              "Doc_Hit@3": 53.49,
+              "Doc_Hit@5": 60.47,
+              "Doc_Recall@5": 60.47,
+              "Doc_Recall@10": 86.05,
+              "Doc_MRR@10": 0.4333,
+              "Doc_nDCG@10": 0.5332
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 55.56,
+              "Recall@5": 43.38,
+              "MRR@10": 0.2633,
+              "nDCG@10": 0.2924,
+              "Evidence_Coverage@5": 52.97,
+              "Doc_Hit@1": 16.67,
+              "Doc_Hit@3": 55.56,
+              "Doc_Hit@5": 63.89,
+              "Doc_Recall@5": 63.89,
+              "Doc_Recall@10": 75.0,
+              "Doc_MRR@10": 0.3603,
+              "Doc_nDCG@10": 0.4547
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 27.78,
+              "Recall@5": 10.34,
+              "MRR@10": 0.1728,
+              "nDCG@10": 0.1185,
+              "Evidence_Coverage@5": 19.55,
+              "Doc_Hit@1": 16.67,
+              "Doc_Hit@3": 27.78,
+              "Doc_Hit@5": 50.0,
+              "Doc_Recall@5": 50.0,
+              "Doc_Recall@10": 72.22,
+              "Doc_MRR@10": 0.296,
+              "Doc_nDCG@10": 0.3944
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 33.33,
+              "Recall@5": 33.33,
+              "MRR@10": 0.3333,
+              "nDCG@10": 0.3333,
+              "Evidence_Coverage@5": 33.33,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 33.33,
+              "Doc_Hit@5": 33.33,
+              "Doc_Recall@5": 33.33,
+              "Doc_Recall@10": 33.33,
+              "Doc_MRR@10": 0.3333,
+              "Doc_nDCG@10": 0.3333
+            }
+          }
+        }
+      }
+    },
+    "07_json_structured": {
+      "chunk_structure": {
+        "file": "07_json_structured.json",
+        "total_chunks": 90809,
+        "code_chunks": 23031,
+        "code_pct": 25.36,
+        "mean_tokens": 207.84,
+        "median_tokens": 126.0,
+        "p95_tokens": 623,
+        "max_tokens": 3455,
+        "unclosed_code_blocks": 0,
+        "unclosed_code_pct": 0.0,
+        "short_chunks_lt30_pct": 3.61,
+        "over_750_tokens": 177,
+        "size_mb": 114.73,
+        "label": "JSON-Structured (MinerU blocks + cleaned)"
+      },
+      "kaggle_embedding_report": {
+        "timestamp": "2026-12-06T03:12:07.645598+00:00",
+        "chunk_input_file": "07_json_structured.json",
+        "image_input_file": null,
+        "collections": {
+          "qwen3_text": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 89977,
+            "completed_vectors": 89977,
+            "failures_count": 0,
+            "inference_time_sec": 1516.9,
+            "output_file": "/kaggle/working/embeddings/qwen3_text/qwen3_text_vectors.jsonl"
+          },
+          "jina_code": {
+            "model_id": "jinaai/jina-embeddings-v2-base-code",
+            "dimension": 768,
+            "target_chunks": 832,
+            "completed_vectors": 832,
+            "failures_count": 0,
+            "inference_time_sec": 15.96,
+            "output_file": "/kaggle/working/embeddings/jina_code/jina_code_vectors.jsonl"
+          },
+          "book_images": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "dimension": 1024,
+            "target_chunks": 0,
+            "completed_vectors": 0,
+            "failures_count": 0,
+            "inference_time_sec": 0.0,
+            "output_file": "/kaggle/working/embeddings/book_images/book_images_vectors.jsonl"
+          }
+        },
+        "overall": {
+          "total_embedded": 90809,
+          "text_code_overlap_count": 0,
+          "status": "SUCCESS"
+        }
+      },
+      "evaluation": {
+        "label": "07_json_structured",
+        "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\07_json_structured",
+        "vector_audit": {
+          "qwen3_text": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\07_json_structured\\embeddings\\qwen3_text\\qwen3_text_vectors_part01.jsonl, D:\\GITHUB\\ai-coding-tutor\\07_json_structured\\embeddings\\qwen3_text\\qwen3_text_vectors_part02.jsonl",
+            "count": 89977,
+            "unique_docs": 331,
+            "expected_dim": 1024,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 1.0,
+            "isotropy_mean_cosine": 0.2354,
+            "load_sec": 41.68
+          },
+          "jina_code": {
+            "present": true,
+            "path": "D:\\GITHUB\\ai-coding-tutor\\07_json_structured\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+            "count": 832,
+            "unique_docs": 77,
+            "expected_dim": 768,
+            "dim_errors": 0,
+            "nan_inf_errors": 0,
+            "l2_norm_outliers_gt5e3": 0,
+            "duplicate_ids": 0,
+            "mean_l2_norm": 0.999995,
+            "isotropy_mean_cosine": 0.1505,
+            "load_sec": 0.31
+          },
+          "book_images": {
+            "present": false,
+            "count": 0
+          },
+          "total_vectors": 90809,
+          "text_code_id_overlap": 0
+        },
+        "retrieval_metrics": {
+          "num_queries": 100,
+          "rrf_k0": 60,
+          "search_sec": 1.36,
+          "overall": {
+            "count": 100,
+            "Hit@5": 47.0,
+            "Recall@5": 31.57,
+            "MRR@10": 0.3242,
+            "nDCG@10": 0.2748,
+            "Evidence_Coverage@5": 40.11,
+            "Doc_Hit@1": 28.0,
+            "Doc_Hit@3": 45.0,
+            "Doc_Hit@5": 54.0,
+            "Doc_Recall@5": 54.0,
+            "Doc_Recall@10": 74.0,
+            "Doc_MRR@10": 0.3856,
+            "Doc_nDCG@10": 0.4675
+          },
+          "by_language": {
+            "en": {
+              "count": 70,
+              "Hit@5": 41.43,
+              "Recall@5": 31.73,
+              "MRR@10": 0.267,
+              "nDCG@10": 0.2608,
+              "Evidence_Coverage@5": 39.17,
+              "Doc_Hit@1": 21.43,
+              "Doc_Hit@3": 37.14,
+              "Doc_Hit@5": 45.71,
+              "Doc_Recall@5": 45.71,
+              "Doc_Recall@10": 72.86,
+              "Doc_MRR@10": 0.32,
+              "Doc_nDCG@10": 0.4132
+            },
+            "vi": {
+              "count": 30,
+              "Hit@5": 60.0,
+              "Recall@5": 31.22,
+              "MRR@10": 0.4575,
+              "nDCG@10": 0.3074,
+              "Evidence_Coverage@5": 42.29,
+              "Doc_Hit@1": 43.33,
+              "Doc_Hit@3": 63.33,
+              "Doc_Hit@5": 73.33,
+              "Doc_Recall@5": 73.33,
+              "Doc_Recall@10": 76.67,
+              "Doc_MRR@10": 0.5386,
+              "Doc_nDCG@10": 0.5942
+            }
+          },
+          "by_category": {
+            "code_example": {
+              "count": 43,
+              "Hit@5": 48.84,
+              "Recall@5": 30.01,
+              "MRR@10": 0.3971,
+              "nDCG@10": 0.3069,
+              "Evidence_Coverage@5": 37.43,
+              "Doc_Hit@1": 34.88,
+              "Doc_Hit@3": 46.51,
+              "Doc_Hit@5": 60.47,
+              "Doc_Recall@5": 60.47,
+              "Doc_Recall@10": 86.05,
+              "Doc_MRR@10": 0.4526,
+              "Doc_nDCG@10": 0.5455
+            },
+            "concept": {
+              "count": 36,
+              "Hit@5": 55.56,
+              "Recall@5": 41.2,
+              "MRR@10": 0.274,
+              "nDCG@10": 0.2852,
+              "Evidence_Coverage@5": 52.42,
+              "Doc_Hit@1": 19.44,
+              "Doc_Hit@3": 50.0,
+              "Doc_Hit@5": 58.33,
+              "Doc_Recall@5": 58.33,
+              "Doc_Recall@10": 69.44,
+              "Doc_MRR@10": 0.3358,
+              "Doc_nDCG@10": 0.4214
+            },
+            "debugging": {
+              "count": 18,
+              "Hit@5": 22.22,
+              "Recall@5": 10.19,
+              "MRR@10": 0.2302,
+              "nDCG@10": 0.1396,
+              "Evidence_Coverage@5": 17.45,
+              "Doc_Hit@1": 27.78,
+              "Doc_Hit@3": 27.78,
+              "Doc_Hit@5": 27.78,
+              "Doc_Recall@5": 27.78,
+              "Doc_Recall@10": 55.56,
+              "Doc_MRR@10": 0.3154,
+              "Doc_nDCG@10": 0.3682
+            },
+            "table_or_comparison": {
+              "count": 3,
+              "Hit@5": 66.67,
+              "Recall@5": 66.67,
+              "MRR@10": 0.4444,
+              "nDCG@10": 0.5,
+              "Evidence_Coverage@5": 66.67,
+              "Doc_Hit@1": 33.33,
+              "Doc_Hit@3": 66.67,
+              "Doc_Hit@5": 66.67,
+              "Doc_Recall@5": 66.67,
+              "Doc_Recall@10": 66.67,
+              "Doc_MRR@10": 0.4444,
+              "Doc_nDCG@10": 0.5
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "label": "07_json_structured",
+  "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\07_json_structured",
+  "vector_audit": {
+    "qwen3_text": {
+      "present": true,
+      "path": "D:\\GITHUB\\ai-coding-tutor\\07_json_structured\\embeddings\\qwen3_text\\qwen3_text_vectors_part01.jsonl, D:\\GITHUB\\ai-coding-tutor\\07_json_structured\\embeddings\\qwen3_text\\qwen3_text_vectors_part02.jsonl",
+      "count": 89977,
+      "unique_docs": 331,
+      "expected_dim": 1024,
+      "dim_errors": 0,
+      "nan_inf_errors": 0,
+      "l2_norm_outliers_gt5e3": 0,
+      "duplicate_ids": 0,
+      "mean_l2_norm": 1.0,
+      "isotropy_mean_cosine": 0.2354,
+      "load_sec": 41.68
+    },
+    "jina_code": {
+      "present": true,
+      "path": "D:\\GITHUB\\ai-coding-tutor\\07_json_structured\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+      "count": 832,
+      "unique_docs": 77,
+      "expected_dim": 768,
+      "dim_errors": 0,
+      "nan_inf_errors": 0,
+      "l2_norm_outliers_gt5e3": 0,
+      "duplicate_ids": 0,
+      "mean_l2_norm": 0.999995,
+      "isotropy_mean_cosine": 0.1505,
+      "load_sec": 0.31
+    },
+    "book_images": {
+      "present": false,
+      "count": 0
+    },
+    "total_vectors": 90809,
+    "text_code_id_overlap": 0
+  },
+  "retrieval_metrics": {
+    "num_queries": 100,
+    "rrf_k0": 60,
+    "search_sec": 1.36,
+    "overall": {
+      "count": 100,
+      "Hit@5": 47.0,
+      "Recall@5": 31.57,
+      "MRR@10": 0.3242,
+      "nDCG@10": 0.2748,
+      "Evidence_Coverage@5": 40.11,
+      "Doc_Hit@1": 28.0,
+      "Doc_Hit@3": 45.0,
+      "Doc_Hit@5": 54.0,
+      "Doc_Recall@5": 54.0,
+      "Doc_Recall@10": 74.0,
+      "Doc_MRR@10": 0.3856,
+      "Doc_nDCG@10": 0.4675
+    },
+    "by_language": {
+      "en": {
+        "count": 70,
+        "Hit@5": 41.43,
+        "Recall@5": 31.73,
+        "MRR@10": 0.267,
+        "nDCG@10": 0.2608,
+        "Evidence_Coverage@5": 39.17,
+        "Doc_Hit@1": 21.43,
+        "Doc_Hit@3": 37.14,
+        "Doc_Hit@5": 45.71,
+        "Doc_Recall@5": 45.71,
+        "Doc_Recall@10": 72.86,
+        "Doc_MRR@10": 0.32,
+        "Doc_nDCG@10": 0.4132
+      },
+      "vi": {
+        "count": 30,
+        "Hit@5": 60.0,
+        "Recall@5": 31.22,
+        "MRR@10": 0.4575,
+        "nDCG@10": 0.3074,
+        "Evidence_Coverage@5": 42.29,
+        "Doc_Hit@1": 43.33,
+        "Doc_Hit@3": 63.33,
+        "Doc_Hit@5": 73.33,
+        "Doc_Recall@5": 73.33,
+        "Doc_Recall@10": 76.67,
+        "Doc_MRR@10": 0.5386,
+        "Doc_nDCG@10": 0.5942
+      }
+    },
+    "by_category": {
+      "code_example": {
+        "count": 43,
+        "Hit@5": 48.84,
+        "Recall@5": 30.01,
+        "MRR@10": 0.3971,
+        "nDCG@10": 0.3069,
+        "Evidence_Coverage@5": 37.43,
+        "Doc_Hit@1": 34.88,
+        "Doc_Hit@3": 46.51,
+        "Doc_Hit@5": 60.47,
+        "Doc_Recall@5": 60.47,
+        "Doc_Recall@10": 86.05,
+        "Doc_MRR@10": 0.4526,
+        "Doc_nDCG@10": 0.5455
+      },
+      "concept": {
+        "count": 36,
+        "Hit@5": 55.56,
+        "Recall@5": 41.2,
+        "MRR@10": 0.274,
+        "nDCG@10": 0.2852,
+        "Evidence_Coverage@5": 52.42,
+        "Doc_Hit@1": 19.44,
+        "Doc_Hit@3": 50.0,
+        "Doc_Hit@5": 58.33,
+        "Doc_Recall@5": 58.33,
+        "Doc_Recall@10": 69.44,
+        "Doc_MRR@10": 0.3358,
+        "Doc_nDCG@10": 0.4214
+      },
+      "debugging": {
+        "count": 18,
+        "Hit@5": 22.22,
+        "Recall@5": 10.19,
+        "MRR@10": 0.2302,
+        "nDCG@10": 0.1396,
+        "Evidence_Coverage@5": 17.45,
+        "Doc_Hit@1": 27.78,
+        "Doc_Hit@3": 27.78,
+        "Doc_Hit@5": 27.78,
+        "Doc_Recall@5": 27.78,
+        "Doc_Recall@10": 55.56,
+        "Doc_MRR@10": 0.3154,
+        "Doc_nDCG@10": 0.3682
+      },
+      "table_or_comparison": {
+        "count": 3,
+        "Hit@5": 66.67,
+        "Recall@5": 66.67,
+        "MRR@10": 0.4444,
+        "nDCG@10": 0.5,
+        "Evidence_Coverage@5": 66.67,
+        "Doc_Hit@1": 33.33,
+        "Doc_Hit@3": 66.67,
+        "Doc_Hit@5": 66.67,
+        "Doc_Recall@5": 66.67,
+        "Doc_Recall@10": 66.67,
+        "Doc_MRR@10": 0.4444,
+        "Doc_nDCG@10": 0.5
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "label": "01_fixed_size",
+  "embeddings_dir": "D:\\GITHUB\\ai-coding-tutor\\01_fixed_size",
+  "vector_audit": {
+    "qwen3_text": {
+      "present": true,
+      "path": "D:\\GITHUB\\ai-coding-tutor\\01_fixed_size\\embeddings\\qwen3_text\\qwen3_text_vectors.jsonl",
+      "count": 35965,
+      "unique_docs": 331,
+      "expected_dim": 1024,
+      "dim_errors": 0,
+      "nan_inf_errors": 0,
+      "l2_norm_outliers_gt5e3": 0,
+      "duplicate_ids": 0,
+      "mean_l2_norm": 1.0,
+      "isotropy_mean_cosine": 0.2198,
+      "load_sec": 19.96
+    },
+    "jina_code": {
+      "present": true,
+      "path": "D:\\GITHUB\\ai-coding-tutor\\01_fixed_size\\embeddings\\jina_code\\jina_code_vectors.jsonl",
+      "count": 2380,
+      "unique_docs": 216,
+      "expected_dim": 768,
+      "dim_errors": 0,
+      "nan_inf_errors": 0,
+      "l2_norm_outliers_gt5e3": 0,
+      "duplicate_ids": 0,
+      "mean_l2_norm": 1.000003,
+      "isotropy_mean_cosine": 0.1388,
+      "load_sec": 0.69
+    },
+    "book_images": {
+      "present": false,
+      "count": 0
+    },
+    "total_vectors": 38345,
+    "text_code_id_overlap": 0
+  },
+  "retrieval_metrics": {
+    "num_queries": 100,
+    "rrf_k0": 60,
+    "search_sec": 1.101,
+    "overall": {
+      "count": 100,
+      "Hit@5": 36.0,
+      "Recall@5": 23.57,
+      "MRR@10": 0.2519,
+      "nDCG@10": 0.2202,
+      "Evidence_Coverage@5": 33.19,
+      "Doc_Hit@1": 20.0,
+      "Doc_Hit@3": 39.0,
+      "Doc_Hit@5": 53.0,
+      "Doc_Recall@5": 53.0,
+      "Doc_Recall@10": 67.0,
+      "Doc_MRR@10": 0.3325,
+      "Doc_nDCG@10": 0.4123
+    },
+    "by_language": {
+      "en": {
+        "count": 70,
+        "Hit@5": 32.86,
+        "Recall@5": 22.43,
+        "MRR@10": 0.216,
+        "nDCG@10": 0.1982,
+        "Evidence_Coverage@5": 29.95,
+        "Doc_Hit@1": 17.14,
+        "Doc_Hit@3": 37.14,
+        "Doc_Hit@5": 48.57,
+        "Doc_Recall@5": 48.57,
+        "Doc_Recall@10": 65.71,
+        "Doc_MRR@10": 0.3036,
+        "Doc_nDCG@10": 0.3866
+      },
+      "vi": {
+        "count": 30,
+        "Hit@5": 43.33,
+        "Recall@5": 26.25,
+        "MRR@10": 0.3356,
+        "nDCG@10": 0.2715,
+        "Evidence_Coverage@5": 40.76,
+        "Doc_Hit@1": 26.67,
+        "Doc_Hit@3": 43.33,
+        "Doc_Hit@5": 63.33,
+        "Doc_Recall@5": 63.33,
+        "Doc_Recall@10": 70.0,
+        "Doc_MRR@10": 0.4,
+        "Doc_nDCG@10": 0.4723
+      }
+    },
+    "by_category": {
+      "code_example": {
+        "count": 43,
+        "Hit@5": 44.19,
+        "Recall@5": 23.74,
+        "MRR@10": 0.3235,
+        "nDCG@10": 0.2438,
+        "Evidence_Coverage@5": 39.44,
+        "Doc_Hit@1": 25.58,
+        "Doc_Hit@3": 41.86,
+        "Doc_Hit@5": 62.79,
+        "Doc_Recall@5": 62.79,
+        "Doc_Recall@10": 72.09,
+        "Doc_MRR@10": 0.3874,
+        "Doc_nDCG@10": 0.4666
+      },
+      "concept": {
+        "count": 36,
+        "Hit@5": 36.11,
+        "Recall@5": 26.02,
+        "MRR@10": 0.237,
+        "nDCG@10": 0.2286,
+        "Evidence_Coverage@5": 33.99,
+        "Doc_Hit@1": 19.44,
+        "Doc_Hit@3": 44.44,
+        "Doc_Hit@5": 47.22,
+        "Doc_Recall@5": 47.22,
+        "Doc_Recall@10": 63.89,
+        "Doc_MRR@10": 0.3272,
+        "Doc_nDCG@10": 0.4008
+      },
+      "debugging": {
+        "count": 18,
+        "Hit@5": 11.11,
+        "Recall@5": 11.11,
+        "MRR@10": 0.0832,
+        "nDCG@10": 0.1041,
+        "Evidence_Coverage@5": 11.11,
+        "Doc_Hit@1": 5.56,
+        "Doc_Hit@3": 22.22,
+        "Doc_Hit@5": 38.89,
+        "Doc_Recall@5": 38.89,
+        "Doc_Recall@10": 61.11,
+        "Doc_MRR@10": 0.1981,
+        "Doc_nDCG@10": 0.295
+      },
+      "table_or_comparison": {
+        "count": 3,
+        "Hit@5": 66.67,
+        "Recall@5": 66.67,
+        "MRR@10": 0.4167,
+        "nDCG@10": 0.4769,
+        "Evidence_Coverage@5": 66.67,
+        "Doc_Hit@1": 33.33,
+        "Doc_Hit@3": 33.33,
+        "Doc_Hit@5": 66.67,
+        "Doc_Recall@5": 66.67,
+        "Doc_Recall@10": 66.67,
+        "Doc_MRR@10": 0.4167,
+        "Doc_nDCG@10": 0.4769
+      }
+    }
+  }
+}
