@@ -151,6 +151,46 @@ class TestRAGService:
         assert top_hit["similarity_score"] >= 0.40, f"Điểm similarity phải đạt ngưỡng chất lượng: {top_hit['similarity_score']}"
         assert top_hit["rank"] == 1
 
+    def test_10_merged_benchmark_exact_cache_no_substring_hijack(self):
+        """Đảm bảo gộp bộ 36q + 100q và không khớp chuỗi con gây nhiễu vector."""
+        stats = rag_service.get_stats()
+        assert stats["benchmark_cached_queries"] >= 130
+        assert rag_service._match_cached_vector("object") is None
+        assert rag_service._match_cached_vector("python") is None
+        assert rag_service._match_cached_vector("Q01") is None
+        assert rag_service._match_cached_vector(
+            "Quy chuẩn đặt tên biến và hàm theo PEP 8 trong Python là gì?"
+        ) is not None
+
+    def test_11_md5_fallback_does_not_override_lexical(self, monkeypatch):
+        """Khi encoder không khả dụng và rơi vào MD5 fallback, không để MD5 đè TF-IDF."""
+        monkeypatch.setattr(rag_service, "_get_dense_encoder", lambda: None)
+        rag_service.clear_cache()
+        try:
+            results = rag_service.search(
+                query="Cách dùng try except finally để bắt ngoại lệ trong Python",
+                top_k=3,
+            )
+            assert len(results) == 3
+            assert all(r["collection"] == "lexical_tfidf" for r in results), (
+                f"Expected lexical_tfidf under MD5 fallback, got {[r['collection'] for r in results]}"
+            )
+            assert results[0].get("rerank_score", 0.0) > 0.5
+        finally:
+            rag_service.clear_cache()
+
+    def test_12_search_cache_and_semantic_image_search(self):
+        """Kiểm tra search cache và truy xuất ảnh ngữ nghĩa Qwen3 trên book_images."""
+        rag_service.clear_cache()
+        q = "Thuật toán sắp xếp nhanh QuickSort hoạt động như thế nào và độ phức tạp Big-O?"
+        first = rag_service.search(query=q, top_k=3)
+        second = rag_service.search(query=q, top_k=3)
+        assert first == second and len(first) == 3
+
+        imgs = rag_service.search_images(query="Độ phức tạp thuật toán Big-O", top_k=2)
+        assert len(imgs) >= 1
+        assert imgs[0]["collection"] == "book_images"
+
 
 if __name__ == "__main__":
     pytest.main(["-v", __file__])

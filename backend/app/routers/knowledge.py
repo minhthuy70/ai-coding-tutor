@@ -132,10 +132,9 @@ def split_into_chunks(text: str, max_chars: int = 1200, overlap: int = 150) -> L
 
 
 def generate_embedding(text: str, dim: int = 1024) -> List[float]:
-    """Sinh vector embedding chuẩn hóa L2 tương thích 100% với 11,731 chunks trong ChromaDB."""
-    from app.services.rag_service import RAGService
-    salt = "jina_code" if dim == 768 else "qwen3_text"
-    return RAGService.generate_dense_embedding(text, dim=dim, seed_salt=salt)
+    """Sinh vector embedding chuẩn hóa L2 dùng model thật (hoặc fallback MD5 nếu chưa có model)."""
+    from app.services.rag_service import rag_service
+    return rag_service.encode_document_dense(text, dim=dim)
 
 
 @router.get("/stats")
@@ -274,6 +273,8 @@ async def upload_curriculum(
             metadatas=metadatas,
             embeddings=embeddings
         )
+        from app.services.rag_service import rag_service
+        rag_service.clear_cache()
     except Exception as e:
         logger.error(f"Lỗi khi thêm vector vào ChromaDB: {e}")
         raise HTTPException(

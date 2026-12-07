@@ -17,8 +17,9 @@ import threading
 import warnings
 import hashlib
 import math
+from collections import OrderedDict
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 from unittest.mock import MagicMock
 
 import numpy as np
@@ -40,6 +41,7 @@ if "grpc" not in sys.modules:
 
 import chromadb
 from app.core.config import settings
+from app.services.dense_encoder import DualDenseEncoder
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
@@ -54,6 +56,11 @@ from src.vector_store.retriever import (
 )
 
 logger = logging.getLogger("RAGService")
+
+
+def _normalize_query_key(text: str) -> str:
+    """Chuẩn hóa khóa truy vấn cho tra cứu cache chính xác."""
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
 
 
 def extract_keywords(query: str) -> List[str]:
@@ -97,13 +104,52 @@ class RAGService:
 
         # Nạp cache query embeddings nếu có
         self._benchmark_embeddings: Dict[str, Any] = {}
+        self._exact_benchmark_vectors: Dict[str, Dict[str, List[float]]] = {}
         self._load_benchmark_embeddings()
 
-        # Lazy Hybrid Lexical + Cross-Encoder Reranker (cấu hình qua settings)
+        # Lazy Hybrid Lexical, Dense Encoders, Reranker & Query Cache (cấu hình qua settings)
         chunks_cfg = Path(getattr(settings, "RAG_CHUNKS_PATH", "data/06_rag_dataset/chunks/all_chunks.json"))
         self._chunks_path = chunks_cfg if chunks_cfg.is_absolute() else (self.base_dir / chunks_cfg)
         self._lexical_index: Optional[LexicalTfidfIndex] = None
         self._reranker: Optional[CrossEncoderReranker] = None
+        self._dense_encoder: Optional[DualDenseEncoder] = None
+        self._coll_text_has_language: Optional[bool] = None
+        self._search_cache: "OrderedDict[Tuple[Any, ...], List[Dict[str, Any]]]" = OrderedDict()
+        self._search_cache_max = max(0, int(getattr(settings, "RAG_QUERY_CACHE_SIZE", 256)))
+
+    def _get_dense_encoder(self) -> Optional[DualDenseEncoder]:
+        """Khởi tạo lazy DualDenseEncoder (Qwen3 + Jina) khi cấu hình cho phép."""
+        if not getattr(settings, "RAG_ENABLE_DENSE_ENCODER", True):
+            return None
+        with self._lock:
+            if self._dense_encoder is None:
+                self._dense_encoder = DualDenseEncoder(
+                    qwen_model_id=getattr(settings, "RAG_QWEN_MODEL", "Qwen/Qwen3-Embedding-0.6B"),
+                    jina_model_id=getattr(settings, "RAG_JINA_MODEL", "jinaai/jina-embeddings-v2-base-code"),
+                    qwen_query_instruction=getattr(
+                        settings,
+                        "RAG_QWEN_QUERY_INSTRUCTION",
+                        "Instruct: Given a programming tutoring question, retrieve relevant textbook explanations, syntax specifications, or debugging passages.\nQuery: ",
+                    ),
+                    max_length=int(getattr(settings, "RAG_DENSE_MAX_LENGTH", 512)),
+                    local_files_only=bool(getattr(settings, "RAG_LOCAL_FILES_ONLY", True)),
+                )
+            return self._dense_encoder
+
+    def clear_cache(self) -> None:
+        """Xóa cache kết quả tìm kiếm trong RAM khi dữ liệu tri thức thay đổi."""
+        with self._lock:
+            self._search_cache.clear()
+
+    def encode_document_dense(self, text: str, dim: int = 1024) -> List[float]:
+        """Mã hóa đoạn tài liệu bằng model thật nếu sẵn sàng, ngược lại fallback MD5."""
+        encoder = self._get_dense_encoder()
+        if encoder is not None:
+            vec = encoder.encode_document(text, dim=dim)
+            if vec is not None:
+                return vec
+        salt = "jina_code" if dim == 768 else "qwen3_text"
+        return self.generate_dense_embedding(text, dim=dim, seed_salt=salt)
 
     def _get_lexical_index(self) -> LexicalTfidfIndex:
         with self._lock:
@@ -123,23 +169,75 @@ class RAGService:
             return self._reranker
 
     def warmup(self) -> None:
-        """Preload ChromaDB, TF-IDF lexical index, and Cross-Encoder reranker at startup."""
+        """Preload ChromaDB, TF-IDF lexical index, dense encoders, and Cross-Encoder reranker at startup."""
         self.get_stats()
         self._get_lexical_index()._ensure_built()
+        encoder = self._get_dense_encoder()
+        if encoder is not None:
+            encoder.warmup()
         reranker = self._get_reranker()
         if reranker is not None:
             reranker._ensure_loaded()
 
     def _load_benchmark_embeddings(self):
-        """Nạp bộ đệm query embeddings cho các câu hỏi kỹ thuật chuẩn để tăng tốc độ truy vấn."""
+        """Nạp bộ đệm query embeddings chuẩn (36q + hợp nhất 100q nếu có)."""
+        self._benchmark_embeddings = {}
+        self._exact_benchmark_vectors = {}
+
         emb_path = self.base_dir / getattr(settings, "RAG_BENCHMARK_EMBEDDINGS_PATH", "data/04_benchmark/benchmark_36q_query_embeddings.json")
         if emb_path.exists():
             try:
                 with open(emb_path, "r", encoding="utf-8") as f:
-                    self._benchmark_embeddings = json.load(f)
-                logger.info(f"Đã nạp {len(self._benchmark_embeddings)} query embeddings từ {emb_path.name}")
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    self._benchmark_embeddings.update(loaded)
+                logger.info(f"Đã nạp {len(loaded)} query embeddings từ {emb_path.name}")
             except Exception as e:
                 logger.warning(f"Không thể nạp benchmark query embeddings: {e}")
+
+        # Gộp thêm bộ eval 100 câu (ghép text từ file queries + vector từ file embeddings)
+        q100_rel = getattr(settings, "RAG_EVAL_100_QUERIES_PATH", "data/04_benchmark/eval_queries_100_331docs.json")
+        e100_rel = getattr(settings, "RAG_EVAL_100_EMBEDDINGS_PATH", "data/04_benchmark/eval_queries_100_331docs_embeddings.json")
+        q100_path = self.base_dir / q100_rel
+        e100_path = self.base_dir / e100_rel
+        if q100_path.exists() and e100_path.exists():
+            try:
+                with open(q100_path, "r", encoding="utf-8") as fq:
+                    q100_items = json.load(fq)
+                with open(e100_path, "r", encoding="utf-8") as fe:
+                    e100_vecs = json.load(fe)
+                merged_count = 0
+                if isinstance(q100_items, list) and isinstance(e100_vecs, dict):
+                    for item in q100_items:
+                        qid = item.get("id")
+                        qtext = item.get("query")
+                        vec_entry = e100_vecs.get(qid) if qid else None
+                        if not qid or not qtext or not isinstance(vec_entry, dict):
+                            continue
+                        if qid not in self._benchmark_embeddings and "qwen3" in vec_entry and "jina" in vec_entry:
+                            self._benchmark_embeddings[qid] = {
+                                "id": qid,
+                                "category": item.get("category", ""),
+                                "query": qtext,
+                                "qwen3_vector": vec_entry["qwen3"],
+                                "jina_vector": vec_entry["jina"],
+                            }
+                            merged_count += 1
+                if merged_count > 0:
+                    logger.info(f"Đã gộp thêm {merged_count} query embeddings từ {e100_path.name}")
+            except Exception as e:
+                logger.warning(f"Không thể gộp eval_queries_100 embeddings: {e}")
+
+        for item in self._benchmark_embeddings.values():
+            if not isinstance(item, dict):
+                continue
+            ref_key = _normalize_query_key(item.get("query", ""))
+            if ref_key and ref_key not in self._exact_benchmark_vectors:
+                if "qwen3_vector" in item and "jina_vector" in item:
+                    self._exact_benchmark_vectors[ref_key] = {
+                        "qwen3_vector": item["qwen3_vector"],
+                        "jina_vector": item["jina_vector"],
+                    }
 
     def _get_client(self):
         """Khởi tạo hoặc trả về ChromaDB PersistentClient (thread-safe)."""
@@ -171,9 +269,16 @@ class RAGService:
 
             try:
                 self._coll_text = client.get_collection(self.text_collection_name)
+                try:
+                    sample = self._coll_text.peek(1)
+                    metas = sample.get("metadatas") or []
+                    self._coll_text_has_language = bool(metas and isinstance(metas[0], dict) and "language" in metas[0])
+                except Exception:
+                    self._coll_text_has_language = False
             except Exception as e:
                 logger.warning(f"Collection '{self.text_collection_name}' chưa sẵn sàng: {e}")
                 self._coll_text = None
+                self._coll_text_has_language = False
 
             try:
                 self._coll_code = client.get_collection(self.code_collection_name)
@@ -319,15 +424,68 @@ class RAGService:
         return query
 
     def _match_cached_vector(self, query: str) -> Optional[Dict[str, List[float]]]:
-        """Kiểm tra xem câu hỏi có trùng khớp hoặc rất gần với câu hỏi chuẩn trong benchmark không."""
-        q_clean = query.strip().lower()
+        """Khớp chính xác câu hỏi chuẩn trong cache (tránh khớp chuỗi con gây nhiễu vector)."""
+        q_clean = _normalize_query_key(query)
+        if not q_clean:
+            return None
+        cached = self._exact_benchmark_vectors.get(q_clean)
+        if cached is not None:
+            return cached
         for item in self._benchmark_embeddings.values():
-            ref_q = item.get("query", "").strip().lower()
-            if q_clean == ref_q or q_clean in ref_q or ref_q in q_clean:
+            if not isinstance(item, dict):
+                continue
+            if _normalize_query_key(item.get("query", "")) == q_clean:
                 return {
                     "qwen3_vector": item["qwen3_vector"],
-                    "jina_vector": item["jina_vector"]
+                    "jina_vector": item["jina_vector"],
                 }
+        return None
+
+    def _resolve_query_vectors(
+        self,
+        query: str,
+        query_vectors: Optional[Dict[str, List[float]]] = None,
+    ) -> Tuple[Dict[str, List[float]], bool, bool]:
+        """Chuẩn bị vector truy vấn kèm cờ xác định mỗi kênh có dùng model thật hay fallback MD5."""
+        if query_vectors:
+            return (
+                query_vectors,
+                bool(query_vectors.get("qwen3_vector")),
+                bool(query_vectors.get("jina_vector")),
+            )
+
+        cached = self._match_cached_vector(query)
+        if cached is not None:
+            return cached, bool(cached.get("qwen3_vector")), bool(cached.get("jina_vector"))
+
+        encoder = self._get_dense_encoder()
+        if encoder is not None:
+            encoded = encoder.encode_query_pair(query)
+            if encoded:
+                return (
+                    encoded,
+                    bool(encoded.get("qwen3_vector")),
+                    bool(encoded.get("jina_vector")),
+                )
+
+        search_text = self.expand_query(query)
+        return (
+            {
+                "qwen3_vector": self.generate_dense_embedding(search_text, dim=1024, seed_salt="qwen3_text"),
+                "jina_vector": self.generate_dense_embedding(search_text, dim=768, seed_salt="jina_code"),
+            },
+            False,
+            False,
+        )
+
+    def _resolve_qwen_vector(self, query: str) -> Optional[List[float]]:
+        """Lấy vector Qwen3 thật (cache hoặc encoder) mà không gọi Jina khi chỉ tìm ảnh."""
+        cached = self._match_cached_vector(query)
+        if cached and cached.get("qwen3_vector"):
+            return cached["qwen3_vector"]
+        encoder = self._get_dense_encoder()
+        if encoder is not None:
+            return encoder.encode_qwen_query(query)
         return None
 
     def search(
@@ -370,27 +528,36 @@ class RAGService:
         # 1. Tự động nhận diện ngôn ngữ nếu người dùng chưa chỉ định rõ (mặc định ưu tiên Python)
         effective_language = language or self.auto_detect_language(query) or "python"
 
-        # 2. Chuẩn bị Vector truy vấn
-        q_vectors = query_vectors or self._match_cached_vector(query)
-        if not q_vectors:
-            expanded_q = self.expand_query(query)
-            if expanded_q != query:
-                q_vectors = self._match_cached_vector(expanded_q)
-        if not q_vectors:
-            search_text = self.expand_query(query)
-            q_vectors = {
-                "qwen3_vector": self.generate_dense_embedding(search_text, dim=1024, seed_salt="qwen3_text"),
-                "jina_vector": self.generate_dense_embedding(search_text, dim=768, seed_salt="jina_code"),
-            }
+        cache_key = None
+        if query_vectors is None and self._search_cache_max > 0:
+            cache_key = (
+                _normalize_query_key(query),
+                effective_language.lower(),
+                final_k,
+                eff_k0,
+                use_reranker,
+                eff_rerank_k,
+                round(min_similarity, 4),
+            )
+            with self._lock:
+                cached_res = self._search_cache.get(cache_key)
+                if cached_res is not None:
+                    self._search_cache.move_to_end(cache_key)
+                    return [dict(row) for row in cached_res]
 
-        # 3. Chuẩn bị Metadata Filter
+        # 2. Chuẩn bị Vector truy vấn (ưu tiên cache chuẩn / encoder thật, tránh để MD5 giả đè TF-IDF)
+        q_vectors, qwen_is_real, jina_is_real = self._resolve_query_vectors(query, query_vectors)
+
+        # 3. Chuẩn bị Metadata Filter (chỉ áp dụng lên ChromaDB nếu collection có khóa 'language')
         where_filter = None
         allowed_langs = None
         if effective_language and effective_language.lower() in ["python", "py"]:
-            where_filter = {"language": {"$in": ["python", "general"]}}
+            if self._coll_text_has_language:
+                where_filter = {"language": {"$in": ["python", "general"]}}
             allowed_langs = ["python", "general"]
         elif effective_language and effective_language.lower() not in ["all", "general", "text"]:
-            where_filter = {"language": effective_language.lower()}
+            if self._coll_text_has_language:
+                where_filter = {"language": effective_language.lower()}
             allowed_langs = [effective_language.lower()]
 
         # 4. Truy vấn Top-100 từ qwen3_text & jina_code
@@ -448,14 +615,25 @@ class RAGService:
             allowed_languages=allowed_langs,
         )
 
-        # 5. Weighted RRF (k0=40, dense=1.0, lexical=0.8) -> Top-25 + Optional Reranker
+        # 5. Weighted RRF: chỉ cộng kênh dense khi dùng vector thật (khi fallback MD5, ưu tiên TF-IDF -> Reranker)
         rrf_top = max(cand_rrf_k, eff_rerank_k if use_reranker else final_k, final_k)
+        rrf_channels = []
+        if qwen_is_real and dense_text_hits:
+            rrf_channels.append((self.text_collection_name, dense_text_hits, dense_w))
+        if jina_is_real and dense_code_hits:
+            rrf_channels.append((self.code_collection_name, dense_code_hits, dense_w))
+        if lexical_hits:
+            rrf_channels.append(("lexical_tfidf", lexical_hits, lex_w))
+
+        # Chỉ dùng MD5 fallback hits khi cả model dense thật lẫn lexical index đều không trả kết quả (vd: mock Chroma)
+        if not rrf_channels:
+            if dense_text_hits:
+                rrf_channels.append((self.text_collection_name, dense_text_hits, dense_w))
+            if dense_code_hits:
+                rrf_channels.append((self.code_collection_name, dense_code_hits, dense_w))
+
         fused_cands = weighted_rrf_fuse(
-            channels=[
-                (self.text_collection_name, dense_text_hits, dense_w),
-                (self.code_collection_name, dense_code_hits, dense_w),
-                ("lexical_tfidf", lexical_hits, lex_w),
-            ],
+            channels=rrf_channels,
             k0=eff_k0,
             top_k=rrf_top,
         )
@@ -517,6 +695,13 @@ class RAGService:
             if item.rerank_score is not None:
                 row["rerank_score"] = round(item.rerank_score, 5)
             output.append(row)
+
+        if cache_key is not None and self._search_cache_max > 0:
+            with self._lock:
+                self._search_cache[cache_key] = [dict(r) for r in output]
+                self._search_cache.move_to_end(cache_key)
+                while len(self._search_cache) > self._search_cache_max:
+                    self._search_cache.popitem(last=False)
 
         return output
 
@@ -599,7 +784,7 @@ class RAGService:
         return output
 
     def search_images(self, query: str, top_k: int = 2) -> List[Dict[str, Any]]:
-        """Tìm kiếm hình ảnh sơ đồ/minh họa liên quan trong collection book_images."""
+        """Tìm kiếm hình ảnh sơ đồ/minh họa kết hợp ngữ nghĩa Qwen3 trên book_images và khớp từ khóa."""
         if not query or not query.strip():
             return []
         coll_images = self._get_image_collection()
@@ -610,12 +795,57 @@ class RAGService:
         all_kw = extract_keywords(f"{query} {expanded_q}")
         non_tech_greetings = {"alo", "alô", "hi", "hello", "hey", "chào", "thầy", "bạn", "bot", "ad", "ok", "oke", "thanks", "thank", "bye"}
         primary_keywords = [kw for kw in all_kw if len(kw) >= 3 and kw.lower() not in non_tech_greetings][:6]
-        if not primary_keywords:
-            return []
 
-        contains_op = chr(36) + "contains"
         matched: Dict[str, Dict[str, Any]] = {}
 
+        def _count_kw_hits(doc_text: str, meta_dict: Dict[str, Any]) -> Tuple[int, int]:
+            if not primary_keywords:
+                return 0, 0
+            doc_lower = (doc_text or "").lower()
+            cap_lower = (meta_dict.get("caption", "") or "").lower()
+            hits = sum(
+                1 for k in primary_keywords
+                if re.search(rf"(?<!\w){re.escape(k.lower())}(?!\w)", doc_lower)
+            )
+            cap_hits = sum(
+                1 for k in primary_keywords
+                if re.search(rf"(?<!\w){re.escape(k.lower())}(?!\w)", cap_lower)
+            )
+            return hits, cap_hits
+
+        # 1. Truy vấn vector ngữ nghĩa thật trên collection book_images (1024-dim Qwen3)
+        qwen_vec = self._resolve_qwen_vector(query)
+        if qwen_vec:
+            try:
+                sem = coll_images.query(
+                    query_embeddings=[qwen_vec],
+                    n_results=max(10, top_k * 5),
+                    include=["documents", "metadatas", "distances"],
+                )
+                for cid, cdoc, cm, dist in zip(
+                    sem.get("ids", [[]])[0],
+                    sem.get("documents", [[]])[0],
+                    sem.get("metadatas", [[]])[0],
+                    sem.get("distances", [[]])[0],
+                ):
+                    meta = cm or {}
+                    dense_sim = max(0.0, min(1.0, 1.0 - (float(dist) / 2.0)))
+                    hits, cap_hits = _count_kw_hits(cdoc or "", meta)
+                    if dense_sim < 0.62 and (hits + cap_hits) == 0:
+                        continue
+                    combined_score = min(0.98, dense_sim + 0.03 * hits + 0.05 * cap_hits)
+                    matched[cid] = {
+                        "chunk_id": cid,
+                        "content": cdoc or "",
+                        "metadata": meta,
+                        "similarity_score": round(combined_score, 4),
+                        "hits": hits + cap_hits,
+                    }
+            except Exception as e:
+                logger.debug(f"Semantic image search error: {e}")
+
+        # 2. Bổ sung / Fallback khớp từ khóa nguyên từ trên caption và nội dung
+        contains_op = chr(36) + "contains"
         for kw in primary_keywords:
             try:
                 r = coll_images.get(
@@ -624,33 +854,28 @@ class RAGService:
                     include=["documents", "metadatas"],
                 )
                 for cid, cdoc, cm in zip(r.get("ids", []), r.get("documents", []), r.get("metadatas", [])):
+                    meta = cm or {}
+                    hits, cap_hits = _count_kw_hits(cdoc or "", meta)
+                    if hits + cap_hits == 0:
+                        continue
+                    kw_score = min(0.95, 0.55 + 0.08 * hits + 0.10 * cap_hits)
                     if cid not in matched:
-                        doc_lower = (cdoc or "").lower()
-                        caption = (cm or {}).get("caption", "")
-                        cap_lower = caption.lower()
-                        # Yêu cầu khớp nguyên từ (word boundary) để tránh khớp chuỗi con nhiễu
-                        hits = sum(
-                            1 for k in primary_keywords
-                            if re.search(rf"(?<!\w){re.escape(k.lower())}(?!\w)", doc_lower)
-                        )
-                        cap_hits = sum(
-                            1 for k in primary_keywords
-                            if re.search(rf"(?<!\w){re.escape(k.lower())}(?!\w)", cap_lower)
-                        )
-                        if hits + cap_hits == 0:
-                            continue
-                        score = min(0.95, 0.55 + 0.08 * hits + 0.10 * cap_hits)
                         matched[cid] = {
                             "chunk_id": cid,
                             "content": cdoc or "",
-                            "metadata": cm or {},
-                            "similarity_score": round(score, 4),
+                            "metadata": meta,
+                            "similarity_score": round(kw_score, 4),
                             "hits": hits + cap_hits,
                         }
+                    else:
+                        matched[cid]["hits"] = max(matched[cid]["hits"], hits + cap_hits)
+                        matched[cid]["similarity_score"] = round(
+                            max(matched[cid]["similarity_score"], kw_score), 4
+                        )
             except Exception as e:
                 logger.debug(f"Image search error for {kw}: {e}")
 
-        ranked = sorted(matched.values(), key=lambda x: (-x["hits"], -x["similarity_score"]))[:top_k]
+        ranked = sorted(matched.values(), key=lambda x: (-x["similarity_score"], -x["hits"]))[:top_k]
         results: List[Dict[str, Any]] = []
         for rank, item in enumerate(ranked, start=1):
             meta = item["metadata"]

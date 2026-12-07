@@ -234,3 +234,33 @@ class TestQuerySynthesizer:
         assert "search_query" in res
         assert "unified_context" in res
         assert "O(n log n)" in res["search_query"]
+
+    def test_09_natural_dialogue_adaptive_rag_gate(self):
+        """Kiểm thử cổng Adaptive RAG phân biệt thoại tự nhiên mở rộng với câu hỏi kỹ thuật."""
+        casual_turns = [
+            "alo",
+            "chào thầy ạ",
+            "cảm ơn bạn nhiều nha",
+            "ok hiểu rồi ạ",
+            "dạ em hiểu hết rồi thầy ơi",
+            "thầy ơi giúp em với",
+            "thầy ơi em hỏi xíu được không",
+            "hôm nay em hơi rối quá",
+            "tuyệt vời quá",
+        ]
+        for msg in casual_turns:
+            assert self.synthesizer.is_chitchat_or_non_technical(prompt=msg) is True, (
+                f"Expected chitchat=True for: {msg!r}"
+            )
+
+        technical_turns = [
+            "Chào thầy, giải thích giúp em sự khác nhau giữa list và tuple trong Python",
+            "Thầy ơi giúp em với, vòng lặp for bị IndexError là sao ạ?",
+            "Cho em hỏi cách dùng try except finally trong Python",
+            "Thầy ơi sắp xếp QuickSort độ phức tạp bao nhiêu?",
+            "Giải thích giúp em kỹ thuật quy hoạch động",
+        ]
+        for msg in technical_turns:
+            assert self.synthesizer.is_chitchat_or_non_technical(prompt=msg) is False, (
+                f"Expected chitchat=False for: {msg!r}"
+            )

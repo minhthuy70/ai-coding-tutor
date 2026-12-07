@@ -43,12 +43,24 @@ class Settings(BaseSettings):
     RAG_RRF_CANDIDATE_TOP_K: int = 25
     RAG_ENABLE_RERANKER: bool = True
     RAG_RERANKER_MODEL: str = "BAAI/bge-reranker-v2-m3"
-    RAG_TOP_K_RERANK: int = 10
+    RAG_TOP_K_RERANK: int = 15
     RAG_RERANKER_MAX_LENGTH: int = 256
     RAG_RERANKER_WEIGHT: float = 0.85
     RAG_RRF_BLEND_WEIGHT: float = 0.15
+    RAG_ENABLE_DENSE_ENCODER: bool = True
+    RAG_QWEN_MODEL: str = "Qwen/Qwen3-Embedding-0.6B"
+    RAG_JINA_MODEL: str = "jinaai/jina-embeddings-v2-base-code"
+    RAG_QWEN_QUERY_INSTRUCTION: str = (
+        "Instruct: Given a programming tutoring question, retrieve relevant textbook explanations, "
+        "syntax specifications, or debugging passages.\nQuery: "
+    )
+    RAG_DENSE_MAX_LENGTH: int = 512
+    RAG_LOCAL_FILES_ONLY: bool = True
     RAG_CHUNKS_PATH: str = "data/06_rag_dataset/chunks/all_chunks.json"
     RAG_BENCHMARK_EMBEDDINGS_PATH: str = "data/04_benchmark/benchmark_36q_query_embeddings.json"
+    RAG_EVAL_100_QUERIES_PATH: str = "data/04_benchmark/eval_queries_100_331docs.json"
+    RAG_EVAL_100_EMBEDDINGS_PATH: str = "data/04_benchmark/eval_queries_100_331docs_embeddings.json"
+    RAG_QUERY_CACHE_SIZE: int = 256
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod

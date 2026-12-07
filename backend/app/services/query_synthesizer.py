@@ -61,10 +61,22 @@ CHITCHAT_EXACT_REGEX = re.compile(
     r"(?:xin\s+)?chào(?:\s+(?:thầy|cô|bạn|ad|admin|bot|trợ giảng|buổi sáng|buổi chiều|buổi tối|ạ|nhé|nha))*|"
     r"(?:dạ\s+|vâng\s+)?(?:thầy|cô|bạn|ad|admin|bot)\s+ơi(?:\s+ạ)?|"
     r"(?:dạ|vâng|ok|oke|okie|okay|ừ|uh|ừm|ờ|được rồi|rõ rồi|hiểu rồi|biết rồi)(?:\s+(?:thầy|cô|bạn|ad|bot|ạ|nhé|nha))*|"
-    r"(?:(?:dạ|vâng|ok|oke|okie|okay|ừ|uh|ừm|ờ)\s+)*(?:em\s+|mình\s+)?(?:cảm ơn|cám ơn|thank|thanks|thank you|tks|ty)(?:\s+(?:thầy|cô|bạn|ad|admin|bot|nhiều|rất nhiều|ạ|nhé|nha))*|"
+    r"(?:(?:dạ|vâng|ok|oke|okie|okay|ừ|uh|ừm|ờ)\s+)*(?:em\s+|mình\s+)?(?:cảm ơn|cám ơn|thank|thanks|thank you|tks|ty)(?:\s+(?:thầy|cô|bạn|ad|admin|bot|nhiều|rất nhiều|lắm|ạ|nhé|nha))*|"
     r"(?:tạm biệt|bye|goodbye|bye bye|hẹn gặp lại)(?:\s+(?:thầy|cô|bạn|nhé|nha|ạ))*|"
     r"(?:bạn|thầy|bot|hệ thống)\s+(?:là ai|tên gì|tên là gì|làm được gì|có khỏe không)|"
     r"(?:có ai ở đó không|có ở đây không|alooo+|hihi+|haha+|hehe+|kkk+|test|testing|test thử)"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Các mẫu thoại tự nhiên phổ biến (xác nhận đã hiểu, xin phép hỏi, nhờ hỗ trợ chung, cảm thán ngắn)
+CHITCHAT_NATURAL_REGEX = re.compile(
+    r"^(?:"
+    r"(?:(?:dạ|vâng|à|ờ|ừ|ok|oke|okie|okay|rồi)\s+)*(?:(?:em|mình|tớ|tui|con)\s+)?(?:đã\s+)?(?:hiểu|rõ|biết|nắm)\s+(?:rồi|hết rồi|lắm rồi|sơ sơ rồi|được rồi|cảm ơn)(?:\s+(?:thầy|cô|bạn|ad|admin|bot|ơi|ạ|nhé|nha|nhiều))*|"
+    r"(?:(?:dạ|vâng|alo|xin chào|chào)\s+)*(?:(?:thầy|cô|bạn|ad|admin|bot|trợ giảng)(?:\s+ơi)?\s+)?(?:(?:em|mình|tớ|tui)\s+)?(?:(?:muốn|cho(?:\s+em|\s+mình|\s+tớ|\s+tui)?|xin)\s+)?(?:hỏi\s+(?:xíu|chút|tí|chút xíu|một chút|một xíu|cái này|chuyện này)|giúp\s+(?:em|mình|tớ|tui)|cứu\s+(?:em|mình)|hỗ trợ\s+(?:em|mình))(?:\s+(?:với|được không|được ko|dc ko|nhé|nha|ạ))*|"
+    r"(?:(?:hôm nay|tự nhiên|giờ|trời ơi|ui)\s+)*(?:(?:em|mình|tớ|tui)\s+)?(?:(?:thấy|cảm thấy|đang)\s+)?(?:hơi\s+|rất\s+|quá\s+)?(?:rối|bí|mệt|nản|chán|lú|hoang mang|khó quá|nhức đầu)(?:\s+(?:quá|lắm|thật|vậy|thầy|cô|bạn|ơi|ạ|luôn))*|"
+    r"(?:(?:hay|tuyệt|tuyệt vời|xịn|giỏi|chuẩn|đỉnh|ổn|dễ hiểu|thông minh)\s*(?:quá|ghê|lắm|rồi|thật|thầy ơi|bạn ơi|ạ|nhỉ|nha)?)+|"
+    r"(?:(?:dạ|vâng|ok|oke|ừ)\s+)+(?:thầy|cô|bạn|ơi|ạ|nhé|nha)+"
     r")$",
     re.IGNORECASE,
 )
@@ -76,10 +88,13 @@ TECHNICAL_SIGNAL_REGEX = re.compile(
     r"big[-\s]*o|list|tuple|dict|set|array|mảng|stack|queue|deque|tree|cây|bst|avl|graph|đồ thị|"
     r"sort|quicksort|mergesort|search|binary|hash|linked|node|pointer|con trỏ|recursion|đệ quy|"
     r"loop|vòng lặp|for|while|if|elif|else|def|class|object|struct|import|return|yield|lambda|"
+    r"try|except|finally|raise|assert|with\s+open|open\(|sqlite3?|collections|itertools|typing|"
+    r"defaultdict|enumerate|zip\(|map\(|filter\(|any\(|mutable|immutable|mro|typevar|generic|closure|legb|"
     r"async|await|thread|process|api|http|json|xml|yaml|csv|database|db|chromadb|rag|git|docker|"
     r"error|exception|traceback|bug|debug|syntax|logic|runtime|compile|biên dịch|memory|bộ nhớ|"
     r"hàm|biến|kiểu dữ liệu|thuật toán|algorithm|code|mã nguồn|lỗi|sai|tối ưu|độ phức tạp|"
-    r"kế thừa|đa hình|đóng gói|trừu tượng|test\s*case|fibonacci|decorator|generator|chương trình)\b)",
+    r"sắp xếp|tìm kiếm|ngăn xếp|hàng đợi|chuỗi|tệp|ngoại lệ|bảng băm|quy hoạch động|chia để trị|quay lui|tham lam|ma trận|"
+    r"kế thừa|đa hình|đóng gói|trừu tượng|test\s*case|fibonacci|decorator|generator|chương trình|memoization)\b)",
     re.IGNORECASE,
 )
 
@@ -122,7 +137,7 @@ class QuerySynthesizer:
         if not normalized:
             return True
 
-        if CHITCHAT_EXACT_REGEX.match(normalized):
+        if CHITCHAT_EXACT_REGEX.match(normalized) or CHITCHAT_NATURAL_REGEX.match(normalized):
             return True
 
         # Tin nhắn chỉ gồm 1 token quá ngắn (< 3 ký tự) và không phải thuật ngữ lập trình
@@ -246,7 +261,7 @@ class QuerySynthesizer:
         if clean_prompt_no_code:
             # Lọc bỏ các từ đệm chào hỏi không mang nghĩa kỹ thuật
             filtered_prompt = re.sub(
-                r"^(?:chào (?:thầy|cô|bạn|bot|trợ giảng)|alo|hi|hello|cho em hỏi|thầy ơi|giúp em|ad ơi)[,\s]+",
+                r"^(?:(?:dạ|vâng|alo|hi|hello)\s+)*(?:chào\s+(?:thầy|cô|bạn|bot|trợ giảng)(?:\s+ạ)?|(?:thầy|cô|bạn|ad)\s+ơi|(?:cho\s+(?:em|mình)\s+hỏi|giúp\s+(?:em|mình)(?:\s+với)?))(?:[,\s]+(?:cho\s+(?:em|mình)\s+hỏi|giúp\s+(?:em|mình)(?:\s+với)?|ạ))?[,\s]*",
                 "",
                 clean_prompt_no_code,
                 flags=re.IGNORECASE
