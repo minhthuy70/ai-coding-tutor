@@ -43,7 +43,8 @@ class Settings(BaseSettings):
     RAG_RRF_CANDIDATE_TOP_K: int = 25
     RAG_ENABLE_RERANKER: bool = True
     RAG_RERANKER_MODEL: str = "BAAI/bge-reranker-v2-m3"
-    RAG_TOP_K_RERANK: int = 15
+    RAG_TOP_K_RERANK: int = 10
+    RAG_RERANKER_MAX_LENGTH: int = 256
     RAG_RERANKER_WEIGHT: float = 0.85
     RAG_RRF_BLEND_WEIGHT: float = 0.15
     RAG_CHUNKS_PATH: str = "data/06_rag_dataset/chunks/all_chunks.json"

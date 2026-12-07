@@ -12,7 +12,12 @@ from app.routers import health_router, tutor_router, knowledge_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup actions
+    # Preload ChromaDB, TF-IDF lexical index, and BGE reranker on main thread at startup
+    try:
+        from app.services.rag_service import rag_service
+        rag_service.warmup()
+    except Exception:
+        pass
     yield
     # Cleanup / Shutdown actions
     if engine is not None:

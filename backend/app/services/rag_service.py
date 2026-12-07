@@ -13,6 +13,7 @@ import sys
 import json
 import logging
 import re
+import threading
 import warnings
 import hashlib
 import math
@@ -92,6 +93,7 @@ class RAGService:
         self._coll_text = None
         self._coll_code = None
         self._coll_images = None
+        self._lock = threading.RLock()
 
         # Nạp cache query embeddings nếu có
         self._benchmark_embeddings: Dict[str, Any] = {}
@@ -104,18 +106,29 @@ class RAGService:
         self._reranker: Optional[CrossEncoderReranker] = None
 
     def _get_lexical_index(self) -> LexicalTfidfIndex:
-        if self._lexical_index is None:
-            self._lexical_index = LexicalTfidfIndex(chunks_path=self._chunks_path)
-        return self._lexical_index
+        with self._lock:
+            if self._lexical_index is None:
+                self._lexical_index = LexicalTfidfIndex(chunks_path=self._chunks_path)
+            return self._lexical_index
 
     def _get_reranker(self) -> Optional[CrossEncoderReranker]:
-        if not getattr(settings, "RAG_ENABLE_RERANKER", True):
-            return None
-        if self._reranker is None:
-            self._reranker = CrossEncoderReranker(
-                model_name=getattr(settings, "RAG_RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
-            )
-        return self._reranker
+        with self._lock:
+            if not getattr(settings, "RAG_ENABLE_RERANKER", True):
+                return None
+            if self._reranker is None:
+                self._reranker = CrossEncoderReranker(
+                    model_name=getattr(settings, "RAG_RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
+                    max_length=getattr(settings, "RAG_RERANKER_MAX_LENGTH", 256),
+                )
+            return self._reranker
+
+    def warmup(self) -> None:
+        """Preload ChromaDB, TF-IDF lexical index, and Cross-Encoder reranker at startup."""
+        self.get_stats()
+        self._get_lexical_index()._ensure_built()
+        reranker = self._get_reranker()
+        if reranker is not None:
+            reranker._ensure_loaded()
 
     def _load_benchmark_embeddings(self):
         """Nạp bộ đệm query embeddings cho các câu hỏi kỹ thuật chuẩn để tăng tốc độ truy vấn."""
@@ -129,44 +142,46 @@ class RAGService:
                 logger.warning(f"Không thể nạp benchmark query embeddings: {e}")
 
     def _get_client(self):
-        """Khởi tạo hoặc trả về ChromaDB PersistentClient."""
-        if self._client is not None:
-            return self._client
+        """Khởi tạo hoặc trả về ChromaDB PersistentClient (thread-safe)."""
+        with self._lock:
+            if self._client is not None:
+                return self._client
 
-        try:
-            if not self.chroma_dir.exists():
-                logger.warning(f"Thư mục ChromaDB chưa tồn tại tại {self.chroma_dir}, tự động tạo mới.")
-                self.chroma_dir.mkdir(parents=True, exist_ok=True)
+            try:
+                if not self.chroma_dir.exists():
+                    logger.warning(f"Thư mục ChromaDB chưa tồn tại tại {self.chroma_dir}, tự động tạo mới.")
+                    self.chroma_dir.mkdir(parents=True, exist_ok=True)
 
-            self._client = chromadb.PersistentClient(path=str(self.chroma_dir))
-            logger.info(f"Kết nối thành công ChromaDB PersistentClient tại: {self.chroma_dir}")
-            return self._client
-        except Exception as e:
-            logger.error(f"Lỗi khởi tạo ChromaDB client: {e}")
-            return None
+                self._client = chromadb.PersistentClient(path=str(self.chroma_dir))
+                logger.info(f"Kết nối thành công ChromaDB PersistentClient tại: {self.chroma_dir}")
+                return self._client
+            except Exception as e:
+                logger.error(f"Lỗi khởi tạo ChromaDB client: {e}")
+                return None
 
     def _get_collections(self):
         """Kết nối tới cả 2 collections qwen3_text và jina_code."""
-        if self._coll_text is not None and self._coll_code is not None:
+        with self._lock:
+            if self._coll_text is not None and self._coll_code is not None:
+                return self._coll_text, self._coll_code
+
+            client = self._get_client()
+            if not client:
+                return None, None
+
+            try:
+                self._coll_text = client.get_collection(self.text_collection_name)
+            except Exception as e:
+                logger.warning(f"Collection '{self.text_collection_name}' chưa sẵn sàng: {e}")
+                self._coll_text = None
+
+            try:
+                self._coll_code = client.get_collection(self.code_collection_name)
+            except Exception as e:
+                logger.warning(f"Collection '{self.code_collection_name}' chưa sẵn sàng: {e}")
+                self._coll_code = None
+
             return self._coll_text, self._coll_code
-
-        client = self._get_client()
-        if not client:
-            return None, None
-
-        try:
-            self._coll_text = client.get_collection(self.text_collection_name)
-        except Exception as e:
-            logger.warning(f"Collection '{self.text_collection_name}' chưa sẵn sàng: {e}")
-            self._coll_text = None
-
-        try:
-            self._coll_code = client.get_collection(self.code_collection_name)
-        except Exception as e:
-            logger.warning(f"Collection '{self.code_collection_name}' chưa sẵn sàng: {e}")
-            self._coll_code = None
-
-        return self._coll_text, self._coll_code
 
     def _get_image_collection(self):
         """Kết nối tới collection book_images (nếu đã nạp)."""
