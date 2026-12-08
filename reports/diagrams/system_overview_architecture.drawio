@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T07:40:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="ai-coding-tutor-overview-v2" name="Hệ thống AI Coding Tutor (Đúng thứ tự &amp; Vector 1024-d / 768-d)">
+    <mxGraphModel dx="1960" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1060" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer System Container -->
+        <mxCell id="sys_container" value="&lt;b style=&quot;font-size:18px;&quot;&gt;HỆ THỐNG AI CODING TUTOR (Dual-Encoder RAG + Socratic)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#60A5FA;strokeWidth=3;dashed=1;verticalAlign=top;spacingTop=10;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="1550" height="870" as="geometry" />
+        </mxCell>
+
+        <!-- Actor & Browser -->
+        <mxCell id="user_actor" value="&lt;b&gt;Người dùng&lt;/b&gt;&lt;br&gt;(Sinh viên / Giảng viên)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#3B82F6;strokeColor=#1D4ED8;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="75" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="web_browser" value="&lt;b&gt;Trình duyệt Web&lt;/b&gt;&lt;br&gt;:3000" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="165" y="235" width="115" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 1: Web UI -->
+        <mxCell id="webui_card" value="&lt;b style=&quot;font-size:15px;&quot;&gt;Giao diện Web (UI / UX)&lt;/b&gt;&lt;br&gt;Next.js 14 (:3000)&lt;hr&gt;• Khung Chat Socratic + Code Sandbox&lt;br&gt;• Đính kèm Code (&amp;le;2MB) &amp;amp; Ảnh (&amp;le;5MB)&lt;br&gt;• Thẻ RAG Evidence (% khớp) + Ảnh sơ đồ&lt;br&gt;• 3 gợi ý câu hỏi tiếp theo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=2;fontColor=#0F172A;fontSize=12;align=left;spacingLeft=12;spacingRight=10;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="100" width="280" height="330" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Banner: Offline -->
+        <mxCell id="lbl_offline" value="&lt;b&gt;LUỒNG OFFLINE: Dữ liệu &amp;rarr; Chunk AST &amp;rarr; Embedding &amp;rarr; Vector 1024-d / 768-d &amp;rarr; ChromaDB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#A78BFA;fontColor=#5B21B6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="75" width="670" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Offline 1: Dataset -->
+        <mxCell id="offline_ds" value="&lt;b&gt;Xử lý dữ liệu (Dataset)&lt;/b&gt;&lt;hr&gt;• Văn bản lý thuyết (.md/.pdf)&lt;br&gt;• Hình ảnh sơ đồ (MinerU)&lt;br&gt;• Mã nguồn (.py, .cpp, .java)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#34D399;strokeWidth=2;fontColor=#065F46;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="130" width="210" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Offline 2: Chunk (BEFORE Embedding!) -->
+        <mxCell id="offline_chunk" value="&lt;b&gt;1. Chunk &amp;amp; Biểu diễn&lt;/b&gt;&lt;hr&gt;• Cắt theo AST Hàm / Lớp&lt;br&gt;• Giữ nguyên Bảng biểu&lt;br&gt;• Chèn Context Header&lt;br&gt;(&amp;le; 640–750 tokens)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#A855F7;strokeWidth=2;fontColor=#4C1D95;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="935" y="130" width="195" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Offline 3: Embedding (AFTER Chunking!) -->
+        <mxCell id="offline_embed" value="&lt;b&gt;2. Embedding&lt;/b&gt;&lt;hr&gt;Mã hóa từng Chunk:&lt;br&gt;• Qwen3-0.6B (Text/Ảnh)&lt;br&gt;• Jina-v2-Code (Mã nguồn)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FB923C;strokeWidth=2;fontColor=#9A3412;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="130" width="195" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Offline 4: True 1D Vectors -->
+        <mxCell id="offline_vectors" value="&lt;b&gt;3. Vector Đa Chiều (1D)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#818CF8;strokeWidth=2;verticalAlign=top;spacingTop=8;fontColor=#312E81;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="130" width="260" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="vec_txt" value="&lt;b&gt;Vector văn bản (47.291)&lt;/b&gt;&lt;br&gt;[ 0.14, -0.42, ..., 0.09 ] &lt;b&gt;(1024-d)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="175" width="230" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="vec_cod" value="&lt;b&gt;Vector mã nguồn (21.654)&lt;/b&gt;&lt;br&gt;[ -0.28, 0.65, ..., 0.54 ] &lt;b&gt;(768-d)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E40AF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="245" width="230" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="vec_pic" value="&lt;b&gt;Vector hình ảnh (1.955)&lt;/b&gt;&lt;br&gt;[ 0.07, 0.39, ..., 0.21 ] &lt;b&gt;(1024-d)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#92400E;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="315" width="230" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Offline 5: ChromaDB -->
+        <mxCell id="offline_db" value="&lt;b&gt;Database&lt;br&gt;(ChromaDB)&lt;/b&gt;&lt;br&gt;&lt;br&gt;70.900 vectors&lt;br&gt;HNSW Cosine" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#E0E7FF;strokeColor=#4F46E5;strokeWidth=2;fontColor=#1E1B4B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="145" width="150" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- Online Gate -->
+        <mxCell id="online_gate" value="&lt;b&gt;Adaptive RAG Gate &amp;amp; Tiền xử lý (:8000)&lt;/b&gt;&lt;hr&gt;• Gate 5 tầng (&amp;lt;1ms): Xã giao bypass RAG; Học thuật bật tìm kiếm kép&lt;br&gt;• FileExtractor + ImageExtractor (Vision OCR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontColor=#78350F;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="475" width="280" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Banner: Online -->
+        <mxCell id="lbl_online" value="&lt;b&gt;LUỒNG ONLINE: Truy vấn RRF &amp;rarr; Ngữ cảnh &amp;rarr; Gemini Socratic &amp;rarr; Output &amp;rarr; Giao diện Web&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#166534;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="475" width="670" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Online Steps (RIGHT TO LEFT: RRF -> Context -> Gemini -> Output -> UI) -->
+        <mxCell id="on_rrf" value="&lt;b&gt;Bước 1: Truy hồi &amp;amp; RRF (k0=60)&lt;/b&gt;&lt;hr&gt;Tìm song song trên 1024-d (qwen3_text) + 768-d (jina_code) + book_images" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;fontColor=#1E1B4B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="535" width="275" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="on_ctx" value="&lt;b&gt;Bước 2: Ngữ cảnh (Context)&lt;/b&gt;&lt;hr&gt;Top-4 Text/Code vào Unified Context + Top-2 Ảnh tách riêng cho UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="535" width="245" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="on_gemini" value="&lt;b&gt;Bước 3: Mô hình Gemini (Socratic 4 Pha)&lt;/b&gt;&lt;hr&gt;gemini-3-flash-preview (T=0.2) + Fallback Lite/Rule-Based" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=2;fontColor=#065F46;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="990" y="535" width="245" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="on_output" value="&lt;b&gt;Bước 4: Output (Câu trả lời)&lt;/b&gt;&lt;hr&gt;Phản hồi Socratic + Thẻ RAG Evidence + Ảnh + 3 gợi ý → UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="710" y="535" width="235" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows -->
+        <mxCell id="a_u_b" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="user_actor" target="web_browser"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b_ui" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2563EB;strokeWidth=3;endArrow=block;endFill=1;" edge="1" parent="1" source="web_browser" target="webui_card"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ui_ds" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="webui_card" target="offline_ds"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ds_ch" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="offline_ds" target="offline_chunk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ch_em" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="offline_chunk" target="offline_embed"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_em_vec" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="offline_embed" target="offline_vectors"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_vec_db" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#4F46E5;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="offline_vectors" target="offline_db"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="a_ui_gate" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2563EB;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="webui_card" target="online_gate"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_gate_rrf" value="Truy vấn Vector q (1024-d &amp; 768-d)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2563EB;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#1D4ED8;" edge="1" parent="1" source="online_gate" target="on_rrf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="845" />
+              <mxPoint x="1707" y="845" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_db_rrf" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#4F46E5;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="offline_db" target="on_rrf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_rrf_ctx" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="on_rrf" target="on_ctx"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ctx_gem" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="on_ctx" target="on_gemini"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_gem_out" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2563EB;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="1" source="on_gemini" target="on_output"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_out_ui" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=3;endArrow=block;endFill=1;" edge="1" parent="1" source="on_output" target="webui_card">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="665" />
+              <mxPoint x="665" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
